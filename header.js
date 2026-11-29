@@ -12,7 +12,7 @@ const NAME='Hayat',LOGO='H',MAXFAV=4,KEY='hdr_fav';
 const P={
 index:['index.html','হোম','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],
 tasks:['tasks.html','কাজ','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'],
-people:['people.html','মানুষ','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.7.2 4.5 2.2 4.5 5"/>'],
+people:['tasks.html#meet','সাক্ষাৎ','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.7.2 4.5 2.2 4.5 5"/>'],
 namaz:['namaz.html','নামাজ','<path d="M5 21v-7a7 7 0 0 1 14 0v7"/><path d="M12 3v4"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/>'],
 roza:['roza.html','রোজা','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
 study:['study.html','পড়া','<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>'],
@@ -20,13 +20,16 @@ hisab:['hisab.html','হিসাব','<rect x="3" y="6" width="18" height="14" 
 invoice:['invoice.html','খাতা','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
 bags:['bags.html','ব্যাগ','<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
 items:['items.html','জিনিস','<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'],
+pc:['tasks.html#pc','কম্পিউটারের কাজ','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],
 settings:['settings.html','সেটিং','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>']};
 /* বিভাগ — সেটিং আলাদা ⚙ আইকন */
-const GROUPS=[['আজ',['index','tasks','people']],['ইবাদত',['namaz','roza']],['অর্থ ও জিনিস',['hisab','invoice','items','bags']],['শেখা',['study']]];
+const GROUPS=[['আজ',['index','tasks']],['ইবাদত',['namaz','roza']],['অর্থ ও জিনিস',['hisab','invoice','items','bags']],['শেখা',['study']]];
 const DEF=['index','tasks','namaz','hisab'];
-const ORDER=Object.keys(P);
+/* people (সাক্ষাৎ) ও pc এখন কাজ পেজের ট্যাব — মেনুতে নয়, শুধু সার্চে */
+const ORDER=Object.keys(P).filter(k=>k!=='people'&&k!=='pc');
+const SRCH=ORDER.concat(['people','pc']);
 /* সার্চে English শব্দেও খোঁজা যাবে */
-const KW={index:'home',tasks:'tasks todo',people:'people persons',namaz:'namaz salah prayer',roza:'roza fasting ramadan',study:'study learn read',hisab:'accounts money finance',invoice:'ledger transactions',bags:'bags',items:'items things',settings:'settings'};
+const KW={index:'home',tasks:'tasks todo',people:'meet meeting people persons',pc:'computer pc tasks',namaz:'namaz salah prayer',roza:'roza fasting ramadan',study:'study learn read',hisab:'accounts money finance',invoice:'ledger transactions',bags:'bags',items:'items things',settings:'settings'};
 const GKW={'আজ':'today','ইবাদত':'worship','অর্থ ও জিনিস':'money things','শেখা':'learning','সেটিং':'settings'};
 const SEARCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 const GEAR=P.settings[2];
@@ -134,7 +137,7 @@ const ico=d=>'<svg class="hdr-ico" viewBox="0 0 24 24" aria-hidden="true" focusa
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const getFav=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(a)){const f=ORDER.filter(k=>k!=='settings'&&a.indexOf(k)>-1).slice(0,MAXFAV);if(f.length)return f}}catch(e){}return DEF.slice()};
 const setFav=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
-const groupOf=id=>(GROUPS.find(g=>g[1].indexOf(id)>-1)||['সেটিং'])[0];
+const groupOf=id=>(GROUPS.find(g=>g[1].indexOf(id)>-1)||[id==='people'||id==='pc'?'আজ':'সেটিং'])[0];
 const aOn=id=>id===cur?' aria-current="page"':'';
 function build(){
  if(document.getElementById('hdr-css'))return;
@@ -194,7 +197,7 @@ function build(){
    else if(f.length<MAXFAV)f=ORDER.filter(k=>k===id||f.indexOf(k)>-1);
    setFav(f);drawBar();drawSh()}});
  /* ===== সার্চ (Ctrl/⌘ + K) ===== */
- const all=ORDER.map(id=>({id,name:P[id][1],file:P[id][0],ic:P[id][2],g:groupOf(id)}));
+ const all=SRCH.map(id=>({id,name:P[id][1],file:P[id][0],ic:P[id][2],g:groupOf(id)}));
  let res=[],sel=0;
  const draw=()=>{
   ql.innerHTML=res.length?res.map((x,i)=>'<a class="'+(i===sel?'sel':'')+'" href="'+x.file+'" data-i="'+i+'" role="option">'+ico(x.ic)+'<span>'+x.name+'</span><small>'+x.g+'</small></a>').join(''):'<p>কিছু পাওয়া যায়নি</p>';
