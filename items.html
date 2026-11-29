@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<script src="lang.js"></script><script src="dialog.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>জিনিস · Hayat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#B8892B;--a2:#E2C275;--g:#8A6420;--p:#7A5614;--on:#1F1608;--bb:var(--t);--bt:var(--a2);--bd:var(--a);--bg:#FBF7EE;--c:rgba(255,252,244,.8);--t:#2B2118;--m:#7A6A55;--b:rgba(120,90,30,.15);--sh:rgba(184,137,43,.38);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-d="1"]{--bg:#0C0A07;--c:rgba(32,25,14,.72);--t:#F6EDD8;--m:#B3A68B;--b:rgba(224,184,79,.2);--a:#E0B84F;--a2:#F2D88A;--g:#A47A20;--p:#F2D88A;--on:#1A1304;--bb:var(--a);--bt:var(--on);--bd:var(--a2);--sh:rgba(224,184,79,.22)}
+:root[data-t="1"]:not([data-d="1"]){--g:#0D4C3C;--p:#0D4C3C;--t:#10241D;--m:#5E6F66;--bg:#F8F6EC}
+:root[data-t="1"][data-d="1"]{--bg:#07100D;--c:rgba(14,59,46,.45);--g:#1F8A68}
+:root[data-t="2"]:not([data-d="1"]){--g:#16213E;--p:#16213E;--t:#0F172A;--m:#5F6878;--bg:#F7F6F1}
+:root[data-t="2"][data-d="1"]{--bg:#0A0F1E;--c:rgba(22,33,62,.6);--g:#2A3B6B}
+:root[data-t="3"]:not([data-d="1"]){--g:#5B1A2B;--p:#5B1A2B;--t:#2A0F16;--m:#76616A;--bg:#FAF5EF}
+:root[data-t="3"][data-d="1"]{--bg:#0E0709;--c:rgba(91,26,43,.42);--g:#8A2D45}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-font-smoothing:antialiased;scrollbar-width:thin}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Serif Bengali",serif;color:var(--t);background:var(--bg);min-height:100vh;line-height:1.55;transition:background .4s}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:46vh;background:radial-gradient(55% 70% at 50% 0,color-mix(in srgb,var(--a) 13%,transparent),transparent);z-index:-1;pointer-events:none}
+button,input,select,textarea,h1,h2,label{font-family:"Noto Serif Bengali",Inter,serif}
+main{max-width:1080px;margin:auto;padding:32px 20px 80px}
+h1{font-size:clamp(28px,5vw,40px);margin:0;font-weight:700;letter-spacing:-.4px;line-height:1.25}
+.sub{color:var(--m);font-size:14px;margin:6px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.wide{grid-column:1/-1}
+.card{position:relative;overflow:hidden;padding:22px 24px;border-radius:18px;background:color-mix(in srgb,#fff 72%,var(--bg));border:1px solid var(--b);box-shadow:0 1px 2px rgba(40,28,8,.05),0 18px 36px -24px var(--sh)}
+:root[data-d="1"] .card{background:var(--c)}
+h2{font-size:15px;font-weight:700;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+h2 .pill{margin-left:auto}
+.m{color:var(--m);font-size:12.5px}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--a) 12%,transparent);border:1px solid color-mix(in srgb,var(--a) 34%,transparent);color:var(--p)}
+button{border:1px solid var(--bd);border-radius:10px;padding:10px 22px;background:var(--bb);color:var(--bt);font-weight:600;letter-spacing:.2px;cursor:pointer;font-size:14px;transition:background .2s,box-shadow .2s,transform .15s}
+button:hover{background:color-mix(in srgb,var(--bb) 86%,var(--bt));box-shadow:0 8px 18px -12px var(--sh)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+button.g{background:transparent;color:var(--t);border-color:color-mix(in srgb,var(--a) 45%,transparent);box-shadow:none}
+button.g:hover{background:color-mix(in srgb,var(--a) 12%,transparent);border-color:var(--a)}
+button.x{background:none;border:1px solid transparent;box-shadow:none;color:var(--m);width:32px;height:32px;padding:0;display:inline-grid;place-items:center;border-radius:50%;font-size:14px}
+button.x:hover{background:color-mix(in srgb,#d33 14%,transparent);color:#d33}
+button.x.ed:hover,button.x.ok:hover{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--p)}
+input,select,textarea{border:1px solid color-mix(in srgb,var(--t) 14%,transparent);background:color-mix(in srgb,var(--bg) 55%,#fff);color:var(--t);border-radius:10px;padding:10px 13px;font-size:14px;min-width:0}
+:root[data-d="1"] input,:root[data-d="1"] textarea{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+input:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+textarea{width:100%;resize:vertical;min-height:92px;line-height:1.7}
+form{display:flex;gap:10px;flex-wrap:wrap}
+form>input{flex:1 1 150px}
+.chk{appearance:none;width:22px;height:22px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--t) 30%,transparent);background:transparent;cursor:pointer;display:grid;place-items:center;flex:none;padding:0;transition:.2s}
+.chk:hover{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 18%,transparent)}
+.chk:checked{background:linear-gradient(135deg,var(--a),var(--a2));border-color:transparent}
+.chk:checked::after{content:"✓";color:var(--on);font-size:13px;font-weight:700}
+.chk:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.bar{height:5px;border-radius:9px;background:color-mix(in srgb,var(--t) 9%,transparent);overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .6s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--b)}
+.row:last-child{border:0}
+.row>span:first-child{font-size:15px;font-weight:500;min-width:0}
+.row .bt{display:flex;flex:none}
+.res{margin:-4px 0 10px;padding:8px 12px;border-radius:10px;font-size:13px;background:color-mix(in srgb,var(--a) 9%,transparent);border-left:3px solid var(--a)}
+.ebn{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--a) 14%,transparent);border:1px solid color-mix(in srgb,var(--a) 34%,transparent);font-size:13px;font-weight:600}
+/* হিরো: পরের সাক্ষাৎ */
+.c1{--t:#F6EDD8;--m:rgba(246,237,216,.64);--b:rgba(255,255,255,.14);--a:#E0B84F;--a2:#F2D88A;--p:#F2D88A;--on:#1A1304;color:var(--t);padding:28px 30px;border:1px solid rgba(224,184,79,.32);box-shadow:0 30px 60px -34px rgba(20,12,0,.6);background:radial-gradient(60% 130% at 100% 0,rgba(224,184,79,.18),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--g) 40%,#17110a),#120d08 72%)}
+.c1 h2{font-size:18px;color:var(--a2)}
+.hn{font-size:clamp(24px,5vw,32px);font-weight:700;line-height:1.3}
+.hw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.nt{margin-top:12px;padding:10px 14px;border-radius:12px;font-size:13.5px;background:rgba(224,184,79,.1);border:1px solid rgba(224,184,79,.3)}
+.nt b{display:block;font-size:11.5px;color:var(--a2);letter-spacing:.3px;margin-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.col{padding:14px 16px;border-radius:14px;border:1px solid var(--b);background:rgba(255,255,255,.04)}
+.ct{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--a2);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.ct::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a)}
+.it{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14.5px;cursor:pointer}
+.it .chk{margin-top:2px}.it.dn span{color:var(--m);text-decoration:line-through}
+.hb{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.c1 button:not(.g):not(.x){background:linear-gradient(135deg,var(--a2),var(--a));color:var(--on);border-color:transparent}
+.c1 button.g{color:var(--t)}
+.okb{margin-top:12px;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;background:rgba(224,184,79,.12);border:1px solid rgba(224,184,79,.4);color:var(--a2)}
+/* ফর্ম */
+.fl{font-size:12.5px;font-weight:600;color:var(--m)}
+.fc2{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;flex:1 1 100%}
+.fc2 label{display:block;font-size:12.5px;font-weight:600;color:var(--m);margin-bottom:6px}.fc2 input{width:100%}
+.pre{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1 1 100%}
+.pre button{padding:6px 14px;font-size:13px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--b);width:max-content;max-width:100%;margin:0 0 20px;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--m);border:0;box-shadow:none;padding:9px 18px;border-radius:9px}
+.tabs button:hover{background:color-mix(in srgb,var(--a) 12%,transparent);box-shadow:none}
+.tabs button.on,.tabs button.on:hover{background:linear-gradient(135deg,var(--a2),var(--a));color:var(--on)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 16px}
+.chips button{padding:5px 13px;font-size:12.5px}
+.chips button.on{background:var(--bb);color:var(--bt)}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.ic{--sc:var(--a);position:relative;overflow:hidden;padding:16px 16px 12px 20px;border-radius:16px;border:1px solid var(--b);background:color-mix(in srgb,var(--sc) 5%,transparent)}
+.ic::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--sc)}
+.ic[data-s=s]{--sc:#D98A1F}.ic[data-s=u]{--sc:#d33}.ic[data-s=x]{--sc:#9b1c2b}.ic[data-s=n]{--sc:var(--m)}
+.it1{display:flex;justify-content:space-between;align-items:center;gap:8px}.it1 b{font-size:16px}
+.s2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.s2>div{padding:9px 11px;border-radius:12px;border:1px solid var(--b)}
+.s2 span{display:block}.s2 b{display:block;font-size:17px;line-height:1.35}
+.ic .sv{color:var(--sc)}
+.ic .bar{margin-top:12px}.ic .bar i{background:var(--sc)}
+.ic .bt{display:flex;justify-content:flex-end;gap:2px;margin-top:6px}
+.c1 .col .hn{font-size:19px;margin:2px 0}
+.pk{display:flex;gap:12px;align-items:center;min-width:0}.pk.dn span:first-of-type{color:var(--m);text-decoration:line-through}
+@media (max-width:560px){main{padding:22px 14px 64px}.card{padding:18px}.c1{padding:22px 20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><script src="header.js"></script><main id="app"></main>
+<script>
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const $=document.getElementById('app'),root=document.documentElement;
+let S={theme:0,dark:0,items:[],pc:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
+if(!Array.isArray(S.items))S.items=[];if(!Array.isArray(S.pc))S.pc=[];
+const OWN=['items','pc'];
+const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}if(!c||typeof c!=='object'||Array.isArray(c))c={};OWN.forEach(k=>{if(S[k]!==undefined)c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
+const ex=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const D0=s=>new Date(s+'T00:00'),diff=(a,b)=>Math.round((D0(b)-D0(a))/864e5);
+const dl=d=>bn(+d.slice(8))+' '+MON[+d.slice(5,7)-1]+' '+bn(d.slice(0,4));
+const hd=n=>{n=Math.abs(n);const y=Math.floor(n/365),m=Math.floor(n%365/30),d=n%365%30;return[y&&bn(y)+' বছর',m&&bn(m)+' মাস',(d||(!y&&!m))&&bn(d)+' দিন'].filter(Boolean).join(' ')};
+const tm=n=>{const h=Math.floor(n/60),m=n%60;return(h?bn(h)+' ঘণ্টা ':'')+(m||!h?bn(m)+' মিনিট':'')};
+const CATS=['সাবস্ক্রিপশন','ডকুমেন্ট','খাবার ও ওষুধ','গ্যাজেট','অন্যান্য'];
+let TAB=0,E=null,E2=null,CAT='';
+/* ব্যবহার = শুরু থেকে আজ · বাকি = আজ থেকে মেয়াদ শেষ · অবস্থা: o ঠিক, s ৩০ দিনের মধ্যে, u ৭ দিনের মধ্যে, x শেষ, n মেয়াদ নেই */
+function calc(t,K){const used=Math.max(0,diff(t.start,K));if(!t.end)return{t,used,st:'n',left:null,pct:0};const left=diff(K,t.end),tot=Math.max(1,diff(t.start,t.end));return{t,used,left,pct:Math.min(100,Math.round(used/tot*100)),st:left<0?'x':left<=7?'u':left<=30?'s':'o'}}
+const ord=(a,b)=>(a.left==null)-(b.left==null)||(a.left==null?b.used-a.used:a.left-b.left);
+const lmsg=x=>x.st=='n'?'মেয়াদ নেই':x.st=='x'?'শেষ হয়েছে '+bn(-x.left)+' দিন আগে':x.left==0?'আজই শেষ':'বাকি '+bn(x.left)+' দিন';
+const card=x=>{const t=x.t;return `<div class="ic" data-s="${x.st}"><div class="it1"><b>${ex(t.name)}</b><span class="pill">${ex(t.cat)}</span></div><div class="s2"><div><span class="m">ব্যবহার হলো</span><b>${bn(x.used)} দিন</b>${x.used>=30?`<span class="m">${hd(x.used)}</span>`:''}</div><div><span class="m">মেয়াদ</span><b class="sv">${lmsg(x)}</b>${x.left>=30?`<span class="m">${hd(x.left)}</span>`:''}</div></div>${t.end?`<div class="bar"><i style="width:${x.pct}%"></i></div>`:''}<div class="m" style="margin-top:8px">শুরু ${dl(t.start)}${t.end?' · শেষ '+dl(t.end):''}${t.ren?' · নবায়ন '+bn(t.ren)+' বার':''}</div>${t.note?`<div class="m">${ex(t.note)}</div>`:''}<div class="bt"><button class="x ok" data-a="renew" data-i="${t.id}" aria-label="আজ থেকে নবায়ন" title="আজ থেকে নবায়ন">↻</button><button class="x ed" data-a="iedit" data-i="${t.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="idel" data-i="${t.id}" aria-label="মুছুন" title="মুছুন">✕</button></div></div>`};
+function itH(K){const all=S.items.map(t=>calc(t,K)).sort(ord),urg=all.filter(x=>'xus'.includes(x.st)),em=E!=null?S.items.find(t=>t.id==E):null;if(E!=null&&!em)E=null;
+const fv=em||{name:'',cat:CATS[0],start:K,end:'',note:''},shown=all.filter(x=>!CAT||x.t.cat==CAT);
+return `<section class="card wide c1"><h2>মেয়াদের দিকে নজর <span class="pill">${bn(urg.length)} টি</span></h2>${urg.length?`<div class="cols" style="margin-top:0">${urg.slice(0,3).map(x=>`<div class="col"><div class="ct">${ex(x.t.name)}</div><div class="hn">${lmsg(x)}</div><div class="m">${dl(x.t.end)}</div></div>`).join('')}</div>`:'<div class="m">৩০ দিনের মধ্যে কোনো জিনিসের মেয়াদ শেষ হচ্ছে না।</div>'}</section>
+<section class="card wide"><h2>${em?'জিনিস এডিট':'নতুন জিনিস'}</h2>${em?`<div class="ebn">${ex(em.name)}<button type="button" class="x" data-a="icancel" style="margin-left:auto">✕</button></div>`:''}
+<form id="if"><input name="name" placeholder="জিনিসের নাম (যেমন: ইন্টারনেট প্যাকেজ)" value="${ex(fv.name)}" required maxlength="80" style="flex:2 1 200px"><select name="cat" style="flex:1 1 150px">${CATS.map(c=>`<option${c==fv.cat?' selected':''}>${c}</option>`).join('')}</select>
+<div class="fc2"><div><label>ব্যবহার শুরু</label><input type="date" name="start" value="${fv.start}" required></div><div><label>মেয়াদ শেষ (ঐচ্ছিক)</label><input type="date" name="end" value="${fv.end||''}"></div></div>
+<div class="pre"><span class="m">মেয়াদ বসান:</span>${[['৭ দিন',7,'d'],['৩০ দিন',30,'d'],['৩ মাস',3,'m'],['১ বছর',1,'y']].map(([l,n,u])=>`<button type="button" class="g" data-a="pre" data-n="${n}" data-u="${u}">+ ${l}</button>`).join('')}<button type="button" class="g" data-a="pre" data-n="0">মেয়াদ নেই</button></div>
+<input name="note" placeholder="নোট (ঐচ্ছিক)" value="${ex(fv.note)}" maxlength="120" style="flex:1 1 100%">
+<button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="icancel">বাতিল</button>':''}</form></section>
+<section class="card wide"><h2>সব জিনিস <span class="pill">${bn(all.length)} টি</span></h2>${all.length?`<div class="chips">${['',...CATS].map(c=>`<button class="g${c==CAT?' on':''}" data-a="cat" data-c="${c}">${c||'সব'}</button>`).join('')}</div>`:''}${shown.length?`<div class="ig">${shown.map(card).join('')}</div>`:'<div class="m">এখনো কিছু যোগ করা হয়নি — কোন জিনিস কবে থেকে ব্যবহার করছেন আর মেয়াদ কবে শেষ, যোগ করে রাখুন।</div>'}</section>`}
+function pcH(){const L=[...S.pc].sort((a,b)=>(a.k?1:0)-(b.k?1:0)||(b.u?1:0)-(a.u?1:0)),open=L.filter(x=>!x.k),dn=S.pc.length-open.length,mins=open.reduce((s,x)=>s+(x.m||0),0),pct=S.pc.length?Math.round(dn/S.pc.length*100):0,nx=open[0],em=E2!=null?S.pc.find(t=>t.id==E2):null;if(E2!=null&&!em)E2=null;const fv=em||{t:'',m:'',u:0};
+return `<section class="card wide c1"><h2>কম্পিউটারে আজ <span class="pill">${bn(dn)}/${bn(S.pc.length)}</span></h2>${nx?`<div class="m">এখন যেটা করুন</div><div class="hn">${ex(nx.t)}</div><div class="hw">${nx.u?'<span class="pill">জরুরি</span>':''}${nx.m?`<span class="pill">${tm(nx.m)}</span>`:''}${mins?`<span class="pill">মোট বাকি ${tm(mins)}</span>`:''}</div>`:`<div class="m">${S.pc.length?'কম্পিউটারের সব কাজ শেষ':'কম্পিউটারে কী কী করবেন, নিচে যোগ করুন।'}</div>`}<div class="bar"><i style="width:${pct}%"></i></div></section>
+<section class="card wide"><h2>${em?'কাজ এডিট':'নতুন কাজ'}</h2><form id="pf"><input name="t" placeholder="কম্পিউটারে কী করবেন" value="${ex(fv.t)}" required maxlength="120" style="flex:3 1 220px"><input name="m" type="number" min="0" max="999" placeholder="মিনিট (ঐচ্ছিক)" value="${fv.m||''}" style="flex:1 1 120px"><select name="u" style="flex:1 1 110px"><option value="0">সাধারণ</option><option value="1"${fv.u?' selected':''}>জরুরি</option></select><button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="pcancel">বাতিল</button>':''}</form></section>
+<section class="card wide"><h2>কাজের তালিকা <span class="pill">${bn(open.length)} টি বাকি</span></h2>${L.length?L.map(x=>`<div class="row"><label class="pk${x.k?' dn':''}"><input type="checkbox" class="chk" data-a="pk" data-i="${x.id}" ${x.k?'checked':''}><span>${ex(x.t)}</span><span class="m">${[x.u?'জরুরি':'',x.m?tm(x.m):''].filter(Boolean).join(' · ')}</span></label><span class="bt"><button class="x ed" data-a="pedit" data-i="${x.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="pdel" data-i="${x.id}" aria-label="মুছুন" title="মুছুন">✕</button></span></div>`).join('')+(dn?'<div style="margin-top:12px"><button type="button" class="g" data-a="pclr">সম্পন্নগুলো মুছুন</button></div>':''):'<div class="m">এখনো কোনো কাজ নেই</div>'}</section>`}
+function render(){const sy=window.scrollY,K=key(new Date());root.dataset.t=S.theme||0;root.dataset.d=S.dark||0;
+$.innerHTML=`<header><h1>জিনিস</h1><div class="sub">কোন জিনিস কত দিন চলছে, মেয়াদ কত বাকি · কম্পিউটারের কাজ</div></header><div class="tabs"><button class="${TAB?'':'on'}" data-a="tab" data-i="0">জিনিস ও মেয়াদ</button><button class="${TAB?'on':''}" data-a="tab" data-i="1">কম্পিউটারের কাজ</button></div><div class="grid">${TAB?pcH():itH(K)}</div>`;if(sy>0)window.scrollTo(0,sy)}
+const go=id=>{const f=document.getElementById(id);if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=f.elements[0];if(n)n.focus({preventScroll:true})}};
+$.addEventListener('click',e=>{const bt=e.target.closest('[data-a]');if(!bt||bt.type=='checkbox')return;const a=bt.dataset.a,i=bt.dataset.i,K=key(new Date());
+if(a=='tab'){TAB=+i;render();return}
+if(a=='cat'){CAT=bt.dataset.c;render();return}
+if(a=='pre'){const f=bt.closest('form'),n=+bt.dataset.n;if(!n){f.elements.end.value='';return}const d=D0(f.elements.start.value||K),u=bt.dataset.u;if(u=='d')d.setDate(d.getDate()+n);else if(u=='m')d.setMonth(d.getMonth()+n);else d.setFullYear(d.getFullYear()+n);f.elements.end.value=key(d);return}
+if(a=='iedit'){E=+i;render();go('if');return}
+if(a=='icancel'){E=null;render();return}
+if(a=='renew'){const t=S.items.find(x=>x.id==i);if(!t)return;hconfirm(t.name,{title:'আজ থেকে নবায়ন করবেন?',ok:'হ্যাঁ, নবায়ন'}).then(ok=>{if(!ok)return;const sp=t.end?diff(t.start,t.end):0;t.start=K;if(t.end){const d=D0(K);d.setDate(d.getDate()+sp);t.end=key(d)}t.ren=(t.ren||0)+1;save();render()});return}
+if(a=='idel'){const t=S.items.find(x=>x.id==i);hconfirm(t?t.name:'',{title:'জিনিসটি মুছে ফেলবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(!ok)return;if(E==i)E=null;S.items=S.items.filter(x=>x.id!=i);save();render()});return}
+if(a=='pedit'){E2=+i;render();go('pf');return}
+if(a=='pcancel'){E2=null;render();return}
+if(a=='pdel'){S.pc=S.pc.filter(x=>x.id!=i);if(E2==i)E2=null;save();render();return}
+if(a=='pclr'){hconfirm('সম্পন্ন সব কাজ তালিকা থেকে মুছে যাবে।',{title:'সম্পন্নগুলো মুছবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(ok){S.pc=S.pc.filter(x=>!x.k);save();render()}})}});
+$.addEventListener('change',e=>{const el=e.target;if(el.dataset.a!='pk')return;const x=S.pc.find(t=>t.id==el.dataset.i);if(x){x.k=el.checked;save();render()}});
+$.addEventListener('submit',e=>{e.preventDefault();const F=e.target,f=new FormData(F),K=key(new Date()),ok=/^\d{4}-\d\d-\d\d$/;
+if(F.id=='if'){const name=(f.get('name')||'').trim(),st=ok.test(f.get('start')||'')?f.get('start'):K,en=ok.test(f.get('end')||'')?f.get('end'):'';if(!name)return;
+if(en&&en<st){F.elements.end.setCustomValidity('মেয়াদ শেষের তারিখ শুরুর আগে হতে পারে না');F.elements.end.reportValidity();F.elements.end.setCustomValidity('');return}
+const v={name,cat:f.get('cat'),start:st,end:en,note:(f.get('note')||'').trim()},cur=E!=null?S.items.find(t=>t.id==E):null;
+if(cur){Object.assign(cur,v);E=null}else S.items.push(Object.assign({id:Date.now(),ren:0},v));save();render();return}
+const t=(f.get('t')||'').trim();if(!t)return;const v={t,m:Math.max(0,+f.get('m')||0),u:f.get('u')=='1'?1:0},cur=E2!=null?S.pc.find(x=>x.id==E2):null;
+if(cur){Object.assign(cur,v);E2=null}else S.pc.push(Object.assign({id:Date.now(),k:false},v));save();render();const n=document.querySelector('#pf [name=t]');if(n&&!cur)n.focus({preventScroll:true})});
+render();
+</script><script src="pwa.js"></script></body></html>
