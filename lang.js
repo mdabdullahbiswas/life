@@ -231,7 +231,7 @@ const D={
 'এই ডিভাইসে সিঙ্ক বন্ধ হবে। শিটের তথ্য ও এই ডিভাইসের তথ্য থেকে যাবে।':'Sync will stop on this device. The Sheet data and this device\u2019s data will both remain.',
 'অনুমতি দেওয়া হয়নি':'Permission was not granted',
 /* হেডার মেনু */
-'খাতা':'Ledger','ব্যাগ':'Bags','প্রধান মেনু':'Main menu','মেনু':'Menu','সংযোগ হচ্ছে…':'Connecting…','সংযোগ সফল ✓':'Connected ✓','সংযোগ হয়নি:':'Connection failed:',
+'খাতা':'Ledger','ব্যাগ':'Bags','প্রধান মেনু':'Main menu','মেনু':'Menu','ইবাদত':'Worship','অর্থ ও জিনিস':'Money & Things','শেখা':'Learning','আরো':'More','সব পেজ':'All pages','প্রিয় বদলান':'Edit favorites','নিচের মেনু':'Bottom menu','পেজের নাম লিখুন…':'Type a page name…','কিছু পাওয়া যায়নি':'Nothing found','সংযোগ হচ্ছে…':'Connecting…','সংযোগ সফল ✓':'Connected ✓','সংযোগ হয়নি:':'Connection failed:',
 /* নামাজ পেজ */
 'সুন্নতে মুয়াক্কাদা':'Sunnah Muakkadah',
 'রাসূল (সা.) নিয়মিত আদায় করতেন; বিনা কারণে ছেড়ে দেওয়া উচিত নয়।':'The Prophet (ﷺ) prayed it regularly; it should not be left without a reason.',
@@ -575,6 +575,7 @@ function tr(s){
  /* সেটিং পেজ: সময়/সংখ্যা বসানো বাক্য */
  const Pl=(n,w)=>(+num(n)===1?'1 '+w:num(n)+' '+w+'s');
  s=s.replace(new RegExp('^(.+) দেখান$'),'Show $1');
+ s=s.replace(new RegExp('^নিচের বারের জন্য সর্বোচ্চ ('+BD+'+)টি বাছুন \\((.+)\\)$'),'Pick up to $1 for the bottom bar ($2)');
  s=s.replace(new RegExp('🔥 ('+BD+'+) দিন সব ওয়াক্ত','g'),(_,n)=>'🔥 '+Pl(n,'day')+' · all prayers');
  s=s.replace(new RegExp('🔥 ('+BD+'+) দিন টানা সব ওয়াক্ত','g'),(_,n)=>'🔥 '+Pl(n,'day')+' in a row · all prayers');
  s=s.replace(new RegExp('('+BD+'+) মিনিট পরে \\(','g'),'In $1 min (');
