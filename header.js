@@ -3,7 +3,8 @@
    কম্পিউটার: লোগো · ৪টি বিভাগ (ড্রপডাউন) · সার্চ · ⚙
    ফোন (৭৬৮px এর নিচে): উপরে লোগো/সার্চ/⚙, নিচে ৪টি প্রিয় পেজ + "আরো"।
    প্রিয় পেজ বাছাই: "আরো" চেপে "প্রিয় বদলান" — ব্রাউজারে সেভ থাকে (localStorage: hdr_fav)।
-   English মোডের শব্দ lang.js এ যোগ করা আছে (নতুন লেখা যোগ করলে সেখানেও করুন): আজ, ইবাদত, অর্থ ও জিনিস, শেখা, আরো, খুঁজুন,
+   অর্থ = হিসাব + খাতা (hisab.html ও invoice.html), পেজের মাথায় ট্যাব দেখায় — TABSETS দেখুন।
+   English মোডের শব্দ lang.js এ যোগ করা আছে (নতুন লেখা যোগ করলে সেখানেও করুন): আজ, ইবাদত, অর্থ, অর্থ ও জিনিস, শেখা, আরো, খুঁজুন,
    সব পেজ, প্রিয় বদলান, পেজের নাম লিখুন…, কিছু পাওয়া যায়নি। */
 (function(){
 if(window.__hdr)return;window.__hdr=1;
@@ -16,6 +17,7 @@ people:['tasks.html#meet','সাক্ষাৎ','<circle cx="9" cy="8" r="3.2"
 namaz:['namaz.html','নামাজ','<path d="M5 21v-7a7 7 0 0 1 14 0v7"/><path d="M12 3v4"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/>'],
 roza:['roza.html','রোজা','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
 study:['study.html','পড়া','<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>'],
+fin:['hisab.html','অর্থ','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1"/>'],
 hisab:['hisab.html','হিসাব','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1"/>'],
 invoice:['invoice.html','খাতা','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
 bags:['bags.html','ব্যাগ','<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
@@ -23,20 +25,24 @@ items:['items.html','জিনিস','<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><pat
 pc:['tasks.html#pc','কম্পিউটারের কাজ','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],
 settings:['settings.html','সেটিং','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>']};
 /* বিভাগ — সেটিং আলাদা ⚙ আইকন */
-const GROUPS=[['আজ',['index','tasks']],['ইবাদত',['namaz','roza']],['অর্থ ও জিনিস',['hisab','invoice','items','bags']],['শেখা',['study']]];
-const DEF=['index','tasks','namaz','hisab'];
+const GROUPS=[['আজ',['index','tasks']],['ইবাদত',['namaz','roza']],['অর্থ ও জিনিস',['fin','items','bags']],['শেখা',['study']]];
+const DEF=['index','tasks','namaz','fin'];
 /* people (সাক্ষাৎ) ও pc এখন কাজ পেজের ট্যাব — মেনুতে নয়, শুধু সার্চে */
-const ORDER=Object.keys(P).filter(k=>k!=='people'&&k!=='pc');
-const SRCH=ORDER.concat(['people','pc']);
+/* hisab ও invoice (খাতা) এখন 'অর্থ' পেজের ট্যাব — মেনুতে একটি 'অর্থ', সার্চে তিনটিই */
+const AL={hisab:'fin',invoice:'fin'};
+const ORDER=Object.keys(P).filter(k=>k!=='people'&&k!=='pc'&&!AL[k]);
+const SRCH=ORDER.concat(['people','pc','hisab','invoice']);
+/* ট্যাব-সেট: যে পেজগুলো একসাথে একটি মেনু-আইটেমের ভেতরে ট্যাব হয়ে থাকে। নতুন একত্রীকরণ হলে এখানে যোগ করুন */
+const TABSETS={fin:[['hisab.html','হিসাব'],['invoice.html','খাতা']]};
 /* সার্চে English শব্দেও খোঁজা যাবে */
-const KW={index:'home',tasks:'tasks todo',people:'meet meeting people persons',pc:'computer pc tasks',namaz:'namaz salah prayer',roza:'roza fasting ramadan',study:'study learn read',hisab:'accounts money finance',invoice:'ledger transactions',bags:'bags',items:'items things',settings:'settings'};
+const KW={index:'home',tasks:'tasks todo',people:'meet meeting people persons',pc:'computer pc tasks',namaz:'namaz salah prayer',roza:'roza fasting ramadan',study:'study learn read',fin:'money finance accounts ledger',hisab:'accounts money finance',invoice:'ledger transactions khata',bags:'bags',items:'items things',settings:'settings'};
 const GKW={'আজ':'today','ইবাদত':'worship','অর্থ ও জিনিস':'money things','শেখা':'learning','সেটিং':'settings'};
 const SEARCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 const GEAR=P.settings[2];
 const MORE='<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>';
 const CHEV='<path d="M6 9l6 6 6-6"/>';
-const CSS=`.nvw,.hbb,.hsh,.hq{--na:var(--a,#B8892B);--na2:var(--a2,#E2C275);--ng:var(--g,#8A6420);--nt:var(--t,#2B2118);--nm:var(--m,#7A6A55);--nbg:var(--bg,#FBF7EE);--non:var(--on,#1F1608);--nsh:var(--sh,rgba(184,137,43,.38));--nvx:20px;font-family:"Noto Serif Bengali",Inter,serif;line-height:1.3;text-align:left}
-.nvw *,.nvw *::before,.nvw *::after,.hbb *,.hsh *,.hq *{box-sizing:border-box}
+const CSS=`.nvw,.hbb,.hsh,.hq,.hts{--na:var(--a,#B8892B);--na2:var(--a2,#E2C275);--ng:var(--g,#8A6420);--nt:var(--t,#2B2118);--nm:var(--m,#7A6A55);--nbg:var(--bg,#FBF7EE);--non:var(--on,#1F1608);--nsh:var(--sh,rgba(184,137,43,.38));--nvx:20px;font-family:"Noto Serif Bengali",Inter,serif;line-height:1.3;text-align:left}
+.nvw *,.nvw *::before,.nvw *::after,.hbb *,.hsh *,.hq *,.hts *{box-sizing:border-box}
 body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:49;background:var(--bg,#FBF7EE);pointer-events:none}
 .hdr-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .nvw{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);font-size:14px}
@@ -69,6 +75,13 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .nvw .nvgr:hover{background:color-mix(in srgb,var(--na) 14%,transparent);color:var(--nt)}
 .nvw .nvgr.on{color:var(--non);background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na))}
 .nvw a:focus-visible,.nvw button:focus-visible,.hbb a:focus-visible,.hbb button:focus-visible,.hsh a:focus-visible,.hsh button:focus-visible{outline:2px solid var(--na);outline-offset:2px}
+/* ===== পেজের ভেতরের ট্যাব (যেমন অর্থ → হিসাব | খাতা) ===== */
+.hts{max-width:1120px;margin:0 auto;padding:14px 18px 0;font-size:14px}
+.hts .tb{display:flex;gap:4px;padding:4px;width:fit-content;max-width:100%;border-radius:14px;background:color-mix(in srgb,var(--nt) 5%,transparent);border:1px solid color-mix(in srgb,var(--na) 26%,transparent)}
+.hts .tb a{display:flex;align-items:center;justify-content:center;min-width:104px;height:38px;padding:0 20px;border-radius:10px;text-decoration:none;white-space:nowrap;color:var(--nm);color:color-mix(in srgb,var(--nt) 72%,transparent);font:600 14px "Noto Serif Bengali",Inter,serif;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s}
+.hts .tb a:hover{color:var(--nt);background:color-mix(in srgb,var(--na) 14%,transparent)}
+.hts .tb a.on{color:var(--non);font-weight:700;background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na));box-shadow:0 8px 16px -10px var(--nsh)}
+.hts a:focus-visible{outline:2px solid var(--na);outline-offset:2px}
 /* ===== ফোনের বটম বার ===== */
 .hbb,.hsh{display:none}
 /* ===== বটম শিট (আরো) ===== */
@@ -107,6 +120,9 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .hq .ls p{margin:0;padding:18px 12px;text-align:center;color:var(--nm);font-size:13.5px}
 :root[data-d="1"] .nvd{box-shadow:0 24px 50px -20px rgba(0,0,0,.85)}
 @media(max-width:767px){
+ .hts{padding:12px 16px 0}
+ .hts .tb{width:100%}
+ .hts .tb a{flex:1;min-width:0;padding:0 10px}
  .nvls,.nvq kbd{display:none}
  .nvw{--nvx:16px}
  .nv{min-height:58px}
@@ -129,15 +145,15 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 }
 @media(max-width:340px){.hsh .gd{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.nvw::before,.nvw .nvl,.nvd,.nvl .hdr-ico,.hsh .pn,.hsh .sc,.hq .sc,.hq .bx,.hbb .hbi i{transition:none!important}}
-@media print{.nvw,.hbb,.hsh,.hq{display:none!important}body::after{display:none}body{padding-bottom:0!important}}
+@media print{.nvw,.hbb,.hsh,.hq,.hts{display:none!important}body::after{display:none}body{padding-bottom:0!important}}
 `;
 const norm=p=>decodeURIComponent(p||'').replace(/\/+$/,'').split('/').pop().replace(/\.html$/i,'')||'index';
-const cur=norm(location.pathname);
+const raw=norm(location.pathname),cur=AL[raw]||raw;
 const ico=d=>'<svg class="hdr-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+d+'</svg>';
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-const getFav=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(a)){const f=ORDER.filter(k=>k!=='settings'&&a.indexOf(k)>-1).slice(0,MAXFAV);if(f.length)return f}}catch(e){}return DEF.slice()};
+const getFav=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(a)){a=a.map(k=>AL[k]||k);const f=ORDER.filter(k=>k!=='settings'&&a.indexOf(k)>-1).slice(0,MAXFAV);if(f.length)return f}}catch(e){}return DEF.slice()};
 const setFav=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
-const groupOf=id=>(GROUPS.find(g=>g[1].indexOf(id)>-1)||[id==='people'||id==='pc'?'আজ':'সেটিং'])[0];
+const groupOf=id=>(GROUPS.find(g=>g[1].indexOf(AL[id]||id)>-1)||[id==='people'||id==='pc'?'আজ':'সেটিং'])[0];
 const aOn=id=>id===cur?' aria-current="page"':'';
 function build(){
  if(document.getElementById('hdr-css'))return;
@@ -152,6 +168,8 @@ function build(){
   +'<button type="button" class="nvq" aria-label="খুঁজুন">'+ico(SEARCH)+'<span class="nvqt">খুঁজুন</span><kbd>Ctrl K</kbd></button>'
   +'<a class="nvgr'+(cur==='settings'?' on':'')+'" href="settings.html" aria-label="সেটিং"'+aOn('settings')+'>'+ico(GEAR)+'</a></nav></div></div>';
  document.body.insertAdjacentHTML('afterbegin',head);
+ const TS=TABSETS[cur];
+ if(TS)document.querySelector('.nvw').insertAdjacentHTML('afterend','<div class="hts"><nav class="tb" aria-label="'+P[cur][1]+'">'+TS.map(t=>'<a href="'+t[0]+'"'+(norm(t[0])===raw?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav></div>');
  document.body.insertAdjacentHTML('beforeend',
   '<nav class="hbb" aria-label="নিচের মেনু"></nav>'
   +'<div class="hsh" role="dialog" aria-modal="true" aria-label="সব পেজ"><div class="sc"></div><div class="pn"><div class="gr"></div><div class="hd"><b>সব পেজ</b><button type="button" class="eb">প্রিয় বদলান</button></div><p class="ht"></p><div class="bd"></div></div></div>'
