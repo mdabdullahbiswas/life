@@ -301,15 +301,53 @@ html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll
 .card .x.se{width:26px;height:26px;font-size:12px;flex:none}
 @media (hover:hover){.card .x.se{opacity:0;transition:opacity .2s,background .2s,color .2s,border-color .2s}.sbr:hover .x.se,.card .x.se:focus-visible{opacity:1}}
 @media (prefers-reduced-motion:reduce){.sti{animation:none!important;transition:none!important}}
+
+/* ── ট্যাব · সাক্ষাৎ · কম্পিউটারের কাজ ── */
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;border:1px solid var(--b);width:max-content;max-width:100%;margin:0 0 22px;flex-wrap:wrap}
+.tabs button{background:transparent;color:var(--m);border:0;box-shadow:none;padding:9px 18px;border-radius:9px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.tabs button:hover{background:color-mix(in srgb,var(--a) 12%,transparent);box-shadow:none}
+.tabs button.on,.tabs button.on:hover{background:linear-gradient(135deg,var(--a2),var(--a));color:var(--on)}
+.tabs .tc{min-width:20px;padding:0 6px;border-radius:99px;font-size:11.5px;line-height:20px;text-align:center;background:color-mix(in srgb,var(--a) 22%,transparent);color:var(--p)}
+.tabs button.on .tc{background:rgba(0,0,0,.14);color:var(--on)}
+@media (max-width:560px){.tabs{width:100%}.tabs button{flex:1 1 auto;justify-content:center;padding:9px 10px;font-size:13px}}
+.hn{font-size:clamp(24px,5vw,32px);font-weight:700;line-height:1.3}
+.hw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.nt{margin-top:12px;padding:10px 14px;border-radius:12px;font-size:13.5px;background:rgba(224,184,79,.1);border:1px solid rgba(224,184,79,.3)}
+.nt b{display:block;font-size:11.5px;color:var(--a2);letter-spacing:.3px;margin-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.col{padding:14px 16px;border-radius:14px;border:1px solid var(--b);background:rgba(255,255,255,.04)}
+.ct{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--a2);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.ct::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a)}
+.it{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14.5px;cursor:pointer}
+.it .chk{margin-top:2px}.it.dn span{color:var(--m);text-decoration:line-through}
+.hb{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.c1 .hb button:not(.g):not(.x),.c1 .hb button:not(.g):not(.x):hover{background:linear-gradient(135deg,var(--a2),var(--a));color:var(--on);border-color:transparent}
+.c1 .hb button.g{color:var(--t)}
+.fl{flex:1 1 100%;font-size:12.5px;font-weight:600;color:var(--m);margin-bottom:-4px}
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;flex:1 1 100%}
+.fc label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--p)}
+#cr:empty{display:none}#cr{flex:1 1 100%}
+textarea{font-family:"Noto Serif Bengali",Inter,serif;width:100%;resize:vertical;min-height:92px;line-height:1.7;border-radius:10px;padding:10px 13px;font-size:14px;min-width:0;color:var(--t);background:color-mix(in srgb,var(--bg) 55%,#fff);border:1px solid color-mix(in srgb,var(--t) 14%,transparent)}
+:root[data-d="1"] textarea{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+.res{margin:-4px 0 10px;padding:8px 12px;border-radius:10px;font-size:13px;background:color-mix(in srgb,var(--a) 9%,transparent);border-left:3px solid var(--a)}
+.pr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--b)}.pr:last-child{border:0}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--on);background:linear-gradient(135deg,var(--a2),var(--a))}
+.pr>div:nth-child(2){flex:1;min-width:0}.pr b{font-size:15px}
+.pr .pn{font-size:13px;margin-top:3px}
+.row .bt{display:flex;flex:none}
+.card .x.ok:hover{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--p);border-color:color-mix(in srgb,var(--a) 40%,transparent)}
+.pk{display:flex;gap:12px;align-items:center;min-width:0}.pk.dn span:first-of-type{color:var(--m);text-decoration:line-through}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const $=document.getElementById('app'),root=document.documentElement;
-let S={theme:0,dark:0,tasks:[],done:{},skip:{},sd:{}};
+let S={theme:0,dark:0,tasks:[],done:{},skip:{},sd:{},people:[],meets:[],pc:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
+if(!Array.isArray(S.people))S.people=[];if(!Array.isArray(S.meets))S.meets=[];if(!Array.isArray(S.pc))S.pc=[];
 if(!S.skip||typeof S.skip!=='object')S.skip={};if(!S.sd||typeof S.sd!=='object')S.sd={};
 /* শুধু এই পেজের নিজের কী (OWN) লিখি; থিম, ভাষা ইত্যাদি সেটিং সর্বশেষ সংরক্ষিত অবস্থা থেকেই থাকে */
-const OWN=['tasks','done','bags','skip','sd','ovFrom'];
+const OWN=['tasks','done','bags','skip','sd','ovFrom','people','meets','pc'];
 const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}if(!c||typeof c!=='object'||Array.isArray(c))c={};OWN.forEach(k=>{if(S[k]!==undefined)c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const ex=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let E=null; /* এডিট করা কাজের id */
@@ -350,15 +388,124 @@ S.tasks.forEach(t=>{if(!t.start)return;const miss=k=>!(dn[k]||{})[t.id]&&!(sk[k]
 if(t.type=='once'){if(t.start<T&&miss(t.start))out.push({t,k:t.start});return}
 for(let i=1;i<=30;i++){const d=new Date(now);d.setDate(d.getDate()-i);const k=key(d);if(k<S.ovFrom||k<t.start)break;if(due(t,d)&&miss(k))out.push({t,k})}});
 return out.sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:byTime(a.t,b.t))}
-function render(){const sy=window.scrollY,now=new Date(),K=key(now);if(!S.ovFrom){S.ovFrom=K;save()}const et=E!=null?S.tasks.find(t=>t.id==E):null;if(E!=null&&!et)E=null;const fv=et||{title:'',start:key(now),type:'once',n:3,time:'',subs:[]},sel=v=>fv.type==v?' selected':'';root.dataset.t=S.theme||0;root.dataset.d=S.dark||0;
-const tt=S.tasks.filter(t=>due(t,now)).sort(byTime),dn=tt.filter(t=>(S.done[K]||{})[t.id]),pct=tt.length?Math.round(dn.length/tt.length*100):0;
-const week=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);const L=S.tasks.filter(t=>due(t,d)).sort(byTime);return{d,L}});
+/* ── এক পেজে তিন ট্যাব: আজকের কাজ · সাক্ষাৎ · কম্পিউটারের কাজ ──
+   ডেটা আগের মতোই dl কী-তে: people, meets (সাক্ষাৎ) ও pc (কম্পিউটারের কাজ)। */
+const HX=(function(){
+const MC=[['say','যা বলব'],['do','যা করব'],['take','যা নিব / দেব']];
+let TAB=0,ME=null,DN='',E2=null;
+const hashTab=()=>{const h=(location.hash||'').slice(1);return h=='meet'?1:h=='pc'?2:0};
+TAB=hashTab();
+const setHash=()=>{try{history.replaceState(null,'',TAB==1?'#meet':TAB==2?'#pc':location.pathname+location.search)}catch(e){}};
+const PP=id=>S.people.find(p=>p.id==id)||{name:'',note:''};
+const dl=d=>bn(+d.slice(8))+' '+MON[+d.slice(5,7)-1];
+const when=m=>{const t=new Date(key(new Date())+'T00:00'),d=new Date(m.date+'T00:00'),k=Math.round((d-t)/864e5);return(k==0?'আজ':k==1?'আগামীকাল':k==-1?'গতকাল':DAY[d.getDay()]+', '+dl(m.date))+(m.time?' · '+tf(m.time):'')};
+const cmp=(a,b)=>(a.date+(a.time||'99:99')).localeCompare(b.date+(b.time||'99:99'));
+const mc=m=>{let n=0,k=0;MC.forEach(([c])=>(m[c]||[]).forEach(x=>{n++;if(x.k)k++}));return[k,n]};
+const tm=n=>{const h=Math.floor(n/60),m=n%60;return(h?bn(h)+' ঘণ্টা ':'')+(m||!h?bn(m)+' মিনিট':'')};
+/* আগের সাক্ষাতের যে কথা/কাজ/জিনিস বাকি ছিল */
+function pend(name){const p=S.people.find(x=>x.name.toLowerCase()==String(name||'').trim().toLowerCase()),o={say:[],do:[],take:[]};if(!p)return[o,0];let n=0;
+S.meets.filter(m=>m.pid==p.id&&m.id!=ME).sort(cmp).forEach(m=>MC.forEach(([c])=>(m[c]||[]).forEach(x=>{if(!x.k&&!o[c].includes(x.t)){o[c].push(x.t);n++}})));return[o,n]}
+const crH=name=>{const n=pend(name)[1];return n?`<button type="button" class="g" data-a="mcarry">↻ আগের বাকি ${bn(n)} টি যোগ করুন</button>`:''};
+const ff=(id,n)=>{const f=document.getElementById(id);if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const x=f.elements[n];if(x)x.focus({preventScroll:true})}};
+
+/* ── আজকের কাজের কার্ডে সাক্ষাৎ ── */
+const meetRow=m=>{const[k,n]=mc(m);
+return `<div class="tk"><div class="row"><label style="display:flex;gap:10px;align-items:center;${m.fin?'color:var(--m)':''}"><input type="checkbox" class="chk" data-a="mfin2" data-m="${m.id}" ${m.fin?'checked':''}><span style="${m.fin?'text-decoration:line-through':''}">সাক্ষাৎ · ${ex(PP(m.pid).name)}</span></label><span class="m" style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end">${[m.time?tf(m.time):'',m.place?ex(m.place):'',n?'প্রস্তুতি '+bn(k)+'/'+bn(n):''].filter(Boolean).join(' · ')}<button class="x ed" data-a="mopen" data-i="${m.id}" aria-label="খুলুন" title="খুলুন">✎</button></span></div></div>`};
+function today(K,tt,dn){
+ const tz=S.meets.filter(m=>m.date==K).sort(cmp),pcn=S.pc.filter(x=>!x.k).length;
+ const html=[...tt.map(t=>({k:t.time||'99:99',h:rowT(t,K,false)})),...tz.map(m=>({k:m.time||'99:99',h:meetRow(m)}))].sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0).map(x=>x.h).join('');
+ const pc=pcn?`<div class="m" style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">কম্পিউটারের কাজ বাকি: ${bn(pcn)} টি <button type="button" class="g" data-a="tab" data-i="2" style="padding:6px 14px">খুলুন</button></div>`:'';
+ return{TT:tt.length+tz.length,DD:dn.length+tz.filter(m=>m.fin).length,html,pc}}
+const week=d=>S.meets.filter(m=>m.date==key(d)&&!m.fin).sort(cmp);
+const weekRows=M=>M.map(m=>`<div class="sr"><span>সাক্ষাৎ · ${ex(PP(m.pid).name)}</span><span>${m.time?tf(m.time):''}</span></div>`).join('');
+
+/* ── ট্যাব বার ── */
+const tabsH=()=>{const mn=S.meets.filter(m=>!m.fin&&m.date>=key(new Date())).length,pn=S.pc.filter(x=>!x.k).length;
+return `<div class="tabs" role="tablist">${[['আজকের কাজ',0,0],['সাক্ষাৎ',1,mn],['কম্পিউটারের কাজ',2,pn]].map(([l,i,c])=>`<button type="button" role="tab" aria-selected="${TAB==i}" class="${TAB==i?'on':''}" data-a="tab" data-i="${i}">${l}${c?` <span class="tc">${bn(c)}</span>`:''}</button>`).join('')}</div>`};
+
+/* ── সাক্ষাৎ ট্যাব ── */
+function meetH(){const K=key(new Date());
+const em=ME!=null?S.meets.find(x=>x.id==ME):null;if(ME!=null&&!em)ME=null;
+const fv=em?{name:PP(em.pid).name,date:em.date,time:em.time,place:em.place,say:em.say,do:em.do,take:em.take,res:em.res}:{name:DN,date:K,time:'',place:'',say:[],do:[],take:[],res:''};
+const fp=S.people.find(p=>p.name.toLowerCase()==fv.name.toLowerCase());
+const up=S.meets.filter(m=>!m.fin).sort(cmp),hero=up.find(m=>m.date>=K)||up[0];
+let hh;if(hero){const[k,n]=mc(hero),p=PP(hero.pid);hh=`<h2>পরের সাক্ষাৎ <span class="pill">${bn(k)}/${bn(n)}</span></h2><div class="hn">${ex(p.name)}</div><div class="hw"><span class="pill">${when(hero)}</span>${hero.place?`<span class="pill">${ex(hero.place)}</span>`:''}</div>${p.note?`<div class="nt"><b>মনে রাখার কথা</b>${ex(p.note)}</div>`:''}<div class="cols">${MC.map(([c,l])=>{const L=hero[c]||[];return `<div class="col"><div class="ct">${l}</div>${L.length?L.map((x,j)=>`<label class="it${x.k?' dn':''}"><input type="checkbox" class="chk" data-a="mit" data-m="${hero.id}" data-c="${c}" data-j="${j}" ${x.k?'checked':''}><span>${ex(x.t)}</span></label>`).join(''):'<div class="m">—</div>'}</div>`}).join('')}</div><div class="bar"><i style="width:${n?Math.round(k/n*100):0}%"></i></div>${n&&k==n?'<div class="okb">সব প্রস্তুতি শেষ</div>':''}<div class="hb"><button type="button" data-a="mfin" data-i="${hero.id}">সাক্ষাৎ শেষ হলো</button><button type="button" class="g" data-a="medit" data-i="${hero.id}">✎ এডিট</button></div>`}
+else hh=`<h2>পরের সাক্ষাৎ</h2><div class="m">কোনো আসন্ন সাক্ষাৎ নেই। নিচে নতুন সাক্ষাৎ যোগ করুন — কী বলবেন, কী করবেন, কী নেবেন আগেই গুছিয়ে রাখুন।</div>`;
+const all=[...S.meets].sort((a,b)=>cmp(b,a));
+const ppl=S.people.map(p=>{const ms=S.meets.filter(m=>m.pid==p.id&&m.date<=K).sort(cmp);return{p,n:S.meets.filter(m=>m.pid==p.id).length,last:ms.length?ms[ms.length-1].date:''}}).sort((a,b)=>b.n-a.n);
+return `<section class="card wide c1">${hh}</section>
+<section class="card wide c2" id="mc"><h2>${em?'সাক্ষাৎ এডিট':'নতুন সাক্ষাৎ'}</h2>${em?`<div class="ebn">${ex(fv.name)}<button type="button" class="x" data-a="mcancel" style="margin-left:auto">✕</button></div>`:''}
+<form id="mf"><input name="name" id="pn" list="pl" placeholder="কার সাথে দেখা" value="${ex(fv.name)}" required autocomplete="off" style="flex:2 1 180px"><datalist id="pl">${S.people.map(p=>`<option value="${ex(p.name)}">`).join('')}</datalist><input type="date" name="date" value="${fv.date}" required aria-label="তারিখ" style="flex:1 1 140px"><input type="time" name="time" value="${fv.time||''}" aria-label="সময়" style="flex:1 1 120px"><input name="place" placeholder="কোথায় (ঐচ্ছিক)" value="${ex(fv.place)}" maxlength="80">
+<div id="cr">${em?'':crH(fv.name)}</div>
+<div class="fl">প্রতি লাইনে একটি করে লিখুন</div>
+<div class="fc">${[['say','যা বলব','যেমন: ভাইয়ার চাকরির খবর জিজ্ঞেস করা'],['do','যা করব','যেমন: কাজের কথা মিটিয়ে নেওয়া'],['take','যা নিব / দেব','যেমন: বইটা ফেরত দেওয়া']].map(([c,l,ph])=>`<div><label>${l}</label><textarea name="${c}" id="t_${c}" placeholder="${ph}">${ex((fv[c]||[]).map(x=>x.t).join('\n'))}</textarea></div>`).join('')}</div>
+<div class="tbx" style="flex:1 1 100%"><div class="fl" style="margin-bottom:6px">এই মানুষটির সম্পর্কে মনে রাখার কথা</div><input name="note" placeholder="যেমন: চা পছন্দ করেন, মেয়ের পরীক্ষা সামনে" value="${ex(fp?fp.note:'')}" maxlength="200" style="width:100%"></div>
+${em?`<div style="flex:1 1 100%"><div class="fl" style="margin-bottom:6px">দেখা হওয়ার পর — কী কথা হলো / ফলাফল</div><textarea name="res" style="min-height:70px">${ex(fv.res)}</textarea></div>`:''}
+<button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="mcancel">বাতিল</button>':''}</form></section>
+<section class="card wide c4"><h2>সব সাক্ষাৎ <span class="pill">${bn(all.length)} টি</span></h2>${all.length?all.map(m=>{const[k,n]=mc(m);return `<div class="row"><span>${ex(PP(m.pid).name)}<span class="m"> · ${m.fin?'✓ সম্পন্ন · ':''}${when(m)}${m.place?' · '+ex(m.place):''}${n?' · প্রস্তুতি '+bn(k)+'/'+bn(n):''}</span></span><span class="bt"><button class="x ok" data-a="mfin" data-i="${m.id}" aria-label="${m.fin?'আবার চালু':'সম্পন্ন'}" title="${m.fin?'আবার চালু':'সম্পন্ন'}">${m.fin?'↺':'✓'}</button><button class="x ed" data-a="medit" data-i="${m.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="mdel" data-i="${m.id}" aria-label="মুছুন" title="মুছুন">✕</button></span></div>${m.res?`<div class="res">${ex(m.res)}</div>`:''}`}).join(''):'<div class="m">এখনো কোনো সাক্ষাৎ যোগ করা হয়নি</div>'}</section>
+<section class="card wide c5"><h2>পরিচিত মানুষ <span class="pill">${bn(S.people.length)} জন</span></h2>${ppl.length?ppl.map(({p,n,last})=>`<div class="pr"><div class="av">${ex([...p.name][0]||'?')}</div><div><b>${ex(p.name)}</b><div class="m">সাক্ষাৎ ${bn(n)} বার${last?' · শেষ দেখা '+dl(last):''}</div>${p.note?`<div class="pn">${ex(p.note)}</div>`:''}</div><button class="g" data-a="mmeetp" data-i="${p.id}" style="padding:6px 14px">+ সাক্ষাৎ</button></div>`).join(''):'<div class="m">সাক্ষাৎ যোগ করলে মানুষগুলো এখানে জমা হবে</div>'}</section>`}
+
+/* ── কম্পিউটারের কাজ ট্যাব ── */
+function pcH(){const L=[...S.pc].sort((a,b)=>(a.k?1:0)-(b.k?1:0)||(b.u?1:0)-(a.u?1:0)),open=L.filter(x=>!x.k),dn=S.pc.length-open.length,mins=open.reduce((s,x)=>s+(x.m||0),0),pct=S.pc.length?Math.round(dn/S.pc.length*100):0,nx=open[0],em=E2!=null?S.pc.find(t=>t.id==E2):null;if(E2!=null&&!em)E2=null;const fv=em||{t:'',m:'',u:0};
+return `<section class="card wide c1"><h2>কম্পিউটারে আজ <span class="pill">${bn(dn)}/${bn(S.pc.length)}</span></h2>${nx?`<div class="m">এখন যেটা করুন</div><div class="hn">${ex(nx.t)}</div><div class="hw">${nx.u?'<span class="pill">জরুরি</span>':''}${nx.m?`<span class="pill">${tm(nx.m)}</span>`:''}${mins?`<span class="pill">মোট বাকি ${tm(mins)}</span>`:''}</div>`:`<div class="m">${S.pc.length?'কম্পিউটারের সব কাজ শেষ':'কম্পিউটারে কী কী করবেন, নিচে যোগ করুন।'}</div>`}<div class="bar"><i style="width:${pct}%"></i></div></section>
+<section class="card wide c2"><h2>${em?'কাজ এডিট':'নতুন কাজ'}</h2><form id="pf"><input name="t" placeholder="কম্পিউটারে কী করবেন" value="${ex(fv.t)}" required maxlength="120" style="flex:3 1 220px"><input name="m" type="number" min="0" max="999" placeholder="মিনিট (ঐচ্ছিক)" value="${fv.m||''}" style="flex:1 1 120px"><select name="u" style="flex:1 1 110px"><option value="0">সাধারণ</option><option value="1"${fv.u?' selected':''}>জরুরি</option></select><button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="pcancel">বাতিল</button>':''}</form></section>
+<section class="card wide c4"><h2>কাজের তালিকা <span class="pill">${bn(open.length)} টি বাকি</span></h2>${L.length?L.map(x=>`<div class="row"><label class="pk${x.k?' dn':''}"><input type="checkbox" class="chk" data-a="pk" data-i="${x.id}" ${x.k?'checked':''}><span>${ex(x.t)}</span><span class="m">${[x.u?'জরুরি':'',x.m?tm(x.m):''].filter(Boolean).join(' · ')}</span></label><span class="bt"><button class="x ed" data-a="pedit" data-i="${x.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="pdel" data-i="${x.id}" aria-label="মুছুন" title="মুছুন">✕</button></span></div>`).join('')+(dn?'<div style="margin-top:12px"><button type="button" class="g" data-a="pclr">সম্পন্নগুলো মুছুন</button></div>':''):'<div class="m">এখনো কোনো কাজ নেই</div>'}</section>`}
+
+function renderTab(){const sy=window.scrollY,now=new Date();root.dataset.t=S.theme||0;root.dataset.d=S.dark||0;
+$.innerHTML=`<header><div><h1>কাজ</h1><div class="sub">${DAY[now.getDay()]}, ${bn(now.getDate())} ${MON[now.getMonth()]} ${bn(now.getFullYear())}</div></div></header>${tabsH()}<div class="grid">${TAB==1?meetH():pcH()}</div>`;
+if(sy>0)window.scrollTo(0,sy);$.classList.add('rd')}
+const go=n=>{TAB=n;ME=null;DN='';E2=null;setHash();render();window.scrollTo(0,0)};
+
+/* ── ক্লিক ── */
+$.addEventListener('click',e=>{const bt=e.target.closest('[data-a]');if(!bt||bt.type=='checkbox')return;const a=bt.dataset.a,i=bt.dataset.i;
+if(a=='tab'){go(+i);return}
+if(a=='mopen'||a=='medit'){TAB=1;ME=+i;setHash();render();ff('mf','name');return}
+if(a=='mcancel'){ME=null;DN='';render();return}
+if(a=='mmeetp'){const p=S.people.find(x=>x.id==i);ME=null;DN=p?p.name:'';render();ff('mf','say');return}
+if(a=='mfin'){const m=S.meets.find(x=>x.id==i);if(m){m.fin=!m.fin;save();render()}return}
+if(a=='mcarry'){const f=bt.closest('form'),o=pend(f.elements.name.value)[0];MC.forEach(([c])=>{const t=f.elements[c],have=t.value.split('\n').map(x=>x.trim());const add=o[c].filter(x=>!have.includes(x));if(add.length)t.value=(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+add.join('\n')});bt.remove();return}
+if(a=='mdel'){const m=S.meets.find(x=>x.id==i);hconfirm(m?PP(m.pid).name:'',{title:'সাক্ষাৎটি মুছে ফেলবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(!ok)return;if(ME==i)ME=null;S.meets=S.meets.filter(x=>x.id!=i);save();render()});return}
+if(a=='pedit'){E2=+i;render();ff('pf','t');return}
+if(a=='pcancel'){E2=null;render();return}
+if(a=='pdel'){S.pc=S.pc.filter(x=>x.id!=i);if(E2==i)E2=null;save();render();return}
+if(a=='pclr'){hconfirm('সম্পন্ন সব কাজ তালিকা থেকে মুছে যাবে।',{title:'সম্পন্নগুলো মুছবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(ok){S.pc=S.pc.filter(x=>!x.k);save();render()}})}});
+
+/* ── টিক ── */
+$.addEventListener('change',e=>{const el=e.target,a=el.dataset.a;
+if(a=='mit'){const m=S.meets.find(x=>x.id==el.dataset.m),x=m&&(m[el.dataset.c]||[])[+el.dataset.j];if(x){x.k=el.checked;save();render()}return}
+if(a=='mfin2'){const m=S.meets.find(x=>x.id==el.dataset.m);if(m){m.fin=el.checked;save();render();const n=$.querySelector('[data-a="mfin2"][data-m="'+m.id+'"]');if(n)n.focus({preventScroll:true})}return}
+if(a=='pk'){const x=S.pc.find(t=>t.id==el.dataset.i);if(x){x.k=el.checked;save();render()}}});
+
+/* ── নাম লিখলে আগের বাকি কথা ── */
+$.addEventListener('input',e=>{if(e.target.id=='pn'&&ME==null){const c=document.getElementById('cr');if(c)c.innerHTML=crH(e.target.value);const p=S.people.find(x=>x.name.toLowerCase()==e.target.value.trim().toLowerCase()),n=e.target.form.elements.note;if(p&&n&&!n.value)n.value=p.note||''}});
+
+/* ── সেভ ── */
+$.addEventListener('submit',e=>{const F=e.target;if(F.id!='mf'&&F.id!='pf')return;e.preventDefault();const f=new FormData(F);
+if(F.id=='pf'){const t=(f.get('t')||'').trim();if(!t)return;const v={t,m:Math.max(0,+f.get('m')||0),u:f.get('u')=='1'?1:0},cur=E2!=null?S.pc.find(x=>x.id==E2):null;
+ if(cur){Object.assign(cur,v);E2=null}else S.pc.push(Object.assign({id:Date.now(),k:false},v));save();render();const n=document.querySelector('#pf [name=t]');if(n&&!cur)n.focus({preventScroll:true});return}
+const name=(f.get('name')||'').trim();if(!name)return;
+let p=S.people.find(x=>x.name.toLowerCase()==name.toLowerCase());if(!p){p={id:Date.now(),name,note:''};S.people.push(p)}
+p.note=(f.get('note')||'').trim();
+const cur=ME!=null?S.meets.find(x=>x.id==ME):null;
+const prs=c=>{const old=cur?cur[c]||[]:[];return(f.get(c)||'').split('\n').map(x=>x.trim()).filter(Boolean).map(t=>({t,k:!!(old.find(o=>o.t==t)||{}).k}))};
+const v={pid:p.id,date:/^\d{4}-\d\d-\d\d$/.test(f.get('date')||'')?f.get('date'):key(new Date()),time:/^\d{1,2}:\d{2}$/.test(f.get('time')||'')?f.get('time'):'',place:(f.get('place')||'').trim(),say:prs('say'),do:prs('do'),take:prs('take')};
+if(cur){v.res=(f.get('res')||'').trim();Object.assign(cur,v);ME=null}else S.meets.push(Object.assign({id:Date.now()+1,fin:false,res:''},v));
+DN='';save();render()});
+
+/* মেনু/সার্চ থেকে tasks.html#meet বা #pc খুললে ট্যাব বদলায় */
+addEventListener('hashchange',()=>{TAB=hashTab();ME=null;DN='';E2=null;render()});
+return{get tab(){return TAB},renderTab,tabsH,today,week,weekRows};
+})();
+function render(){if(HX.tab)HX.renderTab();else renderToday()}
+function renderToday(){const sy=window.scrollY,now=new Date(),K=key(now);if(!S.ovFrom){S.ovFrom=K;save()}const et=E!=null?S.tasks.find(t=>t.id==E):null;if(E!=null&&!et)E=null;const fv=et||{title:'',start:key(now),type:'once',n:3,time:'',subs:[]},sel=v=>fv.type==v?' selected':'';root.dataset.t=S.theme||0;root.dataset.d=S.dark||0;
+const tt=S.tasks.filter(t=>due(t,now)).sort(byTime),dn=tt.filter(t=>(S.done[K]||{})[t.id]),tz=HX.today(K,tt,dn),TT=tz.TT,DD=tz.DD,pct=TT?Math.round(DD/TT*100):0;
+const week=Array.from({length:7},(_,i)=>{const d=new Date(now);d.setDate(d.getDate()+i);const L=S.tasks.filter(t=>due(t,d)).sort(byTime);return{d,L,M:HX.week(d)}});
 const od=overdue(now);let odH='',last='';od.forEach(({t,k})=>{if(k!=last){last=k;const d=new Date(k+'T00:00');odH+=`<div class="spt">${DAY[d.getDay()]} · ${bn(d.getDate())} ${MON[d.getMonth()]} ${bn(d.getFullYear())}</div>`}odH+=rowT(t,k,true)});
-$.innerHTML=`<header><div><h1>কাজ</h1><div class="sub">${DAY[now.getDay()]}, ${bn(now.getDate())} ${MON[now.getMonth()]} ${bn(now.getFullYear())}</div></div></header>
-<div class="grid"><section class="card wide c1"><h2>আজকের কাজ <span class="pill">${bn(dn.length)}/${bn(tt.length)}</span></h2>
-${tt.length?tt.map(t=>rowT(t,K,false)).join(''):'<div class="m">আজ কোনো কাজ নেই।</div>'}
+$.innerHTML=`<header><div><h1>কাজ</h1><div class="sub">${DAY[now.getDay()]}, ${bn(now.getDate())} ${MON[now.getMonth()]} ${bn(now.getFullYear())}</div></div></header>${HX.tabsH()}
+<div class="grid"><section class="card wide c1"><h2>আজকের কাজ <span class="pill">${bn(DD)}/${bn(TT)}</span></h2>
+${TT?tz.html:'<div class="m">আজ কোনো কাজ নেই।</div>'}${tz.pc}
 <div class="bar"><i style="width:${pct}%"></i></div>
-${tt.length&&dn.length==tt.length?'<div class="okb">আজকের সব কাজ শেষ</div>':''}</section>
+${TT&&DD==TT?'<div class="okb">আজকের সব কাজ শেষ</div>':''}</section>
 <section class="card wide c2" id="addc"><h2>${et?'কাজ এডিট':'নতুন কাজ যোগ করুন'}</h2>
 ${et?`<div class="ebn">${ex(et.title)}<button type="button" class="x" data-a="cancel" style="margin-left:auto">✕</button></div>`:''}<form data-f="task" id="tf"><input name="title" placeholder="কাজের নাম" value="${ex(fv.title)}" required style="flex:2 1 160px">${dateField(fv.start)}<select name="type" title="পুনরাবৃত্তি" onchange="var f=this.form,v=this.value,w=f.querySelector('.nw');w.style.display=(v=='every'||v=='mevery')?'':'none';w.querySelector('.nu').textContent=v=='mevery'?'মাস পর পর':'দিন পর পর';if(v=='mevery'&&f.n.value==3)f.n.value=2"><option value="once"${sel('once')}>একবার</option><option value="daily"${sel('daily')}>প্রতিদিন</option><option value="weekly"${sel('weekly')}>প্রতি সপ্তাহে</option><option value="every"${sel('every')}>নির্দিষ্ট দিন পর পর</option><option value="mevery"${sel('mevery')}>নির্দিষ্ট মাস পর পর</option><option value="monthly"${sel('monthly')}>প্রতি মাসে</option><option value="yearly"${sel('yearly')}>প্রতি বছর</option></select><span class="nw" style="display:${fv.type=='every'||fv.type=='mevery'?'':'none'};align-items:center;gap:6px"><span class="m">প্রতি</span><input name="n" type="number" min="1" max="365" value="${ex(fv.n||3)}" title="কত পর পর" style="flex:0 0 72px"><span class="m nu">${fv.type=='mevery'?'মাস পর পর':'দিন পর পর'}</span></span>${timeField(fv.time)}
 <div class="sbx"><div class="sbh"><div class="m">উপকাজ</div><small>লেখায় চাপ দিয়ে বদলান · ↑↓ দিয়ে ক্রম ঠিক করুন</small></div><div id="sbl" class="sbl">${(fv.subs||[]).map(s=>chip(s.t,s.id)).join('')}</div><div class="sba"><input id="subn" placeholder="উপকাজের নাম" maxlength="120"><button type="button" data-a="subadd" aria-label="উপকাজ যোগ" title="উপকাজ যোগ">＋</button></div></div>
@@ -366,7 +513,7 @@ ${et?`<div class="ebn">${ex(et.title)}<button type="button" class="x" data-a="ca
 <section class="card wide c3"><h2>বাকি কাজ <span class="pill${od.length?' bad':''}">${bn(od.length)}</span></h2>${od.length?odH+(od.length>1?'<div style="margin-top:10px"><button type="button" class="g" data-a="skipall">সব বাদ দিন</button></div>':''):'<div class="m">কোনো বাকি কাজ নেই</div>'}</section>
 <section class="card wide c4"><h2>সব কাজ <span class="pill">${bn(S.tasks.length)} টি</span></h2>${S.tasks.length?S.tasks.map(t=>`<div class="row"><span>${ex(t.title)}<span class="m"> · ${t.time?tf(t.time)+' · ':''}${t.type=='once'?dt(t):lbl(t)+' · শুরু '+dt(t)}${(t.subs||[]).length?' · উপকাজ '+bn(t.subs.length)+' টি':''}${bp(t)}</span></span><span style="display:flex;flex:none"><button class="x ed" data-a="edit" data-i="${t.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="del" data-i="${t.id}" aria-label="মুছুন">✕</button></span></div>`).join(''):'<div class="m">এখনো কোনো কাজ যোগ করা হয়নি</div>'}</section>
 <section class="card c5"><h2>পরিসংখ্যান</h2><div class="st"><div><div class="m">আজ সম্পন্ন</div><b>${bn(pct)}%</b></div><div><div class="m">টানা পূর্ণ দিন</div><b>${bn(streak(now))}</b></div></div></section>
-<section class="card c6"><h2>আগামী ৭ দিন</h2>${week.map(({d,L},i)=>`<div class="spt">${i==0?'আজ':i==1?'আগামীকাল':DAY[d.getDay()]} · ${bn(d.getDate())} ${MON[d.getMonth()]}</div>${L.length?L.map(t=>`<div class="sr"><span>${ex(t.title)}</span><span>${t.time?tf(t.time):''}</span></div>`).join(''):'<div class="sr"><span>—</span><span></span></div>'}`).join('')}</section>
+<section class="card c6"><h2>আগামী ৭ দিন</h2>${week.map(({d,L,M},i)=>`<div class="spt">${i==0?'আজ':i==1?'আগামীকাল':DAY[d.getDay()]} · ${bn(d.getDate())} ${MON[d.getMonth()]}</div>${L.length||M.length?L.map(t=>`<div class="sr"><span>${ex(t.title)}</span><span>${t.time?tf(t.time):''}</span></div>`).join('')+HX.weekRows(M):'<div class="sr"><span>—</span><span></span></div>'}`).join('')}</section>
 </div>`;if(sy>0)window.scrollTo(0,sy);$.classList.add('rd')}
 $.addEventListener('click',e=>{const bt=e.target.closest('[data-a]');if(!bt||bt.type=='checkbox')return;const a=bt.dataset.a,i=bt.dataset.i;
 if(a=='tclr'){const f=bt.closest('form'),ti=f&&f.elements.time;if(ti)ti.value='';return}
@@ -398,7 +545,7 @@ if(el.classList&&el.classList.contains('sin')){e.preventDefault();const r=el.clo
 if(el.id=='subn'){e.preventDefault();if(el.value.trim())addSub();else if(el.form)el.form.requestSubmit();return}
 if(el.name=='title'&&el.form&&el.form.id=='tf'){e.preventDefault();if(el.value.trim()){const s=document.getElementById('subn');if(s)s.focus()}else el.form.reportValidity();return}
 if(el.classList&&el.classList.contains('chk')){e.preventDefault();el.click()}});
-$.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+$.addEventListener('submit',e=>{if(e.target.id!='tf')return;e.preventDefault();const f=new FormData(e.target);
 const p2=n=>String(n).padStart(2,'0');
 const sb=f.getAll('sub'),si=f.getAll('sid'),pn=document.getElementById('subn'),pv=pn?pn.value.trim():'';if(pv){sb.push(pv);si.push('')}
 const subs=sb.map((x,j)=>({id:si[j]?+si[j]:Date.now()+j,t:x.trim()})).filter(s=>s.t);
