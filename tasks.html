@@ -269,6 +269,38 @@ html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll
 .card .st b{font-size:24px;font-weight:700;display:block;margin-top:2px}
 .card .st .m{font-size:12.5px}
 @media (max-width:560px){.c1{padding:22px 20px}}
+
+/* ── উপকাজ এডিটর: নাম বদল · ক্রম ঠিক · মোছা ── */
+.sbh{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;margin-bottom:8px}
+.sbh .m{margin:0!important}
+.sbh small{font-size:11.5px;color:var(--m);letter-spacing:.1px}
+.sbx:has(.sbl:empty) .sbh small{display:none}
+.sbl{display:grid;gap:8px;counter-reset:st}
+.sti{position:relative;display:flex;align-items:center;gap:8px;padding:3px 4px 3px 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--t) 13%,transparent);background:color-mix(in srgb,var(--a) 6%,transparent);transition:border-color .2s,box-shadow .2s,background .2s;animation:stin .28s both}
+.sti::before{counter-increment:st;content:counter(st,bengali);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--on);background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 4px 10px -5px var(--a)}
+.sti:hover{border-color:color-mix(in srgb,var(--a) 50%,transparent)}
+.sti:focus-within{border-color:var(--a);background:color-mix(in srgb,var(--a) 10%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 20%,transparent)}
+.sti.dirty{border-color:color-mix(in srgb,var(--a) 70%,transparent);box-shadow:inset 3px 0 0 var(--a)}
+.sti.dirty:focus-within{box-shadow:inset 3px 0 0 var(--a),0 0 0 3px color-mix(in srgb,var(--a) 20%,transparent)}
+.sti:has(.sin:placeholder-shown){border-color:rgba(220,60,60,.5);background:rgba(220,60,60,.06)}
+.card .sti input.sin{flex:1 1 auto;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;outline:0!important;padding:9px 4px;font-size:14.5px;border-radius:8px}
+.sin::placeholder{color:#d33;opacity:.8;font-size:12.5px}
+:root[data-d="1"] .sin::placeholder{color:#ff8a8a}
+.sbt{display:flex;flex:none;gap:2px}
+.card .sbt .x{width:28px;height:28px;font-size:13px}
+.card .sbt .mv:hover{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--p);border-color:color-mix(in srgb,var(--a) 40%,transparent)}
+.sti:first-child .mv[data-a=subup],.sti:last-child .mv[data-a=subdn]{opacity:.25;pointer-events:none}
+.sti.mvd{animation:stmv .5s}
+.sti.out{animation:stout .18s both}
+@keyframes stin{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes stout{to{opacity:0;transform:translateX(18px) scale(.96)}}
+@keyframes stmv{from{background:color-mix(in srgb,var(--a) 30%,transparent)}}
+/* তালিকায় প্রতিটি উপকাজের পাশে ✎ (ডেস্কটপে হোভারে, ফোনে সবসময়) */
+.sbr{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sbr label{flex:1 1 auto;min-width:0}
+.card .x.se{width:26px;height:26px;font-size:12px;flex:none}
+@media (hover:hover){.card .x.se{opacity:0;transition:opacity .2s,background .2s,color .2s,border-color .2s}.sbr:hover .x.se,.card .x.se:focus-visible{opacity:1}}
+@media (prefers-reduced-motion:reduce){.sti{animation:none!important;transition:none!important}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -305,9 +337,9 @@ function streak(now){let n=0;for(let i=0;i<365;i++){const d=new Date(now);d.setD
 if(!L.length){if(i==0)continue;else break}
 const dn=L.filter(t=>(S.done[key(d)]||{})[t.id]).length;if(dn==L.length)n++;else if(i==0)continue;else break}return n}
 /* উপকাজ: t.subs=[{id,t}] · তারিখ ধরে অবস্থা S.sd[তারিখ][কাজ id][উপকাজ id] · বাদ দেওয়া বাকি কাজ S.skip[তারিখ][কাজ id] · বাকি গোনা শুরু S.ovFrom */
-const chip=(txt,id)=>`<span class="stc"><input type="hidden" name="sub" value="${ex(txt)}"><input type="hidden" name="sid" value="${ex(id||'')}">${ex(txt)}<button type="button" class="x" data-a="subdel" aria-label="সরান" title="সরান">✕</button></span>`;
+const chip=(txt,id)=>`<div class="sti" data-sid="${ex(id||'')}"><input type="hidden" name="sid" value="${ex(id||'')}"><input class="sin" name="sub" value="${ex(txt)}" data-o="${ex(txt)}" maxlength="120" aria-label="উপকাজ এডিট" placeholder="খালি রাখলে উপকাজটি মুছে যাবে"><span class="sbt"><button type="button" class="x mv" data-a="subup" aria-label="উপরে সরান" title="উপরে সরান">↑</button><button type="button" class="x mv" data-a="subdn" aria-label="নিচে সরান" title="নিচে সরান">↓</button><button type="button" class="x" data-a="subdel" aria-label="সরান" title="সরান">✕</button></span></div>`;
 function addSub(){const i=document.getElementById('subn'),l=document.getElementById('sbl');if(!i||!l)return;const v=i.value.trim();if(!v)return;l.insertAdjacentHTML('beforeend',chip(v,''));i.value='';i.focus()}
-const subs=(t,k)=>{const L=t.subs||[];if(!L.length)return '';const dd=((S.sd||{})[k]||{})[t.id]||{};return `<div class="sb">${L.map(s=>`<label style="${dd[s.id]?'color:var(--m)':''}"><input type="checkbox" class="chk sm" data-a="sub" data-i="${t.id}" data-s="${s.id}" data-k="${k}" ${dd[s.id]?'checked':''}><span style="${dd[s.id]?'text-decoration:line-through':''}">${ex(s.t)}</span></label>`).join('')}</div>`};
+const subs=(t,k)=>{const L=t.subs||[];if(!L.length)return '';const dd=((S.sd||{})[k]||{})[t.id]||{};return `<div class="sb">${L.map(s=>`<div class="sbr"><label style="${dd[s.id]?'color:var(--m)':''}"><input type="checkbox" class="chk sm" data-a="sub" data-i="${t.id}" data-s="${s.id}" data-k="${k}" ${dd[s.id]?'checked':''}><span style="${dd[s.id]?'text-decoration:line-through':''}">${ex(s.t)}</span></label><button type="button" class="x ed se" data-a="subedit" data-i="${t.id}" data-s="${s.id}" aria-label="উপকাজ এডিট" title="উপকাজ এডিট">✎</button></div>`).join('')}</div>`};
 /* পুনরাবৃত্ত কাজের পরের নির্ধারিত দিন (আজ থেকে গুনে) */
 const nxl=t=>{const n=new Date();for(let i=0;i<=800;i++){const d=new Date(n);d.setDate(d.getDate()+i);if(due(t,d))return i==0?'আজ':i==1?'আগামীকাল':bn(d.getDate())+' '+MON[d.getMonth()]}return ''};
 const rowT=(t,k,late)=>{const dn_=(S.done[k]||{})[t.id],L=t.subs||[],dd=((S.sd||{})[k]||{})[t.id]||{},sc=L.filter(s=>dd[s.id]).length;
@@ -329,7 +361,7 @@ ${tt.length?tt.map(t=>rowT(t,K,false)).join(''):'<div class="m">আজ কোন
 ${tt.length&&dn.length==tt.length?'<div class="okb">আজকের সব কাজ শেষ</div>':''}</section>
 <section class="card wide c2" id="addc"><h2>${et?'কাজ এডিট':'নতুন কাজ যোগ করুন'}</h2>
 ${et?`<div class="ebn">${ex(et.title)}<button type="button" class="x" data-a="cancel" style="margin-left:auto">✕</button></div>`:''}<form data-f="task" id="tf"><input name="title" placeholder="কাজের নাম" value="${ex(fv.title)}" required style="flex:2 1 160px">${dateField(fv.start)}<select name="type" title="পুনরাবৃত্তি" onchange="var f=this.form,v=this.value,w=f.querySelector('.nw');w.style.display=(v=='every'||v=='mevery')?'':'none';w.querySelector('.nu').textContent=v=='mevery'?'মাস পর পর':'দিন পর পর';if(v=='mevery'&&f.n.value==3)f.n.value=2"><option value="once"${sel('once')}>একবার</option><option value="daily"${sel('daily')}>প্রতিদিন</option><option value="weekly"${sel('weekly')}>প্রতি সপ্তাহে</option><option value="every"${sel('every')}>নির্দিষ্ট দিন পর পর</option><option value="mevery"${sel('mevery')}>নির্দিষ্ট মাস পর পর</option><option value="monthly"${sel('monthly')}>প্রতি মাসে</option><option value="yearly"${sel('yearly')}>প্রতি বছর</option></select><span class="nw" style="display:${fv.type=='every'||fv.type=='mevery'?'':'none'};align-items:center;gap:6px"><span class="m">প্রতি</span><input name="n" type="number" min="1" max="365" value="${ex(fv.n||3)}" title="কত পর পর" style="flex:0 0 72px"><span class="m nu">${fv.type=='mevery'?'মাস পর পর':'দিন পর পর'}</span></span>${timeField(fv.time)}
-<div class="sbx"><div class="m" style="margin-bottom:6px">উপকাজ</div><div id="sbl" class="sbl">${(fv.subs||[]).map(s=>chip(s.t,s.id)).join('')}</div><div class="sba"><input id="subn" placeholder="উপকাজের নাম" maxlength="120"><button type="button" data-a="subadd" aria-label="উপকাজ যোগ" title="উপকাজ যোগ">＋</button></div></div>
+<div class="sbx"><div class="sbh"><div class="m">উপকাজ</div><small>লেখায় চাপ দিয়ে বদলান · ↑↓ দিয়ে ক্রম ঠিক করুন</small></div><div id="sbl" class="sbl">${(fv.subs||[]).map(s=>chip(s.t,s.id)).join('')}</div><div class="sba"><input id="subn" placeholder="উপকাজের নাম" maxlength="120"><button type="button" data-a="subadd" aria-label="উপকাজ যোগ" title="উপকাজ যোগ">＋</button></div></div>
 <button>${et?'আপডেট করুন':'যোগ করুন'}</button>${et?'<button type="button" class="g" data-a="cancel">বাতিল</button>':''}</form></section>
 <section class="card wide c3"><h2>বাকি কাজ <span class="pill${od.length?' bad':''}">${bn(od.length)}</span></h2>${od.length?odH+(od.length>1?'<div style="margin-top:10px"><button type="button" class="g" data-a="skipall">সব বাদ দিন</button></div>':''):'<div class="m">কোনো বাকি কাজ নেই</div>'}</section>
 <section class="card wide c4"><h2>সব কাজ <span class="pill">${bn(S.tasks.length)} টি</span></h2>${S.tasks.length?S.tasks.map(t=>`<div class="row"><span>${ex(t.title)}<span class="m"> · ${t.time?tf(t.time)+' · ':''}${t.type=='once'?dt(t):lbl(t)+' · শুরু '+dt(t)}${(t.subs||[]).length?' · উপকাজ '+bn(t.subs.length)+' টি':''}${bp(t)}</span></span><span style="display:flex;flex:none"><button class="x ed" data-a="edit" data-i="${t.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="del" data-i="${t.id}" aria-label="মুছুন">✕</button></span></div>`).join(''):'<div class="m">এখনো কোনো কাজ যোগ করা হয়নি</div>'}</section>
@@ -341,7 +373,9 @@ if(a=='tclr'){const f=bt.closest('form'),ti=f&&f.elements.time;if(ti)ti.value=''
 if(a=='edit'){E=+i;render();const f=document.getElementById('tf');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=f.elements.title;if(n)n.focus()}return}
 if(a=='cancel'){E=null;render();return}
 if(a=='subadd'){addSub();return}
-if(a=='subdel'){const c=bt.closest('.stc');if(c)c.remove();return}
+if(a=='subdel'){const c=bt.closest('.sti');if(c){c.classList.add('out');setTimeout(()=>c.remove(),170)}return}
+if(a=='subup'||a=='subdn'){const r=bt.closest('.sti'),o=r&&(a=='subup'?r.previousElementSibling:r.nextElementSibling);if(!r||!o)return;if(a=='subup')r.parentNode.insertBefore(r,o);else r.parentNode.insertBefore(o,r);r.classList.remove('mvd');void r.offsetWidth;r.classList.add('mvd');bt.focus();return}
+if(a=='subedit'){const sid=bt.dataset.s;E=+i;render();const f=document.getElementById('tf');if(f){const r=f.querySelector('.sti[data-sid="'+sid+'"]'),inp=r&&r.querySelector('.sin');(r||f).scrollIntoView({behavior:'smooth',block:'center'});if(inp){inp.focus({preventScroll:true});inp.select();r.classList.add('mvd')}}return}
 if(a=='skip'){const k=bt.dataset.k;(S.skip[k]=S.skip[k]||{})[i]=true;save();render();return}
 if(a=='nextt'){overdue(new Date()).filter(x=>x.t.id==i).forEach(({k})=>{(S.skip[k]=S.skip[k]||{})[i]=true});save();render();return}
 if(a=='resched'){const t=S.tasks.find(x=>x.id==i);if(t){t.start=key(new Date());if(t.bag){const b=(S.bags||[]).find(x=>x.id===t.bag);if(b&&typeof b.dt==='string')b.dt=t.start}save();render()}return}
@@ -354,8 +388,13 @@ S.done[k]=S.done[k]||{};S.sd[k]=S.sd[k]||{};
 if(a=='task'){S.done[k][id]=el.checked;const m={};if(el.checked)L.forEach(s=>m[s.id]=true);S.sd[k][id]=m}
 else{const m=S.sd[k][id]=S.sd[k][id]||{};if(el.checked)m[el.dataset.s]=true;else delete m[el.dataset.s];S.done[k][id]=!!(L.length&&L.every(s=>m[s.id]))}
 save();render();const q='[data-a="'+a+'"][data-i="'+id+'"][data-k="'+k+'"]'+(el.dataset.s?'[data-s="'+el.dataset.s+'"]':''),n=$.querySelector(q);if(n)n.focus({preventScroll:true})});
+/* উপকাজের নাম বদলালে সোনালি দাগ; Esc চাপলে আগের নাম ফিরে আসে */
+$.addEventListener('input',e=>{const el=e.target;if(el.classList&&el.classList.contains('sin')){const r=el.closest('.sti');if(r)r.classList.toggle('dirty',el.value!==el.dataset.o)}});
 /* এন্টার দিয়ে কাজ: নাম লিখে এন্টার → উপকাজের ঘর; উপকাজ লিখে এন্টার → যোগ হবে; ফাঁকা ঘরে এন্টার → কাজ সেভ; টিক বক্সে এন্টার → টিক */
-$.addEventListener('keydown',e=>{const el=e.target;if(e.key!='Enter'||e.isComposing)return;
+$.addEventListener('keydown',e=>{const el=e.target;
+if(e.key=='Escape'&&el.classList&&el.classList.contains('sin')){el.value=el.dataset.o||'';el.dispatchEvent(new Event('input',{bubbles:true}));el.blur();return}
+if(e.key!='Enter'||e.isComposing)return;
+if(el.classList&&el.classList.contains('sin')){e.preventDefault();const r=el.closest('.sti'),n=r&&r.nextElementSibling,t=n?n.querySelector('.sin'):document.getElementById('subn');if(t)t.focus();return}
 if(el.id=='subn'){e.preventDefault();if(el.value.trim())addSub();else if(el.form)el.form.requestSubmit();return}
 if(el.name=='title'&&el.form&&el.form.id=='tf'){e.preventDefault();if(el.value.trim()){const s=document.getElementById('subn');if(s)s.focus()}else el.form.reportValidity();return}
 if(el.classList&&el.classList.contains('chk')){e.preventDefault();el.click()}});
