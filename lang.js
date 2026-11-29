@@ -231,7 +231,7 @@ const D={
 'এই ডিভাইসে সিঙ্ক বন্ধ হবে। শিটের তথ্য ও এই ডিভাইসের তথ্য থেকে যাবে।':'Sync will stop on this device. The Sheet data and this device\u2019s data will both remain.',
 'অনুমতি দেওয়া হয়নি':'Permission was not granted',
 /* হেডার মেনু */
-'খাতা':'Ledger','ব্যাগ':'Bags','প্রধান মেনু':'Main menu','মেনু':'Menu','ইবাদত':'Worship','অর্থ ও জিনিস':'Money & Things','শেখা':'Learning','আরো':'More','সব পেজ':'All pages','প্রিয় বদলান':'Edit favorites','নিচের মেনু':'Bottom menu','পেজের নাম লিখুন…':'Type a page name…','কিছু পাওয়া যায়নি':'Nothing found','সংযোগ হচ্ছে…':'Connecting…','সংযোগ সফল ✓':'Connected ✓','সংযোগ হয়নি:':'Connection failed:',
+'খাতা':'Ledger','ব্যাগ':'Bags','প্রধান মেনু':'Main menu','মেনু':'Menu','ইবাদত':'Worship','সাক্ষাৎ':'Meetings','খুলুন':'Open','অর্থ ও জিনিস':'Money & Things','শেখা':'Learning','আরো':'More','সব পেজ':'All pages','প্রিয় বদলান':'Edit favorites','নিচের মেনু':'Bottom menu','পেজের নাম লিখুন…':'Type a page name…','কিছু পাওয়া যায়নি':'Nothing found','সংযোগ হচ্ছে…':'Connecting…','সংযোগ সফল ✓':'Connected ✓','সংযোগ হয়নি:':'Connection failed:',
 /* নামাজ পেজ */
 'সুন্নতে মুয়াক্কাদা':'Sunnah Muakkadah',
 'রাসূল (সা.) নিয়মিত আদায় করতেন; বিনা কারণে ছেড়ে দেওয়া উচিত নয়।':'The Prophet (ﷺ) prayed it regularly; it should not be left without a reason.',
