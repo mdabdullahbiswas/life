@@ -1,109 +1,224 @@
-/* Hayat — সব পেজের শেয়ার্ড হেডার (ক্লিন, প্রিমিয়াম, সবসময় এক সারি)।
-   নাম, লোগো বা মেনুর লিংক বদলাতে শুধু এই ফাইলটি বদলান।
-   জায়গা কম হলে (ছোট স্ক্রিন বা English মোডের লম্বা শব্দ) মেনু নিজে থেকে একটি ড্রপডাউন প্যানেলে গুটিয়ে যায়।
-   English মোডে মেনুর শব্দ lang.js থেকে অনুবাদ হয় — নতুন লিংক যোগ করলে সেখানেও লাইন যোগ করুন। */
+/* Hayat — সব পেজের শেয়ার্ড হেডার (গ্রুপ করা মেনু + ফোনে বটম বার + Ctrl+K সার্চ)।
+   নাম, লোগো, পেজ বা গ্রুপ বদলাতে শুধু এই ফাইলটি বদলান।
+   কম্পিউটার: লোগো · ৪টি বিভাগ (ড্রপডাউন) · সার্চ · ⚙
+   ফোন (৭৬৮px এর নিচে): উপরে লোগো/সার্চ/⚙, নিচে ৪টি প্রিয় পেজ + "আরো"।
+   প্রিয় পেজ বাছাই: "আরো" চেপে "প্রিয় বদলান" — ব্রাউজারে সেভ থাকে (localStorage: hdr_fav)।
+   English মোডের জন্য lang.js এ নতুন শব্দগুলো যোগ করুন: আজ, ইবাদত, অর্থ ও জিনিস, শেখা, আরো, খুঁজুন,
+   সব পেজ, প্রিয় বদলান, শেষ, পেজের নাম লিখুন…, কিছু পাওয়া যায়নি। */
 (function(){
 if(window.__hdr)return;window.__hdr=1;
-const NAME='Hayat',LOGO='H';
-/* [ফাইল, নাম, আইকনের পাথ] — আইকন সব ডিভাইসে একই দেখায় (ইমোজি নয়) */
-const LINKS=[
-['index.html','হোম','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],
-['tasks.html','কাজ','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'],
-['people.html','মানুষ','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.7.2 4.5 2.2 4.5 5"/>'],
-['namaz.html','নামাজ','<path d="M5 21v-7a7 7 0 0 1 14 0v7"/><path d="M12 3v4"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/>'],
-['roza.html','রোজা','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
-['study.html','পড়া','<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>'],
-['hisab.html','হিসাব','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1"/>'],
-['invoice.html','খাতা','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
-['bags.html','ব্যাগ','<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
-['items.html','জিনিস','<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'],
-['settings.html','সেটিং','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>']];
-const CSS=`.nvw{--na:var(--a,#B8892B);--na2:var(--a2,#E2C275);--ng:var(--g,#8A6420);--nt:var(--t,#2B2118);--nm:var(--m,#7A6A55);--nbg:var(--bg,#FBF7EE);--non:var(--on,#1F1608);--nsh:var(--sh,rgba(184,137,43,.38));--nb:var(--b,rgba(120,90,30,.15));--nvx:20px}
+const NAME='Hayat',LOGO='H',MAXFAV=4,KEY='hdr_fav';
+/* id: [ফাইল, নাম, আইকনের পাথ] */
+const P={
+index:['index.html','হোম','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],
+tasks:['tasks.html','কাজ','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'],
+people:['people.html','মানুষ','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.7.2 4.5 2.2 4.5 5"/>'],
+namaz:['namaz.html','নামাজ','<path d="M5 21v-7a7 7 0 0 1 14 0v7"/><path d="M12 3v4"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/>'],
+roza:['roza.html','রোজা','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
+study:['study.html','পড়া','<path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/><path d="M12 6v14"/>'],
+hisab:['hisab.html','হিসাব','<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="15" r="1"/>'],
+invoice:['invoice.html','খাতা','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
+bags:['bags.html','ব্যাগ','<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'],
+items:['items.html','জিনিস','<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'],
+settings:['settings.html','সেটিং','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>']};
+/* বিভাগ — সেটিং আলাদা ⚙ আইকন */
+const GROUPS=[['আজ',['index','tasks','people']],['ইবাদত',['namaz','roza']],['অর্থ ও জিনিস',['hisab','invoice','items','bags']],['শেখা',['study']]];
+const DEF=['index','tasks','namaz','hisab'];
+const ORDER=Object.keys(P);
+const SEARCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
+const GEAR=P.settings[2];
+const MORE='<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>';
+const CHEV='<path d="M6 9l6 6 6-6"/>';
+const CSS=`.nvw,.hbb,.hsh,.hq{--na:var(--a,#B8892B);--na2:var(--a2,#E2C275);--ng:var(--g,#8A6420);--nt:var(--t,#2B2118);--nm:var(--m,#7A6A55);--nbg:var(--bg,#FBF7EE);--non:var(--on,#1F1608);--nsh:var(--sh,rgba(184,137,43,.38));--nvx:20px;font-family:"Noto Serif Bengali",Inter,serif;line-height:1.3;text-align:left}
+.nvw *,.nvw *::before,.nvw *::after,.hbb *,.hsh *,.hq *{box-sizing:border-box}
 body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:49;background:var(--bg,#FBF7EE);pointer-events:none}
-.nvw{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);font-size:14px;line-height:1.3;text-align:left}
-.nvw *,.nvw *::before,.nvw *::after{box-sizing:border-box}
+.hdr-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nvw{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);font-size:14px}
 .nvw::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--nbg);background:color-mix(in srgb,var(--nbg) 86%,transparent);border-bottom:1px solid color-mix(in srgb,var(--na) 30%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);transition:box-shadow .3s}
 .nvw.sc::before{box-shadow:0 14px 30px -26px var(--nsh)}
 .nvin{position:relative;max-width:1080px;margin:0 auto;padding:0 var(--nvx)}
-.nv{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;min-height:64px}
+.nv{display:flex;align-items:center;gap:10px;min-height:64px}
 .nvb{display:flex;align-items:center;gap:11px;flex:none;min-width:0;text-decoration:none;color:var(--nt);border-radius:12px;padding:4px 6px 4px 0}
-.nvb:focus-visible,.nv a.nvl:focus-visible,.nvw .nvm:focus-visible,.nvp a:focus-visible{outline:2px solid var(--na);outline-offset:2px}
 .nvlg{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font:700 19px "Noto Serif Bengali",Inter,serif;color:var(--non);background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -8px var(--nsh)}
 .nvt{font:700 17px "Noto Serif Bengali",Inter,serif;letter-spacing:.4px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--nt)}
-.nvls{display:flex;gap:2px;flex:none;margin-left:auto}
-.nv a.nvl{display:flex;align-items:center;height:38px;flex:none;padding:0 14px;border-radius:10px;font-family:"Noto Serif Bengali",Inter,serif;text-decoration:none;color:var(--nm);color:color-mix(in srgb,var(--nt) 72%,transparent);font-size:14px;font-weight:600;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s}
-.nv a.nvl:hover{color:var(--nt);background:color-mix(in srgb,var(--na) 14%,transparent)}
-.nv a.nvl.on{color:var(--non);font-weight:700;background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na))}
-/* ===== গুটানো অবস্থা: মেনু বোতাম + ড্রপডাউন প্যানেল ===== */
-.nvm,.nvp,.nvsc{display:none}
-.nvw.cp .nvls{display:none}
-.nvw.cp .nvb{flex:1 1 auto}
-.nvw.cp .nvm{display:flex}
-.nvw.cp .nvp{display:grid}
-.nvw.cp .nvsc{display:block}
-.nvw .nvm{flex:none;align-items:center;gap:10px;max-width:60%;min-height:44px;margin:0;padding:4px 5px 4px 16px;border-radius:99px;cursor:pointer;color:var(--nt);font:600 14px "Noto Serif Bengali",Inter,serif;letter-spacing:0;background:color-mix(in srgb,var(--na) 9%,transparent);border:1px solid color-mix(in srgb,var(--na) 34%,transparent);box-shadow:none;-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
-.nvw .nvm:hover{background:color-mix(in srgb,var(--na) 16%,transparent);border-color:var(--na);box-shadow:none;color:var(--nt)}
-.nvw .nvm:active{transform:scale(.97)}
-.nvm b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nvm i{position:relative;flex:none;width:34px;height:34px;border-radius:50%;background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na))}
-.nvm i::before,.nvm i::after{content:"";position:absolute;left:10px;right:10px;height:2px;border-radius:2px;background:var(--non);top:13px;transition:transform .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
-.nvm i::after{top:19px}
-.nvw.op .nvm i::before{top:16px;transform:rotate(45deg)}
-.nvw.op .nvm i::after{top:16px;transform:rotate(-45deg)}
-.nvp{position:absolute;right:var(--nvx);top:calc(100% + 8px);width:min(420px,calc(100% - var(--nvx)*2));padding:10px;border-radius:20px;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--nbg);background:color-mix(in srgb,var(--nbg) 94%,transparent);border:1px solid color-mix(in srgb,var(--na) 30%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 28px 56px -28px var(--nsh),0 16px 36px -22px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-8px);transform-origin:top right;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
-.nvw.op .nvp{opacity:1;visibility:visible;transform:none;transition-delay:0s}
-.nvp a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:76px;padding:12px 6px;border-radius:14px;text-decoration:none;text-align:center;color:var(--nt);font:600 13.5px/1.25 "Noto Serif Bengali",Inter,serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;background:color-mix(in srgb,var(--na) 7%,transparent);border:1px solid color-mix(in srgb,var(--na) 18%,transparent);transition:background .2s}
-.nvp a:hover{background:color-mix(in srgb,var(--na) 15%,transparent)}
-.nvp a:active{transform:scale(.97)}
-.nvp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--na)}
-.nvp a.on{color:var(--non);font-weight:700;background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na));border-color:transparent}
-.nvp a.on svg{color:var(--non)}
-.nvsc{position:fixed;inset:0;z-index:-2;background:color-mix(in srgb,var(--nbg) 40%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
-.nvw.op .nvsc{opacity:1;visibility:visible;transition-delay:0s}
-:root[data-d="1"] .nvp{box-shadow:0 24px 50px -20px rgba(0,0,0,.85)}
-@media(max-width:560px){.nvw{--nvx:16px}}
-@media(max-width:380px){.nvt{font-size:16px}.nvlg{width:34px;height:34px;font-size:18px}.nvp{padding:8px;gap:6px}.nvw .nvm{padding-left:13px}}
-@media(max-width:320px){.nvp{grid-template-columns:repeat(2,1fr)}}
-@media(prefers-reduced-motion:reduce){.nvw::before,.nv a.nvl,.nvp,.nvsc,.nvw .nvm,.nvm i::before,.nvm i::after{transition:none!important}}
-@media print{.nvw{display:none}body::after{display:none}}
+.nvls{display:flex;gap:2px;margin-left:auto}
+.nvw .nvl{display:flex;align-items:center;gap:6px;height:38px;padding:0 13px;border:0;border-radius:10px;background:none;cursor:pointer;font:600 14px "Noto Serif Bengali",Inter,serif;text-decoration:none;white-space:nowrap;color:var(--nm);color:color-mix(in srgb,var(--nt) 72%,transparent);-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s}
+.nvw .nvl:hover,.nvg.op>.nvl{color:var(--nt);background:color-mix(in srgb,var(--na) 14%,transparent)}
+.nvw .nvl.on{color:var(--non);font-weight:700;background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na))}
+.nvl .hdr-ico{width:14px;height:14px;stroke-width:2.2;transition:transform .25s}
+.nvg.op>.nvl .hdr-ico{transform:rotate(180deg)}
+.nvg{position:relative}
+.nvd{position:absolute;top:calc(100% + 10px);right:0;min-width:200px;display:grid;gap:4px;padding:8px;border-radius:18px;background:var(--nbg);background:color-mix(in srgb,var(--nbg) 94%,transparent);border:1px solid color-mix(in srgb,var(--na) 30%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 28px 56px -28px var(--nsh),0 16px 36px -22px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transform-origin:top right;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+.nvg.op>.nvd{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.nvd a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;color:var(--nt);font:600 14px "Noto Serif Bengali",Inter,serif;white-space:nowrap;transition:background .2s}
+.nvd a .hdr-ico{color:var(--na)}
+.nvd a:hover{background:color-mix(in srgb,var(--na) 14%,transparent)}
+.nvd a.on{color:var(--non);font-weight:700;background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na))}
+.nvd a.on .hdr-ico{color:var(--non)}
+.nvw .nvq{display:flex;align-items:center;gap:8px;flex:none;height:38px;padding:0 10px 0 12px;border-radius:10px;cursor:pointer;color:var(--nm);color:color-mix(in srgb,var(--nt) 72%,transparent);font:600 13.5px "Noto Serif Bengali",Inter,serif;background:color-mix(in srgb,var(--na) 9%,transparent);border:1px solid color-mix(in srgb,var(--na) 30%,transparent);-webkit-tap-highlight-color:transparent;transition:background .2s,border-color .2s}
+.nvw .nvq:hover{background:color-mix(in srgb,var(--na) 16%,transparent);border-color:var(--na);color:var(--nt)}
+.nvq .hdr-ico{width:18px;height:18px}
+.nvq kbd,.hq kbd{font:600 11px Inter,system-ui,sans-serif;padding:2px 6px;border-radius:6px;color:var(--nm);border:1px solid color-mix(in srgb,var(--na) 30%,transparent);background:color-mix(in srgb,var(--na) 8%,transparent)}
+.nvw .nvgr{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:10px;text-decoration:none;color:var(--nt);color:color-mix(in srgb,var(--nt) 72%,transparent);-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.nvw .nvgr:hover{background:color-mix(in srgb,var(--na) 14%,transparent);color:var(--nt)}
+.nvw .nvgr.on{color:var(--non);background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na))}
+.nvw a:focus-visible,.nvw button:focus-visible,.hbb a:focus-visible,.hbb button:focus-visible,.hsh a:focus-visible,.hsh button:focus-visible{outline:2px solid var(--na);outline-offset:2px}
+/* ===== ফোনের বটম বার ===== */
+.hbb,.hsh{display:none}
+/* ===== বটম শিট (আরো) ===== */
+.hsh .sc,.hq .sc{position:absolute;inset:0;background:color-mix(in srgb,var(--nbg) 40%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s}
+.hsh .pn{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;overscroll-behavior:contain;padding:10px 16px calc(18px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 0 0;background:var(--nbg);background:color-mix(in srgb,var(--nbg) 96%,transparent);border:1px solid color-mix(in srgb,var(--na) 30%,transparent);border-bottom:0;-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 -24px 60px -28px var(--nsh);transform:translateY(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.hsh .gr{width:40px;height:4px;border-radius:4px;margin:0 auto 12px;background:color-mix(in srgb,var(--na) 40%,transparent)}
+.hsh .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;color:var(--nt)}
+.hsh .hd b{font:700 16px "Noto Serif Bengali",Inter,serif}
+.hsh .eb{height:36px;padding:0 14px;border-radius:99px;cursor:pointer;color:var(--nt);font:600 13px "Noto Serif Bengali",Inter,serif;background:color-mix(in srgb,var(--na) 9%,transparent);border:1px solid color-mix(in srgb,var(--na) 34%,transparent)}
+.hsh.em .eb{color:var(--non);background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na));border-color:transparent}
+.hsh .ht{min-height:0;margin:6px 2px 0;font-size:12.5px;color:var(--nm)}
+.hsh .ht:empty{display:none}
+.hsh .gl{margin:14px 2px 8px;font:700 12.5px "Noto Serif Bengali",Inter,serif;letter-spacing:.3px;color:var(--ng)}
+.hsh .gd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hsh .tl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:76px;padding:12px 6px;border-radius:14px;text-decoration:none;text-align:center;color:var(--nt);font:600 13.5px/1.25 "Noto Serif Bengali",Inter,serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;background:color-mix(in srgb,var(--na) 7%,transparent);border:1px solid color-mix(in srgb,var(--na) 18%,transparent);transition:background .2s}
+.hsh .tl .hdr-ico{color:var(--na)}
+.hsh .tl:active{transform:scale(.97)}
+.hsh .tl.on{color:var(--non);font-weight:700;background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na));border-color:transparent}
+.hsh .tl.on .hdr-ico{color:var(--non)}
+.hsh.em .tl.fv{border-color:var(--na);background:color-mix(in srgb,var(--na) 18%,transparent)}
+.hsh.em .tl.fv::after{content:"";position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--na) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F1608' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
+/* ===== সার্চ (Ctrl+K) ===== */
+.hq{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s .2s}
+.hq.op{visibility:visible;transition-delay:0s}
+.hq.op .sc{opacity:1}
+.hq .bx{position:absolute;left:50%;top:max(10vh,calc(env(safe-area-inset-top,0px) + 12px));width:min(520px,calc(100% - 32px));transform:translate(-50%,-10px);opacity:0;border-radius:20px;overflow:hidden;background:var(--nbg);background:color-mix(in srgb,var(--nbg) 96%,transparent);border:1px solid color-mix(in srgb,var(--na) 34%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 36px 70px -30px var(--nsh),0 20px 44px -24px rgba(0,0,0,.4);transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.hq.op .bx{opacity:1;transform:translate(-50%,0)}
+.hq .in{display:flex;align-items:center;gap:10px;padding:0 14px;height:56px;color:var(--na);border-bottom:1px solid color-mix(in srgb,var(--na) 20%,transparent)}
+.hq input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--nt);font:600 16px "Noto Serif Bengali",Inter,serif}
+.hq input::placeholder{color:var(--nm);font-weight:500}
+.hq .ls{max-height:min(52vh,380px);overflow:auto;padding:8px}
+.hq .ls a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;text-decoration:none;color:var(--nt);font:600 14.5px "Noto Serif Bengali",Inter,serif}
+.hq .ls a .hdr-ico{color:var(--na)}
+.hq .ls a small{margin-left:auto;font:500 12px "Noto Serif Bengali",Inter,serif;color:var(--nm)}
+.hq .ls a.sel{background:color-mix(in srgb,var(--na) 16%,transparent)}
+.hq .ls p{margin:0;padding:18px 12px;text-align:center;color:var(--nm);font-size:13.5px}
+:root[data-d="1"] .nvd{box-shadow:0 24px 50px -20px rgba(0,0,0,.85)}
+@media(max-width:767px){
+ .nvls,.nvq kbd{display:none}
+ .nvw{--nvx:16px}
+ .nv{min-height:58px}
+ .nvb{flex:1 1 auto}
+ .nvw .nvq{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%}
+ .nvq .nvqt{display:none}
+ .nvw .nvgr{width:40px;height:40px;border-radius:50%}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .hbb{display:grid;grid-template-columns:repeat(var(--n,5),1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));padding-left:calc(6px + env(safe-area-inset-left,0px));padding-right:calc(6px + env(safe-area-inset-right,0px));background:var(--nbg);background:color-mix(in srgb,var(--nbg) 88%,transparent);border-top:1px solid color-mix(in srgb,var(--na) 30%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 -14px 30px -26px var(--nsh)}
+ .hbb .hbi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:4px 2px;border:0;background:none;cursor:pointer;text-decoration:none;color:var(--nm);color:color-mix(in srgb,var(--nt) 68%,transparent);font:600 11.5px/1.2 "Noto Serif Bengali",Inter,serif;-webkit-tap-highlight-color:transparent}
+ .hbb .hbi i{display:grid;place-items:center;width:46px;height:30px;border-radius:99px;transition:background .25s,color .25s}
+ .hbb .hbi span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .hbb .hbi:active i{transform:scale(.94)}
+ .hbb .hbi.on{color:var(--nt);font-weight:700}
+ .hbb .hbi.on i{color:var(--non);background:var(--na);background:linear-gradient(145deg,var(--na2),var(--na))}
+ .hsh{display:block;position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s .35s}
+ .hsh.op{visibility:visible;transition-delay:0s}
+ .hsh.op .sc{opacity:1}
+ .hsh.op .pn{transform:none}
+}
+@media(max-width:340px){.hsh .gd{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.nvw::before,.nvw .nvl,.nvd,.nvl .hdr-ico,.hsh .pn,.hsh .sc,.hq .sc,.hq .bx,.hbb .hbi i{transition:none!important}}
+@media print{.nvw,.hbb,.hsh,.hq{display:none!important}body::after{display:none}body{padding-bottom:0!important}}
 `;
 const norm=p=>decodeURIComponent(p||'').replace(/\/+$/,'').split('/').pop().replace(/\.html$/i,'')||'index';
 const cur=norm(location.pathname);
-const ico=d=>'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+d+'</svg>';
+const ico=d=>'<svg class="hdr-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+d+'</svg>';
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const getFav=()=>{try{const a=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(a)){const f=ORDER.filter(k=>k!=='settings'&&a.indexOf(k)>-1).slice(0,MAXFAV);if(f.length)return f}}catch(e){}return DEF.slice()};
+const setFav=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const groupOf=id=>(GROUPS.find(g=>g[1].indexOf(id)>-1)||['সেটিং'])[0];
+const aOn=id=>id===cur?' aria-current="page"':'';
 function build(){
  if(document.getElementById('hdr-css'))return;
  const st=document.createElement('style');st.id='hdr-css';st.textContent=CSS;document.head.appendChild(st);
- const here=LINKS.find(l=>norm(l[0])===cur)||LINKS[0];
- const html='<div class="nvw"><div class="nvsc"></div><div class="nvin"><nav class="nv" aria-label="প্রধান মেনু"><a class="nvb" href="index.html" aria-label="'+NAME+'"><span class="nvlg">'+LOGO+'</span><span class="nvt">'+NAME+'</span></a>'
- +'<div class="nvls">'+LINKS.map(([f,t])=>{const on=norm(f)===cur;return '<a class="nvl'+(on?' on':'')+'" href="'+f+'"'+(on?' aria-current="page"':'')+'>'+t+'</a>'}).join('')+'</div>'
- +'<button type="button" class="nvm" aria-haspopup="true" aria-expanded="false" aria-controls="nvp" aria-label="মেনু"><b>'+here[1]+'</b><i></i></button></nav>'
- +'<div class="nvp" id="nvp">'+LINKS.map(([f,t,ic])=>{const on=norm(f)===cur;return '<a class="'+(on?'on':'')+'" href="'+f+'"'+(on?' aria-current="page"':'')+'>'+ico(ic)+'<span>'+t+'</span></a>'}).join('')+'</div></div></div>';
- document.body.insertAdjacentHTML('afterbegin',html);
- const w=document.querySelector('.nvw'),nv=w.querySelector('.nv'),ls=w.querySelector('.nvls'),bd=w.querySelector('.nvb'),mb=w.querySelector('.nvm'),sc0=w.querySelector('.nvsc');
- /* স্ক্রল করলে হেডারের নিচে হালকা ছায়া আসে */
+ const groupsHtml=GROUPS.map(([gn,ids])=>{
+  const on=ids.indexOf(cur)>-1;
+  if(ids.length===1)return '<a class="nvl'+(on?' on':'')+'" href="'+P[ids[0]][0]+'"'+(on?' aria-current="page"':'')+'>'+gn+'</a>';
+  return '<div class="nvg"><button type="button" class="nvl'+(on?' on':'')+'" aria-haspopup="true" aria-expanded="false">'+gn+ico(CHEV)+'</button><div class="nvd">'
+   +ids.map(id=>'<a class="'+(id===cur?'on':'')+'" href="'+P[id][0]+'"'+aOn(id)+'>'+ico(P[id][2])+'<span>'+P[id][1]+'</span></a>').join('')+'</div></div>'}).join('');
+ const head='<div class="nvw"><div class="nvin"><nav class="nv" aria-label="প্রধান মেনু"><a class="nvb" href="index.html" aria-label="'+NAME+'"><span class="nvlg">'+LOGO+'</span><span class="nvt">'+NAME+'</span></a>'
+  +'<div class="nvls">'+groupsHtml+'</div>'
+  +'<button type="button" class="nvq" aria-label="খুঁজুন">'+ico(SEARCH)+'<span class="nvqt">খুঁজুন</span><kbd>Ctrl K</kbd></button>'
+  +'<a class="nvgr'+(cur==='settings'?' on':'')+'" href="settings.html" aria-label="সেটিং"'+aOn('settings')+'>'+ico(GEAR)+'</a></nav></div></div>';
+ document.body.insertAdjacentHTML('afterbegin',head);
+ document.body.insertAdjacentHTML('beforeend',
+  '<nav class="hbb" aria-label="নিচের মেনু"></nav>'
+  +'<div class="hsh" role="dialog" aria-modal="true" aria-label="সব পেজ"><div class="sc"></div><div class="pn"><div class="gr"></div><div class="hd"><b>সব পেজ</b><button type="button" class="eb">প্রিয় বদলান</button></div><p class="ht"></p><div class="bd"></div></div></div>'
+  +'<div class="hq" role="dialog" aria-modal="true" aria-label="খুঁজুন"><div class="sc"></div><div class="bx"><div class="in">'+ico(SEARCH)+'<input type="text" placeholder="পেজের নাম লিখুন…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="খুঁজুন"><kbd>Esc</kbd></div><div class="ls"></div></div></div>');
+ const $=(s,r)=>(r||document).querySelector(s);
+ const w=$('.nvw'),bar=$('.hbb'),sh=$('.hsh'),hq=$('.hq'),qi=$('input',hq),ql=$('.ls',hq);
+ /* স্ক্রল করলে হেডারের নিচে হালকা ছায়া */
  let tk=0;const sc=()=>{tk=0;w.classList.toggle('sc',(window.scrollY||document.documentElement.scrollTop)>8)};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(sc)},{passive:true});sc();
- /* মেনু প্যানেল খোলা/বন্ধ */
- const set=o=>{w.classList.toggle('op',!!o);mb.setAttribute('aria-expanded',o?'true':'false')};
- mb.addEventListener('click',()=>set(!w.classList.contains('op')));
- sc0.addEventListener('click',()=>set(0));
- addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('op')){set(0);mb.focus()}});
- addEventListener('pageshow',()=>set(0));
- /* এক সারিতে ধরছে কি না মেপে দেখা; না ধরলে গুটিয়ে মেনু বোতাম */
- const fit=()=>{
-  w.classList.remove('cp');
-  const gap=parseFloat(getComputedStyle(nv).columnGap)||12;
-  const need=bd.scrollWidth+ls.offsetWidth+gap*2+24;
-  const tight=need>nv.clientWidth;
-  w.classList.toggle('cp',tight);
-  if(!tight)set(0)};
- let ft=0;const rf=()=>{if(!ft)ft=requestAnimationFrame(()=>{ft=0;fit()})};
- fit();rf();
- addEventListener('resize',rf);addEventListener('load',rf);addEventListener('orientationchange',rf);
- if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rf);
- if(window.ResizeObserver)new ResizeObserver(rf).observe(w.querySelector('.nvin'));
- /* English অনুবাদ বসলে শব্দের মাপ বদলায় — তখনও আবার মাপা */
- new MutationObserver(rf).observe(w,{childList:true,subtree:true,characterData:true});
+ /* ===== কম্পিউটারের ড্রপডাউন ===== */
+ const closeG=x=>w.querySelectorAll('.nvg.op').forEach(g=>{if(g!==x){g.classList.remove('op');$('button',g).setAttribute('aria-expanded','false')}});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('.nvg>button');
+  if(b){const g=b.parentNode,o=!g.classList.contains('op');closeG(g);g.classList.toggle('op',o);b.setAttribute('aria-expanded',o?'true':'false')}
+  else if(!(e.target.closest&&e.target.closest('.nvd')))closeG(null)});
+ /* ===== বটম বার ===== */
+ const drawBar=()=>{
+  const f=getFav();
+  bar.style.setProperty('--n',f.length+1);
+  const moreOn=!!P[cur]&&cur!=='settings'&&f.indexOf(cur)<0;
+  bar.innerHTML=f.map(id=>'<a class="hbi'+(id===cur?' on':'')+'" href="'+P[id][0]+'"'+aOn(id)+'><i>'+ico(P[id][2])+'</i><span>'+P[id][1]+'</span></a>').join('')
+   +'<button type="button" class="hbi'+(moreOn?' on':'')+'" aria-haspopup="dialog"><i>'+ico(MORE)+'</i><span>আরো</span></button>'};
+ bar.addEventListener('click',e=>{if(e.target.closest('button.hbi'))openSh()});
+ /* ===== আরো শিট + প্রিয় বাছাই ===== */
+ let edit=false;
+ const drawSh=()=>{
+  const f=getFav();
+  sh.classList.toggle('em',edit);
+  $('.eb',sh).textContent=edit?'শেষ':'প্রিয় বদলান';
+  $('.ht',sh).textContent=edit?'নিচের বারের জন্য সর্বোচ্চ '+bn(MAXFAV)+'টি বাছুন ('+bn(f.length)+'/'+bn(MAXFAV)+')':'';
+  $('.bd',sh).innerHTML=GROUPS.map(([g,ids])=>'<div class="gl">'+g+'</div><div class="gd">'
+   +ids.map(id=>'<a class="tl'+(id===cur?' on':'')+(f.indexOf(id)>-1?' fv':'')+'" href="'+P[id][0]+'" data-id="'+id+'"'+aOn(id)+'>'+ico(P[id][2])+'<span>'+P[id][1]+'</span></a>').join('')+'</div>').join('')};
+ const openSh=()=>{edit=false;drawSh();sh.classList.add('op')};
+ const closeSh=()=>{sh.classList.remove('op');edit=false};
+ sh.addEventListener('click',e=>{
+  if(e.target.closest('.sc')){closeSh();return}
+  if(e.target.closest('.eb')){edit=!edit;drawSh();return}
+  const t=e.target.closest('.tl');
+  if(t&&edit){
+   e.preventDefault();
+   const id=t.getAttribute('data-id');let f=getFav();
+   if(f.indexOf(id)>-1){if(f.length>1)f=f.filter(x=>x!==id)}
+   else if(f.length<MAXFAV)f=ORDER.filter(k=>k===id||f.indexOf(k)>-1);
+   setFav(f);drawBar();drawSh()}});
+ /* ===== সার্চ (Ctrl/⌘ + K) ===== */
+ const all=ORDER.map(id=>({id,name:P[id][1],file:P[id][0],ic:P[id][2],g:groupOf(id)}));
+ let res=[],sel=0;
+ const draw=()=>{
+  ql.innerHTML=res.length?res.map((x,i)=>'<a class="'+(i===sel?'sel':'')+'" href="'+x.file+'" data-i="'+i+'" role="option">'+ico(x.ic)+'<span>'+x.name+'</span><small>'+x.g+'</small></a>').join(''):'<p>কিছু পাওয়া যায়নি</p>';
+  const s=$('.sel',ql);if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'})};
+ const filt=()=>{const q=qi.value.trim().toLowerCase();res=all.filter(x=>!q||x.name.toLowerCase().indexOf(q)>-1||x.id.indexOf(q)>-1||x.g.toLowerCase().indexOf(q)>-1);sel=0;draw()};
+ let lastF=null;
+ const openQ=()=>{closeG(null);closeSh();lastF=document.activeElement;qi.value='';filt();hq.classList.add('op');setTimeout(()=>qi.focus(),30)};
+ const closeQ=()=>{hq.classList.remove('op');qi.blur();if(lastF&&lastF.focus)try{lastF.focus()}catch(e){}};
+ $('.nvq',w).addEventListener('click',openQ);
+ $('.sc',hq).addEventListener('click',closeQ);
+ qi.addEventListener('input',filt);
+ ql.addEventListener('mousemove',e=>{const a=e.target.closest('a');if(a){const i=+a.getAttribute('data-i');if(i!==sel){sel=i;ql.querySelectorAll('a').forEach((n,j)=>n.classList.toggle('sel',j===i))}}});
+ qi.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){e.preventDefault();if(res.length){sel=(sel+1)%res.length;draw()}}
+  else if(e.key==='ArrowUp'){e.preventDefault();if(res.length){sel=(sel-1+res.length)%res.length;draw()}}
+  else if(e.key==='Enter'&&res[sel]){e.preventDefault();location.href=res[sel].file}});
+ addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();hq.classList.contains('op')?closeQ():openQ();return}
+  if(e.key==='Escape'){
+   if(hq.classList.contains('op'))closeQ();
+   else if(sh.classList.contains('op'))closeSh();
+   else closeG(null)}});
+ addEventListener('pageshow',()=>{closeG(null);closeSh();hq.classList.remove('op')});
+ addEventListener('storage',e=>{if(e.key===KEY)drawBar()});
+ drawBar();
+ /* অন্য স্ক্রিপ্ট (যেমন সেটিং পেজ) চাইলে প্রিয় পেজ পড়তে/বদলাতে পারবে */
+ window.hdrFav={get:getFav,set:a=>{setFav(a);drawBar()},max:MAXFAV};
 }
 if(document.body)build();else document.addEventListener('DOMContentLoaded',build);
 })();
