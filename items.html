@@ -106,10 +106,10 @@ form>input{flex:1 1 150px}
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const $=document.getElementById('app'),root=document.documentElement;
-let S={theme:0,dark:0,items:[],pc:[]};
+let S={theme:0,dark:0,items:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
-if(!Array.isArray(S.items))S.items=[];if(!Array.isArray(S.pc))S.pc=[];
-const OWN=['items','pc'];
+if(!Array.isArray(S.items))S.items=[];
+const OWN=['items'];
 const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}if(!c||typeof c!=='object'||Array.isArray(c))c={};OWN.forEach(k=>{if(S[k]!==undefined)c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const ex=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -119,7 +119,7 @@ const dl=d=>bn(+d.slice(8))+' '+MON[+d.slice(5,7)-1]+' '+bn(d.slice(0,4));
 const hd=n=>{n=Math.abs(n);const y=Math.floor(n/365),m=Math.floor(n%365/30),d=n%365%30;return[y&&bn(y)+' বছর',m&&bn(m)+' মাস',(d||(!y&&!m))&&bn(d)+' দিন'].filter(Boolean).join(' ')};
 const tm=n=>{const h=Math.floor(n/60),m=n%60;return(h?bn(h)+' ঘণ্টা ':'')+(m||!h?bn(m)+' মিনিট':'')};
 const CATS=['সাবস্ক্রিপশন','ডকুমেন্ট','খাবার ও ওষুধ','গ্যাজেট','অন্যান্য'];
-let TAB=0,E=null,E2=null,CAT='';
+let E=null,CAT='';
 /* ব্যবহার = শুরু থেকে আজ · বাকি = আজ থেকে মেয়াদ শেষ · অবস্থা: o ঠিক, s ৩০ দিনের মধ্যে, u ৭ দিনের মধ্যে, x শেষ, n মেয়াদ নেই */
 function calc(t,K){const used=Math.max(0,diff(t.start,K));if(!t.end)return{t,used,st:'n',left:null,pct:0};const left=diff(K,t.end),tot=Math.max(1,diff(t.start,t.end));return{t,used,left,pct:Math.min(100,Math.round(used/tot*100)),st:left<0?'x':left<=7?'u':left<=30?'s':'o'}}
 const ord=(a,b)=>(a.left==null)-(b.left==null)||(a.left==null?b.used-a.used:a.left-b.left);
@@ -135,32 +135,21 @@ return `<section class="card wide c1"><h2>মেয়াদের দিকে 
 <input name="note" placeholder="নোট (ঐচ্ছিক)" value="${ex(fv.note)}" maxlength="120" style="flex:1 1 100%">
 <button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="icancel">বাতিল</button>':''}</form></section>
 <section class="card wide"><h2>সব জিনিস <span class="pill">${bn(all.length)} টি</span></h2>${all.length?`<div class="chips">${['',...CATS].map(c=>`<button class="g${c==CAT?' on':''}" data-a="cat" data-c="${c}">${c||'সব'}</button>`).join('')}</div>`:''}${shown.length?`<div class="ig">${shown.map(card).join('')}</div>`:'<div class="m">এখনো কিছু যোগ করা হয়নি — কোন জিনিস কবে থেকে ব্যবহার করছেন আর মেয়াদ কবে শেষ, যোগ করে রাখুন।</div>'}</section>`}
-function pcH(){const L=[...S.pc].sort((a,b)=>(a.k?1:0)-(b.k?1:0)||(b.u?1:0)-(a.u?1:0)),open=L.filter(x=>!x.k),dn=S.pc.length-open.length,mins=open.reduce((s,x)=>s+(x.m||0),0),pct=S.pc.length?Math.round(dn/S.pc.length*100):0,nx=open[0],em=E2!=null?S.pc.find(t=>t.id==E2):null;if(E2!=null&&!em)E2=null;const fv=em||{t:'',m:'',u:0};
-return `<section class="card wide c1"><h2>কম্পিউটারে আজ <span class="pill">${bn(dn)}/${bn(S.pc.length)}</span></h2>${nx?`<div class="m">এখন যেটা করুন</div><div class="hn">${ex(nx.t)}</div><div class="hw">${nx.u?'<span class="pill">জরুরি</span>':''}${nx.m?`<span class="pill">${tm(nx.m)}</span>`:''}${mins?`<span class="pill">মোট বাকি ${tm(mins)}</span>`:''}</div>`:`<div class="m">${S.pc.length?'কম্পিউটারের সব কাজ শেষ':'কম্পিউটারে কী কী করবেন, নিচে যোগ করুন।'}</div>`}<div class="bar"><i style="width:${pct}%"></i></div></section>
-<section class="card wide"><h2>${em?'কাজ এডিট':'নতুন কাজ'}</h2><form id="pf"><input name="t" placeholder="কম্পিউটারে কী করবেন" value="${ex(fv.t)}" required maxlength="120" style="flex:3 1 220px"><input name="m" type="number" min="0" max="999" placeholder="মিনিট (ঐচ্ছিক)" value="${fv.m||''}" style="flex:1 1 120px"><select name="u" style="flex:1 1 110px"><option value="0">সাধারণ</option><option value="1"${fv.u?' selected':''}>জরুরি</option></select><button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="pcancel">বাতিল</button>':''}</form></section>
-<section class="card wide"><h2>কাজের তালিকা <span class="pill">${bn(open.length)} টি বাকি</span></h2>${L.length?L.map(x=>`<div class="row"><label class="pk${x.k?' dn':''}"><input type="checkbox" class="chk" data-a="pk" data-i="${x.id}" ${x.k?'checked':''}><span>${ex(x.t)}</span><span class="m">${[x.u?'জরুরি':'',x.m?tm(x.m):''].filter(Boolean).join(' · ')}</span></label><span class="bt"><button class="x ed" data-a="pedit" data-i="${x.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="pdel" data-i="${x.id}" aria-label="মুছুন" title="মুছুন">✕</button></span></div>`).join('')+(dn?'<div style="margin-top:12px"><button type="button" class="g" data-a="pclr">সম্পন্নগুলো মুছুন</button></div>':''):'<div class="m">এখনো কোনো কাজ নেই</div>'}</section>`}
 function render(){const sy=window.scrollY,K=key(new Date());root.dataset.t=S.theme||0;root.dataset.d=S.dark||0;
-$.innerHTML=`<header><h1>জিনিস</h1><div class="sub">কোন জিনিস কত দিন চলছে, মেয়াদ কত বাকি · কম্পিউটারের কাজ</div></header><div class="tabs"><button class="${TAB?'':'on'}" data-a="tab" data-i="0">জিনিস ও মেয়াদ</button><button class="${TAB?'on':''}" data-a="tab" data-i="1">কম্পিউটারের কাজ</button></div><div class="grid">${TAB?pcH():itH(K)}</div>`;if(sy>0)window.scrollTo(0,sy)}
+$.innerHTML=`<header><h1>জিনিস</h1><div class="sub">কোন জিনিস কত দিন চলছে, মেয়াদ কত বাকি</div></header><div class="grid">${itH(K)}</div>`;if(sy>0)window.scrollTo(0,sy)}
 const go=id=>{const f=document.getElementById(id);if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=f.elements[0];if(n)n.focus({preventScroll:true})}};
 $.addEventListener('click',e=>{const bt=e.target.closest('[data-a]');if(!bt||bt.type=='checkbox')return;const a=bt.dataset.a,i=bt.dataset.i,K=key(new Date());
-if(a=='tab'){TAB=+i;render();return}
 if(a=='cat'){CAT=bt.dataset.c;render();return}
 if(a=='pre'){const f=bt.closest('form'),n=+bt.dataset.n;if(!n){f.elements.end.value='';return}const d=D0(f.elements.start.value||K),u=bt.dataset.u;if(u=='d')d.setDate(d.getDate()+n);else if(u=='m')d.setMonth(d.getMonth()+n);else d.setFullYear(d.getFullYear()+n);f.elements.end.value=key(d);return}
 if(a=='iedit'){E=+i;render();go('if');return}
 if(a=='icancel'){E=null;render();return}
 if(a=='renew'){const t=S.items.find(x=>x.id==i);if(!t)return;hconfirm(t.name,{title:'আজ থেকে নবায়ন করবেন?',ok:'হ্যাঁ, নবায়ন'}).then(ok=>{if(!ok)return;const sp=t.end?diff(t.start,t.end):0;t.start=K;if(t.end){const d=D0(K);d.setDate(d.getDate()+sp);t.end=key(d)}t.ren=(t.ren||0)+1;save();render()});return}
-if(a=='idel'){const t=S.items.find(x=>x.id==i);hconfirm(t?t.name:'',{title:'জিনিসটি মুছে ফেলবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(!ok)return;if(E==i)E=null;S.items=S.items.filter(x=>x.id!=i);save();render()});return}
-if(a=='pedit'){E2=+i;render();go('pf');return}
-if(a=='pcancel'){E2=null;render();return}
-if(a=='pdel'){S.pc=S.pc.filter(x=>x.id!=i);if(E2==i)E2=null;save();render();return}
-if(a=='pclr'){hconfirm('সম্পন্ন সব কাজ তালিকা থেকে মুছে যাবে।',{title:'সম্পন্নগুলো মুছবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(ok){S.pc=S.pc.filter(x=>!x.k);save();render()}})}});
-$.addEventListener('change',e=>{const el=e.target;if(el.dataset.a!='pk')return;const x=S.pc.find(t=>t.id==el.dataset.i);if(x){x.k=el.checked;save();render()}});
+if(a=='idel'){const t=S.items.find(x=>x.id==i);hconfirm(t?t.name:'',{title:'জিনিসটি মুছে ফেলবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(!ok)return;if(E==i)E=null;S.items=S.items.filter(x=>x.id!=i);save();render()});return}});
 $.addEventListener('submit',e=>{e.preventDefault();const F=e.target,f=new FormData(F),K=key(new Date()),ok=/^\d{4}-\d\d-\d\d$/;
 if(F.id=='if'){const name=(f.get('name')||'').trim(),st=ok.test(f.get('start')||'')?f.get('start'):K,en=ok.test(f.get('end')||'')?f.get('end'):'';if(!name)return;
 if(en&&en<st){F.elements.end.setCustomValidity('মেয়াদ শেষের তারিখ শুরুর আগে হতে পারে না');F.elements.end.reportValidity();F.elements.end.setCustomValidity('');return}
 const v={name,cat:f.get('cat'),start:st,end:en,note:(f.get('note')||'').trim()},cur=E!=null?S.items.find(t=>t.id==E):null;
 if(cur){Object.assign(cur,v);E=null}else S.items.push(Object.assign({id:Date.now(),ren:0},v));save();render();return}
-const t=(f.get('t')||'').trim();if(!t)return;const v={t,m:Math.max(0,+f.get('m')||0),u:f.get('u')=='1'?1:0},cur=E2!=null?S.pc.find(x=>x.id==E2):null;
-if(cur){Object.assign(cur,v);E2=null}else S.pc.push(Object.assign({id:Date.now(),k:false},v));save();render();const n=document.querySelector('#pf [name=t]');if(n&&!cur)n.focus({preventScroll:true})});
+});
 render();
 </script><script src="pwa.js"></script></body></html>
