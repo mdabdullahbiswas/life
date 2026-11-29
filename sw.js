@@ -2,7 +2,7 @@
    অ্যাপের নিজের পেজ/স্ক্রিপ্ট: আগে নেটওয়ার্ক থেকে নতুন সংস্করণ আনে (ব্রাউজারের HTTP ক্যাশ এড়িয়ে),
    নেট না থাকলে বা ৩ সেকেন্ডে সাড়া না পেলে ক্যাশ থেকে দেখায় — তাই আপলোডের পর হার্ড রিফ্রেশ লাগে না।
    ফন্ট ইত্যাদি বাইরের ফাইল আগের মতো ক্যাশ-আগে। VER বাড়ালে পুরনো ক্যাশ নিজে মুছে যায়। */
-const VER='hayat-v19';
+const VER='hayat-v20';
 const NET_WAIT=3000;
 const PRE=['./','index.html','tasks.html','namaz.html','roza.html','study.html','hisab.html','invoice.html','bags.html','items.html','settings.html','lang.js','trip.js','sync.js','header.js','suggest.js','pwa.js','digest.js','digest-core.js','dialog.js','push.js','manifest.json','offline.html',
   'icon-192.png','icon-512.png','icon-maskable-512.png','badge-96.png'];
