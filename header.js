@@ -3,8 +3,8 @@
    কম্পিউটার: লোগো · ৪টি বিভাগ (ড্রপডাউন) · সার্চ · ⚙
    ফোন (৭৬৮px এর নিচে): উপরে লোগো/সার্চ/⚙, নিচে ৪টি প্রিয় পেজ + "আরো"।
    প্রিয় পেজ বাছাই: "আরো" চেপে "প্রিয় বদলান" — ব্রাউজারে সেভ থাকে (localStorage: hdr_fav)।
-   English মোডের জন্য lang.js এ নতুন শব্দগুলো যোগ করুন: আজ, ইবাদত, অর্থ ও জিনিস, শেখা, আরো, খুঁজুন,
-   সব পেজ, প্রিয় বদলান, শেষ, পেজের নাম লিখুন…, কিছু পাওয়া যায়নি। */
+   English মোডের শব্দ lang.js এ যোগ করা আছে (নতুন লেখা যোগ করলে সেখানেও করুন): আজ, ইবাদত, অর্থ ও জিনিস, শেখা, আরো, খুঁজুন,
+   সব পেজ, প্রিয় বদলান, পেজের নাম লিখুন…, কিছু পাওয়া যায়নি। */
 (function(){
 if(window.__hdr)return;window.__hdr=1;
 const NAME='Hayat',LOGO='H',MAXFAV=4,KEY='hdr_fav';
@@ -25,6 +25,9 @@ settings:['settings.html','সেটিং','<path d="M4 7h10M18 7h2M4 17h2M10 1
 const GROUPS=[['আজ',['index','tasks','people']],['ইবাদত',['namaz','roza']],['অর্থ ও জিনিস',['hisab','invoice','items','bags']],['শেখা',['study']]];
 const DEF=['index','tasks','namaz','hisab'];
 const ORDER=Object.keys(P);
+/* সার্চে English শব্দেও খোঁজা যাবে */
+const KW={index:'home',tasks:'tasks todo',people:'people persons',namaz:'namaz salah prayer',roza:'roza fasting ramadan',study:'study learn read',hisab:'accounts money finance',invoice:'ledger transactions',bags:'bags',items:'items things',settings:'settings'};
+const GKW={'আজ':'today','ইবাদত':'worship','অর্থ ও জিনিস':'money things','শেখা':'learning','সেটিং':'settings'};
 const SEARCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 const GEAR=P.settings[2];
 const MORE='<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>';
@@ -174,7 +177,7 @@ function build(){
  const drawSh=()=>{
   const f=getFav();
   sh.classList.toggle('em',edit);
-  $('.eb',sh).textContent=edit?'শেষ':'প্রিয় বদলান';
+  $('.eb',sh).textContent=edit?'ঠিক আছে':'প্রিয় বদলান';
   $('.ht',sh).textContent=edit?'নিচের বারের জন্য সর্বোচ্চ '+bn(MAXFAV)+'টি বাছুন ('+bn(f.length)+'/'+bn(MAXFAV)+')':'';
   $('.bd',sh).innerHTML=GROUPS.map(([g,ids])=>'<div class="gl">'+g+'</div><div class="gd">'
    +ids.map(id=>'<a class="tl'+(id===cur?' on':'')+(f.indexOf(id)>-1?' fv':'')+'" href="'+P[id][0]+'" data-id="'+id+'"'+aOn(id)+'>'+ico(P[id][2])+'<span>'+P[id][1]+'</span></a>').join('')+'</div>').join('')};
@@ -196,7 +199,7 @@ function build(){
  const draw=()=>{
   ql.innerHTML=res.length?res.map((x,i)=>'<a class="'+(i===sel?'sel':'')+'" href="'+x.file+'" data-i="'+i+'" role="option">'+ico(x.ic)+'<span>'+x.name+'</span><small>'+x.g+'</small></a>').join(''):'<p>কিছু পাওয়া যায়নি</p>';
   const s=$('.sel',ql);if(s&&s.scrollIntoView)s.scrollIntoView({block:'nearest'})};
- const filt=()=>{const q=qi.value.trim().toLowerCase();res=all.filter(x=>!q||x.name.toLowerCase().indexOf(q)>-1||x.id.indexOf(q)>-1||x.g.toLowerCase().indexOf(q)>-1);sel=0;draw()};
+ const filt=()=>{const q=qi.value.trim().toLowerCase();res=all.filter(x=>!q||x.name.toLowerCase().indexOf(q)>-1||x.id.indexOf(q)>-1||x.g.toLowerCase().indexOf(q)>-1||(KW[x.id]||'').indexOf(q)>-1||(GKW[x.g]||'').indexOf(q)>-1);sel=0;draw()};
  let lastF=null;
  const openQ=()=>{closeG(null);closeSh();lastF=document.activeElement;qi.value='';filt();hq.classList.add('op');setTimeout(()=>qi.focus(),30)};
  const closeQ=()=>{hq.classList.remove('op');qi.blur();if(lastF&&lastF.focus)try{lastF.focus()}catch(e){}};
