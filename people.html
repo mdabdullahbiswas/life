@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<script src="lang.js"></script><script src="dialog.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>মানুষ · Hayat</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--a:#B8892B;--a2:#E2C275;--g:#8A6420;--p:#7A5614;--on:#1F1608;--bb:var(--t);--bt:var(--a2);--bd:var(--a);--bg:#FBF7EE;--c:rgba(255,252,244,.8);--t:#2B2118;--m:#7A6A55;--b:rgba(120,90,30,.15);--sh:rgba(184,137,43,.38);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-d="1"]{--bg:#0C0A07;--c:rgba(32,25,14,.72);--t:#F6EDD8;--m:#B3A68B;--b:rgba(224,184,79,.2);--a:#E0B84F;--a2:#F2D88A;--g:#A47A20;--p:#F2D88A;--on:#1A1304;--bb:var(--a);--bt:var(--on);--bd:var(--a2);--sh:rgba(224,184,79,.22)}
+:root[data-t="1"]:not([data-d="1"]){--g:#0D4C3C;--p:#0D4C3C;--t:#10241D;--m:#5E6F66;--bg:#F8F6EC}
+:root[data-t="1"][data-d="1"]{--bg:#07100D;--c:rgba(14,59,46,.45);--g:#1F8A68}
+:root[data-t="2"]:not([data-d="1"]){--g:#16213E;--p:#16213E;--t:#0F172A;--m:#5F6878;--bg:#F7F6F1}
+:root[data-t="2"][data-d="1"]{--bg:#0A0F1E;--c:rgba(22,33,62,.6);--g:#2A3B6B}
+:root[data-t="3"]:not([data-d="1"]){--g:#5B1A2B;--p:#5B1A2B;--t:#2A0F16;--m:#76616A;--bg:#FAF5EF}
+:root[data-t="3"][data-d="1"]{--bg:#0E0709;--c:rgba(91,26,43,.42);--g:#8A2D45}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-font-smoothing:antialiased;scrollbar-width:thin}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Serif Bengali",serif;color:var(--t);background:var(--bg);min-height:100vh;line-height:1.55;transition:background .4s}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:46vh;background:radial-gradient(55% 70% at 50% 0,color-mix(in srgb,var(--a) 13%,transparent),transparent);z-index:-1;pointer-events:none}
+button,input,select,textarea,h1,h2,label{font-family:"Noto Serif Bengali",Inter,serif}
+main{max-width:1080px;margin:auto;padding:32px 20px 80px}
+h1{font-size:clamp(28px,5vw,40px);margin:0;font-weight:700;letter-spacing:-.4px;line-height:1.25}
+.sub{color:var(--m);font-size:14px;margin:6px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.wide{grid-column:1/-1}
+.card{position:relative;overflow:hidden;padding:22px 24px;border-radius:18px;background:color-mix(in srgb,#fff 72%,var(--bg));border:1px solid var(--b);box-shadow:0 1px 2px rgba(40,28,8,.05),0 18px 36px -24px var(--sh)}
+:root[data-d="1"] .card{background:var(--c)}
+h2{font-size:15px;font-weight:700;margin:0 0 16px;display:flex;align-items:center;gap:8px}
+h2 .pill{margin-left:auto}
+.m{color:var(--m);font-size:12.5px}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;background:color-mix(in srgb,var(--a) 12%,transparent);border:1px solid color-mix(in srgb,var(--a) 34%,transparent);color:var(--p)}
+button{border:1px solid var(--bd);border-radius:10px;padding:10px 22px;background:var(--bb);color:var(--bt);font-weight:600;letter-spacing:.2px;cursor:pointer;font-size:14px;transition:background .2s,box-shadow .2s,transform .15s}
+button:hover{background:color-mix(in srgb,var(--bb) 86%,var(--bt));box-shadow:0 8px 18px -12px var(--sh)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+button.g{background:transparent;color:var(--t);border-color:color-mix(in srgb,var(--a) 45%,transparent);box-shadow:none}
+button.g:hover{background:color-mix(in srgb,var(--a) 12%,transparent);border-color:var(--a)}
+button.x{background:none;border:1px solid transparent;box-shadow:none;color:var(--m);width:32px;height:32px;padding:0;display:inline-grid;place-items:center;border-radius:50%;font-size:14px}
+button.x:hover{background:color-mix(in srgb,#d33 14%,transparent);color:#d33}
+button.x.ed:hover,button.x.ok:hover{background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--p)}
+input,select,textarea{border:1px solid color-mix(in srgb,var(--t) 14%,transparent);background:color-mix(in srgb,var(--bg) 55%,#fff);color:var(--t);border-radius:10px;padding:10px 13px;font-size:14px;min-width:0}
+:root[data-d="1"] input,:root[data-d="1"] textarea{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.12)}
+input:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+textarea{width:100%;resize:vertical;min-height:92px;line-height:1.7}
+form{display:flex;gap:10px;flex-wrap:wrap}
+form>input{flex:1 1 150px}
+.chk{appearance:none;width:22px;height:22px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--t) 30%,transparent);background:transparent;cursor:pointer;display:grid;place-items:center;flex:none;padding:0;transition:.2s}
+.chk:hover{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 18%,transparent)}
+.chk:checked{background:linear-gradient(135deg,var(--a),var(--a2));border-color:transparent}
+.chk:checked::after{content:"✓";color:var(--on);font-size:13px;font-weight:700}
+.chk:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.bar{height:5px;border-radius:9px;background:color-mix(in srgb,var(--t) 9%,transparent);overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2));transition:width .6s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--b)}
+.row:last-child{border:0}
+.row>span:first-child{font-size:15px;font-weight:500;min-width:0}
+.row .bt{display:flex;flex:none}
+.res{margin:-4px 0 10px;padding:8px 12px;border-radius:10px;font-size:13px;background:color-mix(in srgb,var(--a) 9%,transparent);border-left:3px solid var(--a)}
+.ebn{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--a) 14%,transparent);border:1px solid color-mix(in srgb,var(--a) 34%,transparent);font-size:13px;font-weight:600}
+/* হিরো: পরের সাক্ষাৎ */
+.c1{--t:#F6EDD8;--m:rgba(246,237,216,.64);--b:rgba(255,255,255,.14);--a:#E0B84F;--a2:#F2D88A;--p:#F2D88A;--on:#1A1304;color:var(--t);padding:28px 30px;border:1px solid rgba(224,184,79,.32);box-shadow:0 30px 60px -34px rgba(20,12,0,.6);background:radial-gradient(60% 130% at 100% 0,rgba(224,184,79,.18),transparent 62%),linear-gradient(135deg,color-mix(in srgb,var(--g) 40%,#17110a),#120d08 72%)}
+.c1 h2{font-size:18px;color:var(--a2)}
+.hn{font-size:clamp(24px,5vw,32px);font-weight:700;line-height:1.3}
+.hw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.nt{margin-top:12px;padding:10px 14px;border-radius:12px;font-size:13.5px;background:rgba(224,184,79,.1);border:1px solid rgba(224,184,79,.3)}
+.nt b{display:block;font-size:11.5px;color:var(--a2);letter-spacing:.3px;margin-bottom:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:20px}
+.col{padding:14px 16px;border-radius:14px;border:1px solid var(--b);background:rgba(255,255,255,.04)}
+.ct{font-size:12px;font-weight:700;letter-spacing:.4px;color:var(--a2);margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.ct::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--a)}
+.it{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14.5px;cursor:pointer}
+.it .chk{margin-top:2px}.it.dn span{color:var(--m);text-decoration:line-through}
+.hb{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.c1 button:not(.g):not(.x){background:linear-gradient(135deg,var(--a2),var(--a));color:var(--on);border-color:transparent}
+.c1 button.g{color:var(--t)}
+.okb{margin-top:12px;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;background:rgba(224,184,79,.12);border:1px solid rgba(224,184,79,.4);color:var(--a2)}
+/* ফর্ম */
+.fl{flex:1 1 100%;font-size:12.5px;font-weight:600;color:var(--m);margin-bottom:-4px}
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;flex:1 1 100%}
+.fc label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px;color:var(--p)}
+#cr:empty{display:none}#cr{flex:1 1 100%}
+.pr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--b)}.pr:last-child{border:0}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--on);background:linear-gradient(135deg,var(--a2),var(--a))}
+.pr>div:nth-child(2){flex:1;min-width:0}.pr b{font-size:15px}
+.pr .pn{font-size:13px;margin-top:3px}
+@media (max-width:560px){main{padding:22px 14px 64px}.card{padding:18px}.c1{padding:22px 20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><script src="header.js"></script><main id="app"></main>
+<script>
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const $=document.getElementById('app'),root=document.documentElement;
+let S={theme:0,dark:0,people:[],meets:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
+if(!Array.isArray(S.people))S.people=[];if(!Array.isArray(S.meets))S.meets=[];
+/* শুধু এই পেজের নিজের কী (OWN) লিখি; বাকি সেটিং অক্ষত থাকে */
+const OWN=['people','meets'];
+const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}if(!c||typeof c!=='object'||Array.isArray(c))c={};OWN.forEach(k=>{if(S[k]!==undefined)c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
+const ex=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const DAY=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+const tf=s=>{if(!s)return '';const[h,m]=String(s).split(':').map(Number);if(isNaN(h))return '';return bn(h%12||12)+':'+bn(String(m||0).padStart(2,'0'))+' '+(h>=12?'PM':'AM')};
+const COLS=[['say','যা বলব'],['do','যা করব'],['take','যা নিব / দেব']];
+let E=null,DN=''; /* E = এডিট করা সাক্ষাতের id, DN = ফর্মে বসানো নাম */
+const P=id=>S.people.find(p=>p.id==id)||{name:'',note:''};
+const dl=d=>bn(+d.slice(8))+' '+MON[+d.slice(5,7)-1];
+const when=m=>{const t=new Date(key(new Date())+'T00:00'),d=new Date(m.date+'T00:00'),k=Math.round((d-t)/864e5);return (k==0?'আজ':k==1?'আগামীকাল':k==-1?'গতকাল':DAY[d.getDay()]+', '+dl(m.date))+(m.time?' · '+tf(m.time):'')};
+const cmp=(a,b)=>(a.date+(a.time||'99:99')).localeCompare(b.date+(b.time||'99:99'));
+const cnt=m=>{let n=0,k=0;COLS.forEach(([c])=>(m[c]||[]).forEach(x=>{n++;if(x.k)k++}));return[k,n]};
+/* আগের সাক্ষাতের যে কথা/কাজ/জিনিস বাকি ছিল */
+function pend(name){const p=S.people.find(x=>x.name.toLowerCase()==String(name||'').trim().toLowerCase()),o={say:[],do:[],take:[]};if(!p)return[o,0];let n=0;
+S.meets.filter(m=>m.pid==p.id&&m.id!=E).sort(cmp).forEach(m=>COLS.forEach(([c])=>(m[c]||[]).forEach(x=>{if(!x.k&&!o[c].includes(x.t)){o[c].push(x.t);n++}})));return[o,n]}
+const crH=name=>{const n=pend(name)[1];return n?`<button type="button" class="g" data-a="carry">↻ আগের বাকি ${bn(n)} টি যোগ করুন</button>`:''};
+function render(){const sy=window.scrollY,now=new Date(),K=key(now);root.dataset.t=S.theme||0;root.dataset.d=S.dark||0;
+const em=E!=null?S.meets.find(x=>x.id==E):null;if(E!=null&&!em)E=null;
+const fv=em?{name:P(em.pid).name,date:em.date,time:em.time,place:em.place,say:em.say,do:em.do,take:em.take,res:em.res}:{name:DN,date:K,time:'',place:'',say:[],do:[],take:[],res:''};
+const fp=S.people.find(p=>p.name.toLowerCase()==fv.name.toLowerCase());
+const up=S.meets.filter(m=>!m.fin).sort(cmp),hero=up.find(m=>m.date>=K)||up[0];
+let hh;if(hero){const[k,n]=cnt(hero),p=P(hero.pid);hh=`<h2>পরের সাক্ষাৎ <span class="pill">${bn(k)}/${bn(n)}</span></h2><div class="hn">${ex(p.name)}</div><div class="hw"><span class="pill">${when(hero)}</span>${hero.place?`<span class="pill">${ex(hero.place)}</span>`:''}</div>${p.note?`<div class="nt"><b>মনে রাখার কথা</b>${ex(p.note)}</div>`:''}<div class="cols">${COLS.map(([c,l])=>{const L=hero[c]||[];return `<div class="col"><div class="ct">${l}</div>${L.length?L.map((x,j)=>`<label class="it${x.k?' dn':''}"><input type="checkbox" class="chk" data-a="it" data-m="${hero.id}" data-c="${c}" data-j="${j}" ${x.k?'checked':''}><span>${ex(x.t)}</span></label>`).join(''):'<div class="m">—</div>'}</div>`}).join('')}</div><div class="bar"><i style="width:${n?Math.round(k/n*100):0}%"></i></div>${n&&k==n?'<div class="okb">সব প্রস্তুতি শেষ</div>':''}<div class="hb"><button type="button" data-a="fin" data-i="${hero.id}">সাক্ষাৎ শেষ হলো</button><button type="button" class="g" data-a="edit" data-i="${hero.id}">✎ এডিট</button></div>`}
+else hh=`<h2>পরের সাক্ষাৎ</h2><div class="m">কোনো আসন্ন সাক্ষাৎ নেই। নিচে নতুন সাক্ষাৎ যোগ করুন — কী বলবেন, কী করবেন, কী নেবেন আগেই গুছিয়ে রাখুন।</div>`;
+const all=[...S.meets].sort((a,b)=>cmp(b,a));
+const ppl=S.people.map(p=>{const ms=S.meets.filter(m=>m.pid==p.id&&m.date<=K).sort(cmp);return{p,n:S.meets.filter(m=>m.pid==p.id).length,last:ms.length?ms[ms.length-1].date:''}}).sort((a,b)=>b.n-a.n);
+$.innerHTML=`<header><h1>মানুষ</h1><div class="sub">দেখা হওয়ার আগে গুছিয়ে নিন · দেখা হওয়ার পরে মনে রাখুন</div></header>
+<div class="grid"><section class="card wide c1">${hh}</section>
+<section class="card wide"><h2>${em?'সাক্ষাৎ এডিট':'নতুন সাক্ষাৎ'}</h2>${em?`<div class="ebn">${ex(fv.name)}<button type="button" class="x" data-a="cancel" style="margin-left:auto">✕</button></div>`:''}
+<form id="mf"><input name="name" id="pn" list="pl" placeholder="কার সাথে দেখা" value="${ex(fv.name)}" required autocomplete="off" style="flex:2 1 180px"><datalist id="pl">${S.people.map(p=>`<option value="${ex(p.name)}">`).join('')}</datalist><input type="date" name="date" value="${fv.date}" required aria-label="তারিখ" style="flex:1 1 140px"><input type="time" name="time" value="${fv.time||''}" aria-label="সময়" style="flex:1 1 120px"><input name="place" placeholder="কোথায় (ঐচ্ছিক)" value="${ex(fv.place)}" maxlength="80">
+<div id="cr">${em?'':crH(fv.name)}</div>
+<div class="fl">প্রতি লাইনে একটি করে লিখুন</div>
+<div class="fc">${[['say','যা বলব','যেমন: ভাইয়ার চাকরির খবর জিজ্ঞেস করা'],['do','যা করব','যেমন: কাজের কথা মিটিয়ে নেওয়া'],['take','যা নিব / দেব','যেমন: বইটা ফেরত দেওয়া']].map(([c,l,ph])=>`<div><label>${l}</label><textarea name="${c}" id="t_${c}" placeholder="${ph}">${ex((fv[c]||[]).map(x=>x.t).join('\n'))}</textarea></div>`).join('')}</div>
+<div class="tbx" style="flex:1 1 100%"><div class="fl" style="margin-bottom:6px">এই মানুষটির সম্পর্কে মনে রাখার কথা</div><input name="note" placeholder="যেমন: চা পছন্দ করেন, মেয়ের পরীক্ষা সামনে" value="${ex(fp?fp.note:'')}" maxlength="200" style="width:100%"></div>
+${em?`<div style="flex:1 1 100%"><div class="fl" style="margin-bottom:6px">দেখা হওয়ার পর — কী কথা হলো / ফলাফল</div><textarea name="res" style="min-height:70px">${ex(fv.res)}</textarea></div>`:''}
+<button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="cancel">বাতিল</button>':''}</form></section>
+<section class="card wide"><h2>সব সাক্ষাৎ <span class="pill">${bn(all.length)} টি</span></h2>${all.length?all.map(m=>{const[k,n]=cnt(m);return `<div class="row"><span>${ex(P(m.pid).name)}<span class="m"> · ${m.fin?'✓ সম্পন্ন · ':''}${when(m)}${m.place?' · '+ex(m.place):''}${n?' · প্রস্তুতি '+bn(k)+'/'+bn(n):''}</span></span><span class="bt"><button class="x ok" data-a="fin" data-i="${m.id}" aria-label="${m.fin?'আবার চালু':'সম্পন্ন'}" title="${m.fin?'আবার চালু':'সম্পন্ন'}">${m.fin?'↺':'✓'}</button><button class="x ed" data-a="edit" data-i="${m.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="del" data-i="${m.id}" aria-label="মুছুন" title="মুছুন">✕</button></span></div>${m.res?`<div class="res">${ex(m.res)}</div>`:''}`}).join(''):'<div class="m">এখনো কোনো সাক্ষাৎ যোগ করা হয়নি</div>'}</section>
+<section class="card wide"><h2>পরিচিত মানুষ <span class="pill">${bn(S.people.length)} জন</span></h2>${ppl.length?ppl.map(({p,n,last})=>`<div class="pr"><div class="av">${ex([...p.name][0]||'?')}</div><div><b>${ex(p.name)}</b><div class="m">সাক্ষাৎ ${bn(n)} বার${last?' · শেষ দেখা '+dl(last):''}</div>${p.note?`<div class="pn">${ex(p.note)}</div>`:''}</div><button class="g" data-a="meetp" data-i="${p.id}" style="padding:6px 14px">+ সাক্ষাৎ</button></div>`).join(''):'<div class="m">সাক্ষাৎ যোগ করলে মানুষগুলো এখানে জমা হবে</div>'}</section></div>`;
+if(sy>0)window.scrollTo(0,sy)}
+$.addEventListener('click',e=>{const bt=e.target.closest('[data-a]');if(!bt||bt.type=='checkbox')return;const a=bt.dataset.a,i=bt.dataset.i;
+if(a=='edit'){E=+i;render();const f=document.getElementById('mf');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});f.elements.name.focus()}return}
+if(a=='cancel'){E=null;DN='';render();return}
+if(a=='meetp'){const p=S.people.find(x=>x.id==i);E=null;DN=p?p.name:'';render();const f=document.getElementById('mf');if(f){f.scrollIntoView({behavior:'smooth',block:'center'});f.elements.say.focus({preventScroll:true})}return}
+if(a=='fin'){const m=S.meets.find(x=>x.id==i);if(m){m.fin=!m.fin;save();render()}return}
+if(a=='carry'){const f=bt.closest('form'),o=pend(f.elements.name.value)[0];COLS.forEach(([c])=>{const t=f.elements[c],have=t.value.split('\n').map(x=>x.trim());const add=o[c].filter(x=>!have.includes(x));if(add.length)t.value=(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+add.join('\n')});bt.remove();return}
+if(a=='del'){const m=S.meets.find(x=>x.id==i);hconfirm(m?P(m.pid).name:'',{title:'সাক্ষাৎটি মুছে ফেলবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(!ok)return;if(E==i)E=null;S.meets=S.meets.filter(x=>x.id!=i);save();render()})}});
+$.addEventListener('change',e=>{const el=e.target;if(el.dataset.a!='it')return;const m=S.meets.find(x=>x.id==el.dataset.m),x=m&&(m[el.dataset.c]||[])[+el.dataset.j];if(!x)return;x.k=el.checked;save();render()});
+$.addEventListener('input',e=>{if(e.target.id=='pn'&&E==null){const c=document.getElementById('cr');if(c)c.innerHTML=crH(e.target.value);const p=S.people.find(x=>x.name.toLowerCase()==e.target.value.trim().toLowerCase()),n=e.target.form.elements.note;if(p&&n&&!n.value)n.value=p.note||''}});
+$.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),name=(f.get('name')||'').trim();if(!name)return;
+let p=S.people.find(x=>x.name.toLowerCase()==name.toLowerCase());if(!p){p={id:Date.now(),name,note:''};S.people.push(p)}
+p.note=(f.get('note')||'').trim();
+const cur=E!=null?S.meets.find(x=>x.id==E):null;
+const prs=c=>{const old=cur?cur[c]||[]:[];return(f.get(c)||'').split('\n').map(x=>x.trim()).filter(Boolean).map(t=>({t,k:!!(old.find(o=>o.t==t)||{}).k}))};
+const v={pid:p.id,date:/^\d{4}-\d\d-\d\d$/.test(f.get('date')||'')?f.get('date'):key(new Date()),time:/^\d{1,2}:\d{2}$/.test(f.get('time')||'')?f.get('time'):'',place:(f.get('place')||'').trim(),say:prs('say'),do:prs('do'),take:prs('take')};
+if(cur){v.res=(f.get('res')||'').trim();Object.assign(cur,v);E=null}else S.meets.push(Object.assign({id:Date.now()+1,fin:false,res:''},v));
+DN='';save();render()});
+render();
+</script><script src="pwa.js"></script></body></html>
