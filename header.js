@@ -43,7 +43,7 @@ const SEARCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 const GEAR=P.settings[2];
 const MORE='<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>';
 const CHEV='<path d="M6 9l6 6 6-6"/>';
-const CSS=`.nvw,.hbb,.hsh,.hq,.hts{--ne:cubic-bezier(.22,.8,.24,1);--nsp:cubic-bezier(.34,1.45,.64,1);--nvx:20px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;line-height:1.3;text-align:left}
+const CSS=`.nvw,.hbb,.hsh,.hq,.hts{--ne:cubic-bezier(.22,.8,.24,1);--nsp:cubic-bezier(.34,1.45,.64,1);--nvx:20px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:"Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;line-height:1.3;text-align:left}
 .nvw,.hbb,.hsh,.hq{--na:#FFB627;--na2:#FFD66B;--na3:#FFF4C2;--ng:#E8860F;--nt:#FBF4E4;--nm:rgba(251,244,228,.66);--nbg:#0D0820;--non:#1A0F02;--nsh:rgba(255,170,30,.5);--nhi:rgba(255,255,255,.14);--nro:#FF5C93;--nvi:#8F6BFF;--nmint:#3BF2B4;--ngold:linear-gradient(115deg,#FF9F1C,#FFD66B 40%,#FFF4C2 50%,#FFD66B 60%,#FF9F1C);--nchamp:linear-gradient(110deg,#FF9D1A 0%,#FFC93C 28%,#FFF0A8 50%,#FFC93C 72%,#FF9D1A 100%)}
 .hts{--na:var(--a,#B8892B);--na2:var(--a2,#E2C275);--na3:#F6E3A1;--ng:var(--g,#8A6420);--nt:var(--t,#2B2118);--nm:var(--m,#7A6A55);--nbg:var(--bg,#FBF7EE);--non:var(--on,#1F1608);--nsh:var(--sh,rgba(184,137,43,.38));--nhi:rgba(255,255,255,.55);--nchamp:linear-gradient(110deg,var(--na) 0%,var(--na2) 30%,var(--na3) 50%,var(--na2) 70%,var(--na) 100%)}
 :root[data-d="1"] .hts{--nhi:rgba(255,255,255,.1)}
@@ -218,8 +218,7 @@ const groupOf=id=>(GROUPS.find(g=>g[1].indexOf(AL[id]||id)>-1)||[id==='people'||
 const aOn=id=>id===cur?' aria-current="page"':'';
 function build(){
  if(document.getElementById('hdr-css'))return;
- if(!document.getElementById('hdr-font')){const fl=document.createElement('link');fl.id='hdr-font';fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap';document.head.appendChild(fl)}
- if(!document.getElementById('hdr-font2')){const f2=document.createElement('link');f2.id='hdr-font2';f2.rel='stylesheet';f2.href='https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&display=swap';document.head.appendChild(f2)}
+ if(!document.querySelector('link[href*="Cormorant"]')&&!document.getElementById('hdr-font')){const fl=document.createElement('link');fl.id='hdr-font';fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@500;600;700&display=swap';document.head.appendChild(fl)}
  const st=document.createElement('style');st.id='hdr-css';st.textContent=CSS;document.head.appendChild(st);
  /* ডেস্কটপে সব বিভাগ এক ক্যাপসুলে; বিভাগের মাঝে ছোট সোনালি হীরা। (বটম শিট ও সার্চে বিভাগের নাম আগের মতোই) */
  const flatHtml=GROUPS.map(([gn,ids])=>ids.map(id=>'<a class="nvl'+(id===cur?' on':'')+'" href="'+P[id][0]+'"'+aOn(id)+'>'+P[id][1]+'</a>').join('')).join('<i class="nvsep" aria-hidden="true"></i>');
@@ -237,7 +236,7 @@ function build(){
  const $=(s,r)=>(r||document).querySelector(s);
  const w=$('.nvw'),bar=$('.hbb'),sh=$('.hsh'),hq=$('.hq'),qi=$('input',hq),ql=$('.ls',hq);
  /* স্ক্রল করলে হেডার ছোট হয় ও নিচে ছায়া পড়ে */
- let tk=0;const sc=()=>{tk=0;const de=document.documentElement,y=window.scrollY||de.scrollTop,m=de.scrollHeight-innerHeight;w.classList.toggle('sc',y>8);w.style.setProperty('--sp',m>0?Math.min(1,Math.max(0,y/m)).toFixed(4):'0')};
+ let tk=0,mx=0,mt=-1e9,lp=-1;const sc=()=>{tk=0;const de=document.documentElement,y=window.scrollY||de.scrollTop,now=performance.now();if(now-mt>400){mx=de.scrollHeight-innerHeight;mt=now}w.classList.toggle('sc',y>8);const p=mx>0?Math.min(1,Math.max(0,y/mx)):0;if(Math.abs(p-lp)>.002){lp=p;w.style.setProperty('--sp',p.toFixed(3))}};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(sc)},{passive:true});addEventListener('resize',()=>{if(!tk)tk=requestAnimationFrame(sc)},{passive:true});sc();
  /* মেনুর ওপর মাউস নিলে সোনালি আলো কার্সরের সাথে সাথে চলে (শুধু --mx/--my সেট করে) */
  const nl=$('.nvls',w);
