@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="bn"><head><meta charset="utf-8">
-<script src="lang.js"></script>
+<script>/* Hayat — গতি: বাংলা (ডিফল্ট) হলে ১০৭KB lang.js আর ডাউনলোড হয় না; English হলেই শুধু লোড হয় */try{window.LANG=JSON.parse(localStorage.getItem('dl')||'{}').lang==='en'?'en':'bn'}catch(e){window.LANG='bn'}if(!window.L)window.L=function(s){return s};if(window.LANG==='en')document.write('<script src="lang.js"><\/script>')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hayat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* প্যালেট: সোনালি মূল রঙ (#B8892B → #E2C275, ডার্কে #E0B84F → #F2D88A) · ব্রোঞ্জ #8A6420 · এসপ্রেসো #2B2118 · ক্রিম #FBF7EE · উষ্ণ কালো #0C0A07 */
@@ -20,7 +21,7 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;font-family:Inter,"Noto Serif Bengali",serif;color:var(--t);background:var(--bg);min-height:100vh;transition:background .4s}
-body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(60% 60% at 30% 30%,color-mix(in srgb,var(--g) 24%,transparent),transparent),radial-gradient(50% 50% at 80% 20%,color-mix(in srgb,var(--a) 16%,transparent),transparent);z-index:-1;animation:fl 14s ease-in-out infinite alternate}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(60% 60% at 30% 30%,color-mix(in srgb,var(--g) 24%,transparent),transparent),radial-gradient(50% 50% at 80% 20%,color-mix(in srgb,var(--a) 16%,transparent),transparent);z-index:-1}
 @keyframes fl{to{transform:translate(3%,6%) scale(1.08)}}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .bn,button,input,select,h1,h2,h3,label{font-family:"Noto Serif Bengali",Inter,serif}
@@ -29,7 +30,7 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 h1{font-size:clamp(24px,5vw,34px);margin:0;font-weight:700}
 .sub{color:var(--m);font-size:14px;margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.card{background:var(--c);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--cb);border-radius:20px;padding:18px;box-shadow:0 12px 32px -14px var(--sh);animation:up .6s both;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.card{background:var(--c);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--cb);border-radius:20px;padding:18px;box-shadow:0 12px 32px -14px var(--sh);animation:up .6s both;transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
 .card::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--a),var(--g))}
 .card:hover{transform:translateY(-3px);box-shadow:0 16px 40px -12px var(--sh)}
 .wide{grid-column:1/-1}

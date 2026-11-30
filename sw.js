@@ -1,9 +1,8 @@
 /* Hayat — Service Worker
-   অ্যাপের নিজের পেজ/স্ক্রিপ্ট: আগে নেটওয়ার্ক থেকে নতুন সংস্করণ আনে (ব্রাউজারের HTTP ক্যাশ এড়িয়ে),
-   নেট না থাকলে বা ৩ সেকেন্ডে সাড়া না পেলে ক্যাশ থেকে দেখায় — তাই আপলোডের পর হার্ড রিফ্রেশ লাগে না।
+   অ্যাপের নিজের পেজ/স্ক্রিপ্ট: ক্যাশে থাকলে সাথে সাথে দেখায়, পেছনে নেটওয়ার্ক থেকে হালনাগাদ করে — তাই ধীর নেটেও সাথে সাথে খোলে।
    ফন্ট ইত্যাদি বাইরের ফাইল আগের মতো ক্যাশ-আগে। VER বাড়ালে পুরনো ক্যাশ নিজে মুছে যায়। */
-const VER='hayat-v20';
-const NET_WAIT=3000;
+const VER='hayat-v21';
+const NET_WAIT=800;
 const PRE=['./','index.html','tasks.html','namaz.html','roza.html','study.html','hisab.html','invoice.html','bags.html','items.html','settings.html','lang.js','trip.js','sync.js','header.js','suggest.js','pwa.js','digest.js','digest-core.js','dialog.js','push.js','manifest.json','offline.html',
   'icon-192.png','icon-512.png','icon-maskable-512.png','badge-96.png'];
 
@@ -68,16 +67,15 @@ self.addEventListener('fetch',e=>{
     return;
   }
 
-  /* অ্যাপের নিজের ফাইল: নেটওয়ার্ক আগে (HTTP ক্যাশ এড়িয়ে), ব্যর্থ বা ধীর হলে ক্যাশ */
+  /* অ্যাপের নিজের ফাইল: ক্যাশে থাকলে সাথে সাথে দেখাও, পেছনে নেটওয়ার্ক থেকে হালনাগাদ করো (নতুন সংস্করণ এলে VER বদলায়, তাই পুরনো ফাইল আটকে থাকে না) */
   e.respondWith(caches.open(VER).then(async c=>{
     const find=()=>c.match(r,{ignoreSearch:r.mode==='navigate'});
     const net=fetch(r,{cache:'no-cache'}).then(res=>{if(res&&res.ok)c.put(r,res.clone());return res});
     e.waitUntil(net.catch(()=>{}));
-    let res=null;
-    try{res=await Promise.race([net,new Promise((_,rj)=>setTimeout(rj,NET_WAIT))])}catch(x){}
-    if(res&&(res.ok||res.type==='opaqueredirect'||res.status<500&&res.status!==404))return res;
     const hit=await find();
     if(hit)return hit;
+    let res=null;
+    try{res=await Promise.race([net,new Promise((_,rj)=>setTimeout(rj,NET_WAIT))])}catch(x){}
     if(!res){try{res=await net}catch(x){}}   // ধীর ছিল কিন্তু ক্যাশে কিছু নেই: নেটওয়ার্কের জন্যই অপেক্ষা
     if(res)return res;
     if(r.mode==='navigate')return (await c.match('offline.html'))||new Response('Offline',{status:503});
