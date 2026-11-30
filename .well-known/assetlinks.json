@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.mdabdullahbiswas.hayat",
+        "sha256_cert_fingerprints": ["20:38:17:75:8F:7D:8D:78:67:ED:2B:3C:37:46:71:A4:5A:3D:E6:14:90:D5:01:10:E4:B2:EA:4E:A1:49:CF:C7"]
+      }
+    }]
