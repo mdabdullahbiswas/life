@@ -1,9 +1,8 @@
 /* Hayat — সব পেজের শেয়ার্ড হেডার (গ্রুপ করা মেনু + ফোনে বটম বার + Ctrl+K সার্চ)।
    নাম, লোগো, পেজ বা গ্রুপ বদলাতে শুধু এই ফাইলটি বদলান।
-   ডিজাইন "অরোরা গোল্ড": গাঢ় কালো-বেগুনি কাচের হেডার (লাইট/ডার্ক দুই থিমেই একই), ওপরে ভেসে চলা বেগুনি-গোলাপি-সোনালি আভা,
-   নিচে চলমান রঙিন লাইন যা স্ক্রলের সাথে সোনালি হয়ে ভরে ওঠে। লোগোর নাম ঝলমলে গ্রেডিয়েন্ট, তারিখের পাশে সবুজ "লাইভ" বিন্দু।
-   মেনু = কাচের ক্যাপসুল, সক্রিয় পেজ = গলা সোনার পিল (ঝলক সহ), হোভারে কার্সর-অনুসারী সোনালি আলো।
-   সার্চ ও ⚙ বাটন = ঘুরন্ত রঙিন রিং + কার্সর-অনুসারী আলো। ফোনে: ভাসমান কাচের বটম বার (৪টি প্রিয় পেজ + "আরো")।
+   ডিজাইন "অরোরা গোল্ড" (শান্ত ও স্পষ্ট): গাঢ় কালো-বেগুনি হেডার (ঝাপসা কাচ নয়, তাই লেখা ধারালো), সোনালি সক্রিয় পিল,
+   নিচে স্ক্রল-প্রগ্রেস লাইন। অ্যানিমেশন কম: শুধু হোভার/প্রেস, শিট ও সার্চ খোলা, স্ক্রলে হেডার ছোট হওয়া।
+   সার্চ ও ⚙ বাটনে সোনালি রিং। ফোনে: ভাসমান বটম বার (৪টি প্রিয় পেজ + "আরো")।
    পেজের ভেতরের ট্যাব (hts) পেজের নিজের থিম মেনে চলে। prefers-reduced-motion চালু থাকলে সব অ্যানিমেশন বন্ধ।
    প্রিয় পেজ বাছাই: "আরো" চেপে "প্রিয় বদলান" — ব্রাউজারে সেভ থাকে (localStorage: hdr_fav)।
    অর্থ = হিসাব + খাতা (hisab.html ও invoice.html), জিনিস = মেয়াদ ও ব্যবহার + ব্যাগ (items.html ও bags.html), ইবাদত = নামাজ + রোজা (namaz.html ও roza.html) — পেজের মাথায় ট্যাব দেখায়, TABSETS দেখুন।
@@ -67,57 +66,50 @@ const CSS=`.nvw,.hbb,.hsh,.hq,.hts{--ne:cubic-bezier(.22,.8,.24,1);--nsp:cubic-b
 body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:49;background:#0A0618;pointer-events:none}
 .hdr-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* ===== হেডার: কালো-বেগুনি কাচ + ভেসে চলা অরোরা আলো ===== */
-.nvw{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);font-size:14px;animation:hdrIn .8s var(--ne) both}
-.nvw::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(50% 230% at 8% -60%,rgba(143,107,255,.5),transparent 64%) 0 0/140% 100% no-repeat,radial-gradient(50% 230% at 94% -60%,rgba(255,92,147,.38),transparent 64%) 0 0/140% 100% no-repeat,radial-gradient(42% 230% at 50% -95%,rgba(255,182,39,.3),transparent 66%) 0 0/120% 100% no-repeat,linear-gradient(180deg,rgba(20,11,44,.93),rgba(9,5,20,.88)) 0 0/100% 100% no-repeat;-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);animation:hdrAur 14s ease-in-out infinite alternate;transition:box-shadow .4s var(--ne),background-color .4s var(--ne)}
-.nvw.sc::before{background-color:rgba(7,4,15,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 26px 50px -26px rgba(0,0,0,.75),0 10px 34px -18px var(--nsh)}
-.nvw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--na3),var(--na2)) 0 0/calc(var(--sp,0)*100%) 100% no-repeat,linear-gradient(90deg,var(--nvi),var(--nro),var(--na),var(--na2),var(--nro),var(--nvi)) 0 0/200% 100%;animation:hdrLine 9s linear infinite;box-shadow:0 0 16px rgba(255,182,39,.4)}
+.nvw{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);font-size:14px;animation:hdrIn .5s var(--ne) both}
+.nvw::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 260% at 10% -80%,rgba(143,107,255,.26),transparent 65%),linear-gradient(180deg,#150C2E,#0B0618);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:box-shadow .4s var(--ne)}
+.nvw.sc::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px -14px rgba(0,0,0,.6)}
+.nvw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--na3),var(--na2)) 0 0/calc(var(--sp,0)*100%) 100% no-repeat,linear-gradient(90deg,var(--nvi),var(--nro),var(--na),var(--na2),var(--nro),var(--nvi)) 0 0/100% 100%}
 .nvin{position:relative;max-width:1120px;margin:0 auto;padding:0 var(--nvx)}
 .nv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:84px;transition:min-height .4s cubic-bezier(.2,.8,.2,1)}
 .nvw.sc .nv{min-height:66px}
 /* লোগো: সোনালি তারা + ঘুরন্ত রিং + ঝলমলে নাম + আজকের তারিখ */
 .nvb{display:flex;align-items:center;gap:14px;min-width:0;justify-self:start;text-decoration:none;color:var(--nt);border-radius:16px;padding:4px 8px 4px 2px}
-.nvlg{position:relative;flex:none;width:46px;height:46px;filter:drop-shadow(0 8px 12px rgba(255,150,20,.45)) drop-shadow(0 0 14px rgba(255,214,107,.55));transition:transform .6s var(--nsp),filter .5s var(--ne)}
-.nvlg::after{content:"";position:absolute;inset:-12px;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(255,182,39,.6),rgba(255,92,147,.18) 55%,transparent 70%);animation:hdrGlow 4.5s ease-in-out infinite}
+.nvlg{position:relative;flex:none;width:46px;height:46px;transition:transform .6s var(--nsp),filter .5s var(--ne)}
 .nvlg svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
-.nvlg .nvrg{transform-box:view-box;transform-origin:50% 50%;animation:hdrSpin 40s linear infinite}
-.nvlg .nvsw{animation:hdrSw 6.5s var(--ne) 1s infinite}
-.nvb:hover .nvlg{transform:rotate(22.5deg) scale(1.1)}
-.nvb:hover .nvlg .nvrg{animation-duration:8s}
+.nvlg .nvrg{transform-box:view-box;transform-origin:50% 50%}
+.nvlg .nvsw{display:none}
+.nvb:hover .nvlg{transform:scale(1.06)}
 .nvtx{display:flex;flex-direction:column;min-width:0}
-.nvt{font:700 31px/1 "Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.05em;background:linear-gradient(100deg,#fff 0%,var(--na3) 12%,var(--na2) 26%,var(--na) 40%,var(--nro) 54%,var(--na) 66%,var(--na2) 80%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hdrSlide 10s linear infinite;filter:drop-shadow(0 0 14px rgba(255,182,39,.4))}
-.nvb:hover .nvt{animation-duration:3s}
+.nvt{font:700 31px/1 "Cormorant Garamond","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.05em;background:linear-gradient(100deg,#fff 0%,var(--na3) 35%,var(--na2) 70%,var(--na) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.nvt{background:none;color:var(--na2);animation:none}}
 .nvdt{margin-top:5px;max-height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 11.5px/1.4 "Noto Serif Bengali",Inter,serif;letter-spacing:.015em;color:color-mix(in srgb,var(--na2) 80%,#fff);transition:max-height .3s,margin .3s,opacity .25s}
-.nvdt::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;vertical-align:middle;background:var(--nmint);animation:hdrPing 2.4s ease-out infinite}
+.nvdt::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;vertical-align:middle;background:var(--nmint)}
 .nvw.sc .nvdt{max-height:0;margin-top:0;opacity:0}
 /* নেভিগেশন: কাচের ক্যাপসুল; সক্রিয় পেজ = গলা সোনার পিল */
-.nvls{position:relative;display:flex;align-items:center;align-self:center;gap:2px;justify-self:center;padding:5px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 var(--nhi),0 18px 36px -22px rgba(0,0,0,.7);animation:hdrInB .9s var(--ne) .12s both}
+.nvls{position:relative;display:flex;align-items:center;align-self:center;gap:2px;justify-self:center;padding:5px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 var(--nhi),0 18px 36px -22px rgba(0,0,0,.7)}
 .nvls::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,214,107,.8),rgba(255,214,107,.1) 35%,rgba(255,92,147,.16) 65%,rgba(255,214,107,.75));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 .nvsep{flex:none;align-self:center;width:5px;height:5px;margin:0 8px;border-radius:1px;transform:rotate(45deg);background:var(--ngold);box-shadow:0 0 8px var(--na)}
 .nvls a:nth-of-type(2){--i:1}.nvls a:nth-of-type(3){--i:2}.nvls a:nth-of-type(4){--i:3}.nvls a:nth-of-type(5){--i:4}.nvls a:nth-of-type(n+6){--i:5}
-.nvw .nvl{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;text-decoration:none;white-space:nowrap;color:var(--nm);color:color-mix(in srgb,var(--nt) 74%,transparent);font:600 15px "Noto Serif Bengali",Inter,serif;letter-spacing:.01em;--mx:50%;--my:50%;-webkit-tap-highlight-color:transparent;animation:hdrRise .7s var(--ne) calc(.3s + var(--i,0)*.07s) backwards;transition:color .3s var(--ne),transform .4s var(--nsp),box-shadow .35s var(--ne),text-shadow .3s var(--ne)}
-.nvl::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;pointer-events:none;background:radial-gradient(130px circle at var(--mx) var(--my),rgba(255,214,107,.38),rgba(255,182,39,.07) 75%);transition:opacity .35s var(--ne)}
-.nvw .nvl:hover{color:#fff;text-shadow:0 0 18px rgba(255,214,107,.6);transform:translateY(-1px)}
+.nvw .nvl{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;text-decoration:none;white-space:nowrap;color:var(--nm);color:color-mix(in srgb,var(--nt) 88%,transparent);font:600 15px "Noto Serif Bengali",Inter,serif;letter-spacing:.01em;--mx:50%;--my:50%;-webkit-tap-highlight-color:transparent;transition:color .25s var(--ne),transform .3s var(--ne),box-shadow .3s var(--ne)}
+.nvl::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;pointer-events:none;background:rgba(255,214,107,.14);transition:opacity .25s var(--ne)}
+.nvw .nvl:hover{color:#fff}
 .nvl:hover::before{opacity:1}
 .nvw .nvl:active{transform:scale(.96)}
-.nvw .nvl.on,.nvw .nvl.on:hover{color:var(--non);font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.4);background:var(--nchamp);background-size:200% 100%;animation:hdrRise .7s var(--ne) calc(.3s + var(--i,0)*.07s) backwards,hdrSlide 6s linear infinite;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(150,60,0,.25),0 10px 26px -8px rgba(255,160,20,.8),0 0 0 1px rgba(255,214,107,.55),0 0 26px -2px rgba(255,182,39,.55)}
+.nvw .nvl.on,.nvw .nvl.on:hover{color:var(--non);font-weight:700;background:linear-gradient(180deg,#FFD66B,#FFB627);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -6px rgba(255,160,20,.6)}
 .nvl.on::before{opacity:0}
-.nvl.on::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);animation:hdrGlint 5s var(--ne) 1.4s infinite}
 /* ডানে: সার্চ ও সেটিং — ঘুরন্ত রঙিন রিং */
-.nva{display:flex;align-items:center;gap:10px;justify-self:end;animation:hdrInB .9s var(--ne) .22s both}
+.nva{display:flex;align-items:center;gap:10px;justify-self:end}
 .nvw .nvq,.nvw .nvgr{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;height:46px;margin:0;border:0;border-radius:999px;cursor:pointer;text-decoration:none;color:var(--nt);-webkit-appearance:none;appearance:none;--mx:50%;--my:50%;background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));-webkit-tap-highlight-color:transparent;transition:background .3s var(--ne),color .3s var(--ne),transform .4s var(--nsp),box-shadow .35s var(--ne);box-shadow:inset 0 1px 0 var(--nhi),0 14px 28px -16px rgba(0,0,0,.75)}
 .nvw .nvq{gap:9px;padding:0 11px 0 17px;font:600 14px "Noto Serif Bengali",Inter,serif}
 .nvw .nvgr{width:46px;padding:0;color:var(--na2)}
-.nvw .nvq::before,.nvw .nvgr::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),rgba(255,214,107,.2) 0deg,rgba(255,214,107,.2) 190deg,var(--nvi) 245deg,var(--nro) 305deg,var(--na3) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:hdrRot 4.5s linear infinite}
-.nvw .nvq::after,.nvw .nvgr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(90px circle at var(--mx) var(--my),rgba(255,214,107,.4),transparent 70%);transition:opacity .3s var(--ne)}
+.nvw .nvq::before,.nvw .nvgr::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;background:linear-gradient(135deg,rgba(255,214,107,.8),rgba(255,214,107,.15) 45%,rgba(255,92,147,.3) 70%,rgba(255,214,107,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 .nvq .hdr-ico,.nvgr .hdr-ico{width:19px;height:19px;color:var(--na2);transition:transform .6s var(--nsp)}
-.nvw .nvq:hover,.nvw .nvgr:hover{color:#fff;transform:translateY(-2px);background:linear-gradient(180deg,rgba(255,214,107,.22),rgba(255,92,147,.08));box-shadow:inset 0 1px 0 var(--nhi),0 18px 32px -14px rgba(255,160,20,.6),0 0 0 4px rgba(255,214,107,.12)}
-.nvw .nvq:hover::before,.nvw .nvgr:hover::before{animation-duration:1.6s}
-.nvw .nvq:hover::after,.nvw .nvgr:hover::after{opacity:1}
-.nvq:hover .hdr-ico{transform:scale(1.18) rotate(-10deg)}
+.nvw .nvq:hover,.nvw .nvgr:hover{color:#fff;background:rgba(255,214,107,.16)}
+.nvq:hover .hdr-ico{transform:scale(1.1)}
 .nvgr:hover .hdr-ico{transform:rotate(90deg)}
 .nvw .nvq:active,.nvw .nvgr:active{transform:scale(.95)}
-.nvw .nvgr.on,.nvw .nvgr.on:hover{color:var(--non);background:var(--nchamp);background-size:200% 100%;animation:hdrSlide 6s linear infinite;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 26px -8px rgba(255,160,20,.8),0 0 22px -2px rgba(255,182,39,.55)}
+.nvw .nvgr.on,.nvw .nvgr.on:hover{color:var(--non);background:linear-gradient(180deg,#FFD66B,#FFB627);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -6px rgba(255,160,20,.6)}
 .nvw .nvgr.on::before{opacity:0}
 .nvgr.on .hdr-ico{color:var(--non)}
 .nvq kbd,.hq kbd{font:600 11px Inter,system-ui,sans-serif;padding:3px 8px;border-radius:8px;color:var(--na2);border:1px solid rgba(255,214,107,.35);background:rgba(255,214,107,.1);box-shadow:inset 0 -1px 0 rgba(255,214,107,.2)}
@@ -129,44 +121,39 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .hts .tb a{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:center;min-width:108px;height:38px;padding:0 22px;border-radius:999px;border:0;text-decoration:none;white-space:nowrap;color:var(--nm);color:color-mix(in srgb,var(--nt) 68%,transparent);font:600 14px "Noto Serif Bengali",Inter,serif;-webkit-tap-highlight-color:transparent;transition:color .3s var(--ne),background-color .3s var(--ne),transform .35s var(--nsp)}
 .hts .tb a:hover{color:var(--nt);background-color:color-mix(in srgb,var(--na) 14%,transparent)}
 .hts .tb a:active{transform:scale(.97)}
-.hts .tb a.on,.hts .tb a.on:hover{color:var(--non);font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.3);background:var(--nchamp);background-size:200% 100%;animation:hdrSlide 6s linear infinite;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px -10px var(--nsh),0 0 0 1px color-mix(in srgb,var(--ng) 30%,transparent)}
-.hts .tb a.on::after{content:"";position:absolute;top:0;bottom:0;left:0;width:38%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:hdrGlint 6s var(--ne) 1.8s infinite}
+.hts .tb a.on,.hts .tb a.on:hover{color:var(--non);font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.3);background:var(--nchamp);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 12px -8px var(--nsh),0 0 0 1px color-mix(in srgb,var(--ng) 30%,transparent)}
 :root[data-d="1"] .hts .tb a.on{text-shadow:none}
 /* ===== ফোনের বটম বার ===== */
 .hbb,.hsh{display:none}
 /* ===== বটম শিট (আরো) ===== */
-.hsh .sc,.hq .sc{position:absolute;inset:0;background:rgba(4,2,12,.58);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);opacity:0;transition:opacity .3s var(--ne)}
-.hsh .pn{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;overscroll-behavior:contain;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));border-radius:30px 30px 0 0;background:radial-gradient(70% 110px at 50% 0,rgba(255,182,39,.3),transparent),radial-gradient(60% 140px at 100% 0,rgba(255,92,147,.18),transparent),radial-gradient(60% 140px at 0 0,rgba(143,107,255,.22),transparent),linear-gradient(180deg,rgba(22,13,46,.97),rgba(9,5,20,.99));border:1px solid rgba(255,214,107,.32);border-bottom:0;-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);box-shadow:inset 0 1px 0 var(--nhi),0 -24px 60px -26px var(--nsh);transform:translateY(100%);transition:transform .45s var(--ne)}
-.hsh .gr{width:46px;height:4px;border-radius:4px;margin:0 auto 14px;background:linear-gradient(90deg,var(--nvi),var(--nro),var(--na),var(--na2),var(--nro),var(--nvi));background-size:200% 100%;animation:hdrSlide 6s linear infinite}
+.hsh .sc,.hq .sc{position:absolute;inset:0;background:rgba(4,2,12,.72);opacity:0;transition:opacity .3s var(--ne)}
+.hsh .pn{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;overscroll-behavior:contain;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));border-radius:30px 30px 0 0;background:linear-gradient(180deg,#160D30,#0B0618);border:1px solid rgba(255,214,107,.32);border-bottom:0;box-shadow:inset 0 1px 0 var(--nhi),0 -16px 40px -20px rgba(0,0,0,.7);transform:translateY(100%);transition:transform .45s var(--ne)}
+.hsh .gr{width:46px;height:4px;border-radius:4px;margin:0 auto 14px;background:linear-gradient(90deg,var(--nvi),var(--nro),var(--na2))}
 .hsh .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;color:var(--nt)}
 .hsh .hd b{font:700 18px "Noto Serif Bengali",Inter,serif}
 .hsh .eb{position:relative;height:38px;padding:0 16px;border-radius:99px;cursor:pointer;color:var(--na2);font:600 13px "Noto Serif Bengali",Inter,serif;background:rgba(255,214,107,.1);border:1px solid rgba(255,214,107,.45);transition:background .3s var(--ne),transform .3s var(--nsp),box-shadow .3s var(--ne)}
-.hsh .eb:hover{background:rgba(255,214,107,.18);box-shadow:0 0 18px -4px rgba(255,182,39,.5)}
+.hsh .eb:hover{background:rgba(255,214,107,.18)}
 .hsh .eb:active{transform:scale(.95)}
-.hsh.em .eb{color:var(--non);background:var(--nchamp);background-size:200% 100%;animation:hdrSlide 6s linear infinite;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 20px -8px rgba(255,160,20,.8)}
+.hsh.em .eb{color:var(--non);background:linear-gradient(180deg,#FFD66B,#FFB627);border-color:transparent}
 .hsh .ht{min-height:0;margin:6px 2px 0;font-size:12.5px;color:var(--nm)}
 .hsh .ht:empty{display:none}
 .hsh .gl{display:flex;align-items:center;gap:10px;margin:16px 2px 9px;font:700 12.5px "Noto Serif Bengali",Inter,serif;letter-spacing:.3px;color:var(--na2)}
 .hsh .gl::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,214,107,.6),transparent)}
 .hsh .gd{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .hsh .tl{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:80px;padding:12px 6px;border-radius:18px;text-decoration:none;text-align:center;color:var(--nt);font:600 13.5px/1.25 "Noto Serif Bengali",Inter,serif;overflow-wrap:anywhere;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid rgba(255,214,107,.22);box-shadow:inset 0 1px 0 var(--nhi);transition:background .3s var(--ne),transform .35s var(--nsp),border-color .3s var(--ne),box-shadow .3s var(--ne)}
-.hsh .tl:hover{border-color:rgba(255,214,107,.75);transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--nhi),0 14px 26px -14px rgba(255,160,20,.6)}
+.hsh .tl:hover{border-color:rgba(255,214,107,.75)}
 .hsh .tl .hdr-ico{color:var(--na2)}
 .hsh .tl:active{transform:scale(.96)}
-.hsh .tl.on{color:var(--non);font-weight:700;background:var(--nchamp);background-size:200% 100%;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 12px 24px -10px rgba(255,160,20,.8)}
+.hsh .tl.on{color:var(--non);font-weight:700;background:linear-gradient(180deg,#FFD66B,#FFB627);border-color:transparent}
 .hsh .tl.on .hdr-ico{color:var(--non)}
-.hsh.op:not(.em) .tl{animation:hdrRise .55s var(--ne) backwards}
-.hsh.op:not(.em) .tl:nth-child(2){animation-delay:.05s}
-.hsh.op:not(.em) .tl:nth-child(3){animation-delay:.1s}
-.hsh.op:not(.em) .tl:nth-child(n+4){animation-delay:.15s}
 .hsh.em .tl.fv{border-color:var(--na);background:rgba(255,182,39,.2)}
 .hsh.em .tl.fv::after{content:"";position:absolute;top:7px;right:7px;width:18px;height:18px;border-radius:50%;background:var(--na) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A0F02' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 2px 10px var(--nsh)}
 /* ===== সার্চ (Ctrl+K) ===== */
 .hq{position:fixed;inset:0;z-index:70;visibility:hidden;transition:visibility 0s .25s}
 .hq.op{visibility:visible;transition-delay:0s}
 .hq.op .sc{opacity:1}
-.hq .bx{position:absolute;left:50%;top:max(10vh,calc(env(safe-area-inset-top,0px) + 12px));width:min(560px,calc(100% - 32px));transform:translate(-50%,-14px) scale(.97);opacity:0;border-radius:24px;overflow:hidden;background:radial-gradient(70% 120px at 50% -20px,rgba(255,182,39,.28),transparent),radial-gradient(60% 140px at 100% 0,rgba(255,92,147,.16),transparent),radial-gradient(60% 140px at 0 0,rgba(143,107,255,.2),transparent),linear-gradient(180deg,rgba(22,13,46,.97),rgba(9,5,20,.98));-webkit-backdrop-filter:blur(30px) saturate(1.8);backdrop-filter:blur(30px) saturate(1.8);box-shadow:inset 0 1px 0 var(--nhi),0 40px 80px -32px rgba(255,150,20,.45),0 22px 48px -24px rgba(0,0,0,.7);transition:opacity .25s var(--ne),transform .45s var(--nsp)}
-.hq .bx::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;background:conic-gradient(from var(--ang),rgba(255,214,107,.25) 0deg,rgba(255,214,107,.25) 190deg,var(--nvi) 245deg,var(--nro) 305deg,var(--na3) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:hdrRot 6s linear infinite}
+.hq .bx{position:absolute;left:50%;top:max(10vh,calc(env(safe-area-inset-top,0px) + 12px));width:min(560px,calc(100% - 32px));transform:translate(-50%,-14px) scale(.97);opacity:0;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#160D30,#0B0618);box-shadow:inset 0 1px 0 var(--nhi),0 30px 60px -28px rgba(0,0,0,.8);transition:opacity .25s var(--ne),transform .45s var(--nsp)}
+.hq .bx::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:1;background:linear-gradient(135deg,rgba(255,214,107,.8),rgba(255,214,107,.15) 45%,rgba(255,92,147,.3) 70%,rgba(255,214,107,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
 .hq.op .bx{opacity:1;transform:translate(-50%,0) scale(1)}
 .hq .in{display:flex;align-items:center;gap:10px;padding:0 18px;height:60px;color:var(--na2);border-bottom:1px solid rgba(255,214,107,.22)}
 .hq input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--nt);font:600 16px "Noto Serif Bengali",Inter,serif;caret-color:var(--na2)}
@@ -175,7 +162,7 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .hq .ls a{position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;text-decoration:none;color:var(--nt);font:600 14.5px "Noto Serif Bengali",Inter,serif;transition:background .2s var(--ne),box-shadow .2s var(--ne),transform .3s var(--nsp)}
 .hq .ls a .hdr-ico{color:var(--na2)}
 .hq .ls a small{margin-left:auto;font:500 12px "Noto Serif Bengali",Inter,serif;color:var(--nm)}
-.hq .ls a.sel{background:linear-gradient(90deg,rgba(255,182,39,.3),rgba(255,92,147,.08));box-shadow:inset 3px 0 0 var(--na),inset 0 1px 0 var(--nhi);transform:translateX(3px)}
+.hq .ls a.sel{background:linear-gradient(90deg,rgba(255,182,39,.3),rgba(255,92,147,.08));box-shadow:inset 3px 0 0 var(--na),inset 0 1px 0 var(--nhi)}
 .hq .ls p{margin:0;padding:20px 12px;text-align:center;color:var(--nm);font-size:13.5px}
 @media(max-width:1023px){
  .nvw .nvl{padding:0 13px}
@@ -196,8 +183,7 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
  .hts .tb a{flex:1;min-width:0;padding:0 10px}
  body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
  /* ভাসমান কাচের বটম বার: সক্রিয় পেজ = গলা সোনার পিল */
- .hbb{display:grid;grid-template-columns:repeat(var(--n,5),1fr);position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;padding:11px 6px 8px;margin:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);border-radius:30px;background:radial-gradient(70% 140% at 50% -40%,rgba(255,182,39,.28),transparent 70%),radial-gradient(50% 120% at 100% 130%,rgba(255,92,147,.2),transparent 70%),radial-gradient(50% 120% at 0% 130%,rgba(143,107,255,.24),transparent 70%),linear-gradient(180deg,rgba(24,14,50,.93),rgba(9,5,20,.92));-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:inset 0 1px 0 var(--nhi),0 28px 54px -18px rgba(0,0,0,.7),0 10px 30px -12px var(--nsh);animation:hdrRise .8s var(--ne) .2s both}
- .hbb::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,#fff,transparent) 0 0/36% 100% no-repeat,linear-gradient(90deg,transparent,var(--na2),transparent) 0 0/100% 100% no-repeat;animation:hdrSweep 7s ease-in-out infinite}
+ .hbb{display:grid;grid-template-columns:repeat(var(--n,5),1fr);position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;padding:11px 6px 8px;margin:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);border-radius:30px;background:linear-gradient(180deg,#160D30,#0B0618);box-shadow:inset 0 1px 0 var(--nhi),0 14px 30px -12px rgba(0,0,0,.7)}
  .hbb::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(160deg,rgba(255,214,107,.85),rgba(255,214,107,.12) 35%,rgba(255,92,147,.16) 65%,rgba(255,214,107,.8));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
  .hbb .hbi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:2px 2px 1px;border:0;border-radius:0;background:none;box-shadow:none;filter:none;cursor:pointer;text-decoration:none;color:var(--nm);color:color-mix(in srgb,var(--nt) 66%,transparent);font:600 11.5px/1.2 "Noto Serif Bengali",Inter,serif;-webkit-tap-highlight-color:transparent;transition:color .3s var(--ne)}
  .hbb .hbi i{display:grid;place-items:center;width:48px;height:33px;border-radius:99px;transition:background-color .3s var(--ne),transform .4s var(--nsp),box-shadow .3s var(--ne)}
@@ -205,9 +191,9 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
  .hbb .hbi:hover i{background-color:rgba(255,214,107,.16)}
  .hbb .hbi:active i{transform:scale(.9)}
  .hbb .hbi.on{color:var(--na2);font-weight:700}
- .hbb .hbi.on i{color:var(--non);background:var(--nchamp);background-size:200% 100%;animation:hdrPop .6s var(--nsp) backwards,hdrSlide 6s linear .6s infinite;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 20px -8px rgba(255,160,20,.85),0 0 18px -2px rgba(255,182,39,.5)}
+ .hbb .hbi.on i{color:var(--non);background:linear-gradient(180deg,#FFD66B,#FFB627);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
  .hbb .hbi.on .hdr-ico{stroke-width:2;color:var(--non)}
- .hbb .hbi.on::before{content:"";position:absolute;top:-11px;left:50%;width:24px;height:3px;margin-left:-12px;border-radius:0 0 4px 4px;background:var(--ngold);box-shadow:0 2px 12px var(--nsh)}
+ .hbb .hbi.on::before{content:"";position:absolute;top:-11px;left:50%;width:24px;height:3px;margin-left:-12px;border-radius:0 0 4px 4px;background:var(--ngold)}
  .hsh{display:block;position:fixed;inset:0;z-index:60;visibility:hidden;transition:visibility 0s .45s}
  .hsh.op{visibility:visible;transition-delay:0s}
  .hsh.op .sc{opacity:1}
