@@ -219,7 +219,9 @@ const aOn=id=>id===cur?' aria-current="page"':'';
 function build(){
  if(document.getElementById('hdr-css'))return;
  if(!document.querySelector('link[href*="Cormorant"]')&&!document.getElementById('hdr-font')){const fl=document.createElement('link');fl.id='hdr-font';fl.rel='stylesheet';fl.href='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@500;600;700&display=swap';document.head.appendChild(fl)}
- const st=document.createElement('style');st.id='hdr-css';st.textContent=CSS;document.head.appendChild(st);
+ const st=document.createElement('style');st.id='hdr-css';st.textContent=CSS+'@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.12s}';document.head.appendChild(st);
+ /* মেনু বদলের সময় "লোডিং"/সাদা ঝলক বন্ধ: (১) আগের পেজ নতুনটা তৈরি না হওয়া পর্যন্ত স্ক্রিনে থাকে (View Transition), (২) মেনুর লিংকে হাত/মাউস পড়লেই পেজটা আগে থেকে পেছনে তৈরি হয়ে যায় (Prerender)। যে ব্রাউজারে নেই সেখানে আগের মতোই চলে। */
+ try{if(HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')&&!document.getElementById('hdr-spec')){const sp=document.createElement('script');sp.type='speculationrules';sp.id='hdr-spec';sp.textContent=JSON.stringify({prerender:[{where:{and:[{href_matches:'/*'},{selector_matches:'.nvw a, .hbb a, .hsh a, .hts a'},{not:{href_matches:'*#*'}}]},eagerness:'moderate'}]});document.head.appendChild(sp)}}catch(e){}
  /* ডেস্কটপে সব বিভাগ এক ক্যাপসুলে; বিভাগের মাঝে ছোট সোনালি হীরা। (বটম শিট ও সার্চে বিভাগের নাম আগের মতোই) */
  const flatHtml=GROUPS.map(([gn,ids])=>ids.map(id=>'<a class="nvl'+(id===cur?' on':'')+'" href="'+P[id][0]+'"'+aOn(id)+'>'+P[id][1]+'</a>').join('')).join('<i class="nvsep" aria-hidden="true"></i>');
  const head='<div class="nvw"><div class="nvin"><nav class="nv" aria-label="প্রধান মেনু"><a class="nvb" href="index.html" aria-label="'+NAME+'"><span class="nvlg">'+MARK+'</span><span class="nvtx"><span class="nvt">'+NAME+'</span><span class="nvdt">'+dateTxt()+'</span></span></a>'
