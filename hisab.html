@@ -209,10 +209,6 @@ button.wc:hover:not(.on){filter:none;background:color-mix(in srgb,var(--wc) 9%,t
 button.wc.on{background:color-mix(in srgb,var(--wc) 15%,transparent);border-color:var(--wc)}
 .wer{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 .wdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
-.fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:45;width:58px;height:58px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--on);background:linear-gradient(135deg,var(--a2),var(--a));box-shadow:0 14px 28px -10px var(--sh),inset 0 1px 0 rgba(255,255,255,.5);-webkit-tap-highlight-color:transparent;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .25s}
-.fab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
-.fab:active{transform:scale(.92)}.fab.off{opacity:0;pointer-events:none;transform:scale(.8)}
-@media(max-width:767px){.fab{bottom:calc(104px + env(safe-area-inset-bottom,0px))}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 if(!window.L)window.L=s=>s;
@@ -437,9 +433,4 @@ addEventListener('hsync',pull);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){Object.keys(RT).forEach(k=>clearTimeout(RT[k]));RV={};document.querySelectorAll('[data-rv].rv').forEach(x=>x.classList.remove('rv'))}else{pull();tick()}});
 $.addEventListener('keydown',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.rv&&(e.key=='Enter'||e.key==' ')){e.preventDefault();t.click()}});
 seedCats();seedWal();autoRun();render();setInterval(tick,15000);
-/* ভাসমান + বাটন: নতুন আয়-ব্যয়ের ফর্মে নিয়ে যায়; ফর্ম পর্দায় থাকলে বাটন লুকায় */
-(function(){const b=document.createElement('button');b.type='button';b.className='fab';b.setAttribute('aria-label','নতুন হিসাব যোগ করুন');b.title='নতুন হিসাব';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';document.body.appendChild(b);
-b.addEventListener('click',()=>{const nf=document.getElementById('nf');if(!nf)return;nf.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>{const i=nf.querySelector('input[name=a]');if(i)i.focus({preventScroll:true})},380)});
-let io=null,cur=null;const watch=()=>{const nf=document.getElementById('nf');if(nf===cur)return;cur=nf;if(io)io.disconnect();if(!nf||!window.IntersectionObserver)return;io=new IntersectionObserver(e=>{b.classList.toggle('off',e[0].isIntersecting)},{threshold:.25});io.observe(nf)};
-new MutationObserver(watch).observe(document.getElementById('app'),{childList:true});watch()})();
 </script><script src="pwa.js"></script></body></html>
