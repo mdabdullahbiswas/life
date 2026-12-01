@@ -370,7 +370,7 @@ function addRow(n='',a='',focus=true){
 function resetForm(keepP){
  editId=null;if(!keepP){$('p').value='';$('ph').value=''}
  $('items').innerHTML='';addRow('','',false);$('d').value=key(new Date());
- $('hs').checked=!!S.hsAuto;$('save').textContent='লেনদেন সেভ করুন';$('cancel').hidden=true;$('ed-t').textContent='নতুন লেনদেন';paintTy()}
+ $('hs').checked=false;$('save').textContent='লেনদেন সেভ করুন';$('cancel').hidden=true;$('ed-t').textContent='নতুন লেনদেন';paintTy()}
 function selectP(n,scroll){
  SEL=n;$('p').value=n;$('ph').value=phoneOf(n);render();
  if(scroll&&matchMedia('(max-width:860px)').matches)$('pvt').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -383,7 +383,7 @@ function saveEntry(){
  if(!L.length){toast('অন্তত একটি জিনিসের টাকা লিখুন');rows()[0].children[1].focus();return}
  const bad=L.findIndex(x=>!(x.a>0));if(bad>=0){toast('প্রতিটি জিনিসের টাকা লিখুন');const r=rows().filter(r=>r.children[0].value.trim()||r.children[1].value.trim())[bad];if(r)r.children[1].focus();return}
  if(!d){toast('তারিখ দিন');return}
- const was=editId!=null,t0=Date.now(),hsv=$('hs').checked?1:0;S.hsAuto=hsv;
+ const was=editId!=null,t0=Date.now(),hsv=$('hs').checked?1:0;
  L.forEach((x,i)=>{const id=was&&i===0?editId:t0+i,rec={id,p,t:TYP,a:x.a,d,n:x.n,hs:hsv,w:wals().some(q=>q.id===WSEL)?WSEL:'cash'},ix=S.led.findIndex(e=>String(e.id)===String(id));if(ix>=0)S.led[ix]=rec;else S.led.push(rec)});
  const ph=$('ph').value.trim();if(ph)S.ppl[p]=Object.assign({},S.ppl[p],{ph});
  SEL=p;CY=null;save();resetForm(true);render();toast(was&&L.length===1?'আপডেট হয়েছে ✓':L.length>1?bn(L.length)+'টি জিনিস সেভ হয়েছে ✓':'সেভ হয়েছে ✓')}
