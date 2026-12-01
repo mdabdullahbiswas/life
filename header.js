@@ -66,13 +66,15 @@ const CSS=`.nvw,.hbb,.hsh,.hq,.hts{--ne:cubic-bezier(.22,.8,.24,1);--nsp:cubic-b
 body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:49;background:#0A0618;pointer-events:none}
 .hdr-ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* ===== হেডার: কালো-বেগুনি কাচ + ভেসে চলা অরোরা আলো ===== */
-.nvw{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);font-size:14px;animation:hdrIn .5s var(--ne) both}
-.nvw::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 260% at 10% -80%,rgba(143,107,255,.26),transparent 65%),linear-gradient(180deg,#150C2E,#0B0618);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:box-shadow .4s var(--ne)}
-.nvw.sc::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px -14px rgba(0,0,0,.6)}
-.nvw::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;background:linear-gradient(90deg,var(--na3),var(--na2)) 0 0/calc(var(--sp,0)*100%) 100% no-repeat,linear-gradient(90deg,var(--nvi),var(--nro),var(--na),var(--na2),var(--nro),var(--nvi)) 0 0/100% 100%}
+.nvw{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);font-size:14px;height:84px;pointer-events:none;animation:hdrIn .5s var(--ne) both}
+.nvw::before{content:"";position:absolute;inset:0 0 auto 0;height:84px;z-index:-1;pointer-events:none;background:radial-gradient(60% 260% at 10% -80%,rgba(143,107,255,.26),transparent 65%),linear-gradient(180deg,#150C2E,#0B0618);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:box-shadow .4s var(--ne),height .4s cubic-bezier(.2,.8,.2,1)}
+.nvw.sc::before{height:66px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 28px -14px rgba(0,0,0,.6)}
+.nvw::after{content:"";position:absolute;left:0;right:0;top:82px;height:2px;pointer-events:none;transition:top .4s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,var(--na3),var(--na2)) 0 0/calc(var(--sp,0)*100%) 100% no-repeat,linear-gradient(90deg,var(--nvi),var(--nro),var(--na),var(--na2),var(--nro),var(--nvi)) 0 0/100% 100%}
 .nvin{position:relative;max-width:1120px;margin:0 auto;padding:0 var(--nvx)}
 .nv{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;min-height:84px;transition:min-height .4s cubic-bezier(.2,.8,.2,1)}
 .nvw.sc .nv{min-height:66px}
+.nvw.sc::after{top:64px}
+.nvin{pointer-events:auto}
 /* লোগো: সোনালি তারা + ঘুরন্ত রিং + ঝলমলে নাম + আজকের তারিখ */
 .nvb{display:flex;align-items:center;gap:14px;min-width:0;justify-self:start;text-decoration:none;color:var(--nt);border-radius:16px;padding:4px 8px 4px 2px}
 .nvlg{position:relative;flex:none;width:46px;height:46px;transition:transform .6s var(--nsp),filter .5s var(--ne)}
@@ -175,6 +177,7 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
  .nvw{--nvx:16px}
  .nv{grid-template-columns:1fr auto;min-height:70px;gap:10px}
  .nvw.sc .nv{min-height:60px}
+ .nvw{height:70px}.nvw::before{height:70px}.nvw.sc::before{height:60px}.nvw::after{top:68px}.nvw.sc::after{top:58px}
  .nvt{font-size:27px}
  .nvlg{width:40px;height:40px}
  .nvw .nvq,.nvw .nvgr{width:44px;height:44px;padding:0;border-radius:50%}
@@ -238,7 +241,7 @@ function build(){
  const $=(s,r)=>(r||document).querySelector(s);
  const w=$('.nvw'),bar=$('.hbb'),sh=$('.hsh'),hq=$('.hq'),qi=$('input',hq),ql=$('.ls',hq);
  /* স্ক্রল করলে হেডার ছোট হয় ও নিচে ছায়া পড়ে */
- let tk=0,mx=0,mt=-1e9,lp=-1;const sc=()=>{tk=0;const de=document.documentElement,y=window.scrollY||de.scrollTop,now=performance.now();if(now-mt>400){mx=de.scrollHeight-innerHeight;mt=now}w.classList.toggle('sc',y>8);const p=mx>0?Math.min(1,Math.max(0,y/mx)):0;if(Math.abs(p-lp)>.002){lp=p;w.style.setProperty('--sp',p.toFixed(3))}};
+ let tk=0,mx=0,mt=-1e9,lp=-1;const sc=()=>{tk=0;const de=document.documentElement,y=window.scrollY||de.scrollTop,now=performance.now();if(now-mt>400){mx=de.scrollHeight-innerHeight;mt=now}w.classList.toggle('sc',w.classList.contains('sc')?y>2:y>16);const p=mx>0?Math.min(1,Math.max(0,y/mx)):0;if(Math.abs(p-lp)>.002){lp=p;w.style.setProperty('--sp',p.toFixed(3))}};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(sc)},{passive:true});addEventListener('resize',()=>{if(!tk)tk=requestAnimationFrame(sc)},{passive:true});sc();
  /* মেনুর ওপর মাউস নিলে সোনালি আলো কার্সরের সাথে সাথে চলে (শুধু --mx/--my সেট করে) */
  const nl=$('.nvls',w);
