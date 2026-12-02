@@ -14,6 +14,21 @@ window.hayatNotify=function(t,o){
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>r?r.showNotification(t,o):fb()).catch(fb);else fb();
 };
 
+/* আজকের পরীক্ষা: দেওয়া সময়ে নোটিফিকেশন (পেজ/অ্যাপ চালু থাকলে; একই পরীক্ষায় একবারই) */
+(function(){try{
+ const dl=JSON.parse(localStorage.getItem('dl')||'{}'),exs=((dl.st||{}).exams)||[];
+ const now=new Date(),K=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+ let sent={};try{sent=JSON.parse(localStorage.getItem('dl_exnotified')||'{}')||{}}catch(e){}
+ exs.filter(e=>e.d===K&&/^\d\d:\d\d$/.test(e.t||'')).forEach(e=>{
+  const at=new Date(K+'T'+e.t+':00').getTime(),wait=at-Date.now(),id=e.id+'_'+K;
+  if(sent[id])return;
+  const fire=()=>{sent[id]=1;try{localStorage.setItem('dl_exnotified',JSON.stringify(sent))}catch(x){}
+   window.hayatNotify('🎓 পরীক্ষা শুরু হচ্ছে: '+e.n,{body:'আজ '+e.t+'-এ পরীক্ষা'+(e.r?' · রুম '+e.r:''),tag:'exam-'+id,data:{url:'study.html'}})};
+  if(wait>0&&wait<864e5)setTimeout(fire,wait);
+  else if(wait<=0&&wait>-5*60000)fire();
+ });
+}catch(e){}})();
+
 if(!document.querySelector('link[rel="manifest"]'))add('link',{rel:'manifest',href:'manifest.json'});
 if(!document.querySelector('meta[name="theme-color"]'))add('meta',{name:'theme-color',content:'#B8892B'});
 add('meta',{name:'mobile-web-app-capable',content:'yes'});

@@ -421,9 +421,11 @@ const ff=(id,n)=>{const f=document.getElementById(id);if(f){f.scrollIntoView({be
 /* ── আজকের কাজের কার্ডে সাক্ষাৎ ── */
 const meetRow=m=>{const[k,n]=mc(m);
 return `<div class="tk"><div class="row"><label style="display:flex;gap:10px;align-items:center;${m.fin?'color:var(--m)':''}"><input type="checkbox" class="chk" data-a="mfin2" data-m="${m.id}" ${m.fin?'checked':''}><span style="${m.fin?'text-decoration:line-through':''}">সাক্ষাৎ · ${ex(PP(m.pid).name)}</span></label><span class="m" style="display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end">${[m.time?tf(m.time):'',m.place?ex(m.place):'',n?'প্রস্তুতি '+bn(k)+'/'+bn(n):''].filter(Boolean).join(' · ')}<button class="x ed" data-a="mopen" data-i="${m.id}" aria-label="খুলুন" title="খুলুন">✎</button></span></div></div>`};
+const examRow=e=>`<div class="tk"><div class="row"><span style="display:flex;gap:10px;align-items:center"><span aria-hidden="true">🎓</span><span><b>পরীক্ষা · ${ex(e.n)}</b></span></span><span class="m" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">${[e.t?tf(e.t):'',e.r?'রুম '+ex(e.r):''].filter(Boolean).join(' · ')}<span class="pill">আজ পরীক্ষা</span></span></div></div>`;
 function today(K,tt,dn){
  const tz=S.meets.filter(m=>m.date==K).sort(cmp),pcn=S.pc.filter(x=>!x.k).length;
- const html=[...tt.map(t=>({k:t.time||'99:99',h:rowT(t,K,false)})),...tz.map(m=>({k:m.time||'99:99',h:meetRow(m)}))].sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0).map(x=>x.h).join('');
+ const exs=((S.st&&S.st.exams)||[]).filter(e=>e.d==K);
+ const html=[...tt.map(t=>({k:t.time||'99:99',h:rowT(t,K,false)})),...tz.map(m=>({k:m.time||'99:99',h:meetRow(m)})),...exs.map(e=>({k:e.t||'99:99',h:examRow(e)}))].sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0).map(x=>x.h).join('');
  const pc=pcn?`<div class="m" style="margin-top:12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap">কম্পিউটারের কাজ বাকি: ${bn(pcn)} টি <button type="button" class="g" data-a="tab" data-i="2" style="padding:6px 14px">খুলুন</button></div>`:'';
  return{TT:tt.length+tz.length,DD:dn.length+tz.filter(m=>m.fin).length,html,pc}}
 const week=d=>S.meets.filter(m=>m.date==key(d)&&!m.fin).sort(cmp);
