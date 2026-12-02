@@ -383,7 +383,7 @@ function sg(){const f=$.querySelector('form[data-f=fin]');if(!f||!S.cats)return;
  if(q)l=l.filter(x=>x.n.toLowerCase().includes(q));
  l.sort((a,b)=>(q?(b.n.toLowerCase().startsWith(q)-a.n.toLowerCase().startsWith(q)):0)||b.c-a.c||b.l-a.l);
  dl.innerHTML=l.slice(0,5).map(x=>`<option value="${ex(x.n)}"></option>`).join('')}
-let V=new Date();V.setDate(1);let SC='m',CF='',CT='',Q='',F='all',T='out',E=null,PP='',FP='',PV={edu:'m',job:'a'},WS='cash',TF={from:'bkash',to:'cash'},WE=0,WV=0,WO=0,CV={don:0,bud:0,goal:0},CX={don:0,bud:0,goal:0},RV={},RT={};
+let V=new Date();V.setDate(1);let SC='m',CF='',CT='',Q='',F='all',T='out',E=null,PP='',FP='',PV={edu:'m',job:'m'},WS='cash',TF={from:'bkash',to:'cash'},WE=0,WV=0,WO=0,CV={don:0,bud:0,goal:0},CX={don:0,bud:0,goal:0},RV={},RT={};
 /* ===== খাত: প্রতিটি ব্যয়ে ঐচ্ছিক ট্যাগ p ('edu' পড়াশোনা / 'job' চাকরি)। ব্যয় একটাই থাকে, তাই দৈনিক হিসাব ও বাজেটেও গোনা হয়; আলাদা কার্ডে শুধু ওই খাতের হিসাব দেখায় ===== */
 const PU={edu:['🎓','পড়াশোনার খরচ','পড়াশোনা','cap'],job:['💼','চাকরির খরচ','চাকরি','bag']};
 /* খাত/ধরন বদলালে ফর্ম নতুন করে আঁকা হয় — তাই আগে টাইপ করা টাকা, তারিখ, বিবরণ ধরে রেখে ফেরত দিই */
