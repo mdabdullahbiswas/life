@@ -79,3 +79,26 @@ addEventListener('beforeinstallprompt',e=>{
 });
 addEventListener('appinstalled',()=>{const b=document.querySelector('body>div[style*="z-index:99"]');if(b)b.remove()});
 })();
+/* কাজের রিমাইন্ডার: সময় দেওয়া কাজে rm মিনিট আগে নোটিফিকেশন (পেজ/অ্যাপ চালু থাকলে) */
+(function(){try{
+var dl=JSON.parse(localStorage.getItem('dl')||'{}'),tasks=dl.tasks||[],now=new Date();
+var key=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+var sent={};try{sent=JSON.parse(localStorage.getItem('dl_rmnotified')||'{}')}catch(e){}
+tasks.forEach(function(t){
+ if(!t||t.rm==null||!t.time||!/^\d{1,2}:\d{2}$/.test(t.time))return;
+ var base=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ for(var off=0;off<=1;off++){
+  var d=new Date(base.getTime()+off*864e5),k=key(d),s=new Date((t.start||k)+'T00:00');
+  if(k<(t.start||k))continue; if(t.end&&k>t.end)continue;
+  var due=t.type=='once'?(t.end?true:k==t.start):t.type=='daily'||(t.type=='weekly'&&Math.round((d-s)/864e5)%7==0)||((t.type=='wday'||t.type=='wday2')&&d.getDay()==(t.wd==null?s.getDay():t.wd))||(t.type=='monthly'&&s.getDate()==d.getDate())||(t.type=='yearly'&&s.getDate()==d.getDate()&&s.getMonth()==d.getMonth());
+  if(!due)continue;
+  var p=t.time.split(':'),at=new Date(d.getFullYear(),d.getMonth(),d.getDate(),+p[0],+p[1]).getTime()-t.rm*6e4;
+  var id=t.id+'|'+k+'|'+t.rm; if(sent[id])continue;
+  var fire=function(){sent[id]=1;try{localStorage.setItem('dl_rmnotified',JSON.stringify(sent))}catch(e){}
+   if(window.hayatNotify)window.hayatNotify('⏰ কাজ: '+t.title,(t.note?t.note+' · ':'')+'সময় '+t.time,'tasks.html')};
+  var wait=at-Date.now();
+  if(wait>0&&wait<864e5)setTimeout(fire,wait);
+  else if(wait<=0&&wait>-3e5)fire();
+ }
+});
+}catch(e){}})();
