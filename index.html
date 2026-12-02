@@ -320,9 +320,9 @@ const nafl=[['তাহাজ্জুদ',T(c.maghrib+night*2/3-24)+' – ফ�
 const forb=[['সূর্যোদয়',T(c.sunrise)+' – '+T(c.sunrise+.25)],['দ্বিপ্রহর (যাওয়াল)',T(c.noon-.1)+' – '+T(c.noon+.02)],['সূর্যাস্ত',T(c.maghrib-.25)+' – '+T(c.maghrib)]];
 const tt=S.tasks.filter(t=>due(t,now)),td=tt.filter(t=>(S.done[K]||{})[t.id]).length;
 /* হাতে কত আছে — হিসাব পেজের "হাতে" অ্যাকাউন্টের সাথে একই নিয়মে: শুরুর ব্যালান্স + হাতের আয় − ব্যয় (খাতার লেনদেনসহ) ± ট্রান্সফার */
-const hand=()=>{const W=Array.isArray(S.wal)?S.wal:[],ids={};W.forEach(w=>{if(w&&w.id)ids[w.id]=1});const cw=W.find(w=>w&&w.id=='cash'),o=cw?(+cw.o||0):(S.open&&S.open.set?(+S.open.cash||0):0),isC=f=>!f.w||!ids[f.w]||f.w=='cash';let b=o;
+const hand=()=>{const W=Array.isArray(S.wal)?S.wal:[],ids={};W.forEach(w=>{if(w&&w.id)ids[w.id]=1});const cw=W.find(w=>w&&w.id=='cash'),o=cw?(+cw.o||0):(Object.keys(ids).length?0:(S.open&&S.open.set?(+S.open.cash||0):0)),isC=f=>!f.w||!ids[f.w]||f.w=='cash';let b=o;
  (Array.isArray(S.fin)?S.fin:[]).forEach(f=>{if(f&&isC(f))b+=f.t=='in'?+f.a||0:-(+f.a||0)});
- const LO={give:1,repay:1,recv:0,owe:0};(Array.isArray(S.led)?S.led:[]).forEach(e=>{if(e&&e.hs&&e.t in LO&&/^\d{4}-\d{2}-\d{2}$/.test(e.d||'')&&+e.a>0)b+=LO[e.t]?-e.a:+e.a});
+ const LO={give:1,repay:1,recv:0,owe:0};(Array.isArray(S.led)?S.led:[]).forEach(e=>{if(e&&e.hs&&isC(e)&&e.t in LO&&/^\d{4}-\d{2}-\d{2}$/.test(e.d||'')&&+e.a>0)b+=LO[e.t]?-e.a:+e.a});
  (Array.isArray(S.tf)?S.tf:[]).forEach(t=>{if(t.to=='cash')b+=+t.a||0;if(t.from=='cash')b-=+t.a||0});return b};
 const mk=K.slice(0,7),mf=S.fin,inc=mf.filter(f=>f.t=='in').reduce((a,f)=>a+f.a,0),exp=mf.filter(f=>f.t=='out').reduce((a,f)=>a+f.a,0);
 const kd=n=>K.slice(0,8)+String(n).padStart(2,'0'),dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
