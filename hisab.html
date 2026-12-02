@@ -207,10 +207,11 @@ form .f2{grid-column:1/-1}
 .wnote{margin-top:12px;font-size:12px}
 .wl{display:grid;gap:7px}
 .wcr{display:flex;flex-wrap:wrap;gap:8px}
-button.wc{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:12px;background:transparent;color:var(--t);border:1px solid var(--ln);box-shadow:none;font-size:13px;font-weight:600}
-button.wc i{width:9px;height:9px;border-radius:50%;background:var(--wc);flex:none}
+button.wc{display:inline-flex;align-items:center;justify-content:center;width:54px;height:54px;padding:5px;border-radius:15px;background:color-mix(in srgb,var(--wc) 7%,transparent);border:1px solid color-mix(in srgb,var(--wc) 28%,transparent);box-shadow:none}
+button.wc .wlg{width:40px;height:40px}
+button.wc .wsv{width:36px;height:36px}
 button.wc:hover:not(.on){filter:none;background:color-mix(in srgb,var(--wc) 9%,transparent)}
-button.wc.on{background:color-mix(in srgb,var(--wc) 15%,transparent);border-color:var(--wc)}
+button.wc.on{background:color-mix(in srgb,var(--wc) 16%,transparent);border-color:var(--wc);box-shadow:0 0 0 2px color-mix(in srgb,var(--wc) 45%,transparent),0 8px 16px -10px var(--wc)}
 .wer{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
 .wdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
 
@@ -373,7 +374,7 @@ const wsum=id=>{let s=0;S.fin.concat(virt()).forEach(f=>{if(wid(f)==id)s+=f.t=='
 const wb=id=>{const w=WM()[id];return w?(+w.o||0)+wsum(id):0};
 const cashNow=()=>wb('cash');
 const wtot=()=>S.wal.reduce((s,w)=>s+wb(w.id),0);
-const wchips=(slot,sel)=>`<div class="wcr">${S.wal.filter(w=>!w.h).map(w=>`<button type="button" class="wc${w.id==sel?' on':''}" style="--wc:${w.c}" data-ws="${slot}:${w.id}" aria-pressed="${w.id==sel}"><i></i>${ex(wdn(w))}</button>`).join('')}</div>`;
+const wchips=(slot,sel)=>`<div class="wcr">${S.wal.filter(w=>!w.h).map(w=>`<button type="button" class="wc${w.id==sel?' on':''}" style="--wc:${w.c}" data-ws="${slot}:${w.id}" aria-pressed="${w.id==sel}" aria-label="${ex(wdn(w))}" title="${ex(wdn(w))}">${WIC[wkind(w)]}</button>`).join('')}</div>`;
 const dd=()=>{const m=key(V).slice(0,7);return m==key(new Date()).slice(0,7)?key(new Date()):m+'-01'};
 function tfRow(f){return`<div class="row"><div class="ei" style="background:color-mix(in srgb,var(--a) 16%,transparent);color:var(--a)">⇄</div><div class="rt"><div>${ex(wnm(f.from))} → ${ex(wnm(f.to))}</div><div class="m">ট্রান্সফার · ${bn(f.d.slice(8))} ${MON[+f.d.slice(5,7)-1]}${SC!='m'?' '+bn(f.d.slice(0,4)):''}${f.fee>0?' · চার্জ '+fm(f.fee):''}${f.n?' · '+ex(f.n):''}</div></div><b class="nm">${fm(f.a)}</b><button class="x" data-deltf="${ex(f.id)}" aria-label="মুছুন">✕</button></div>`}
 function pcard(p,mk,exp){const u=PU[p],all=S.fin.filter(f=>f.t=='out'&&f.p==p),mo=all.filter(f=>f.d.startsWith(mk)),tm=sum(mo,'out'),ta=sum(all,'out')+(+S.open[p]||0),v=PV[p]||'m',src=v=='a'?all:mo,tv=v=='a'?ta:tm;
