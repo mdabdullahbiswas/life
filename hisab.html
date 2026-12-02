@@ -315,6 +315,12 @@ button.cvr:hover{filter:none;background:color-mix(in srgb,var(--k) 14%,transpare
 .cvd{padding-top:14px}
 [data-cvh][hidden],.cvr[hidden],.cvd[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.wsv *{animation:none!important}}
+/* সংখ্যা: Hind Siliguri, টেবুলার; শিরোনাম ও বাংলা লেখা সেরিফই থাকে */
+:root{--nf:"Hind Siliguri",Inter,sans-serif}
+.big,.chip b,.dc b,.lg b,.pr b,.row>b,.wt .wa,.wtot b,.pill,.mn span,.tr small,.nm{font-family:var(--nf);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+.big{font-weight:600;letter-spacing:-.01em}
+.chip b,.row>b,.wt .wa,.wtot b,.pill{letter-spacing:.01em}
+.wt .wa,.dc b,.lg b,.pr b{font-weight:600}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 if(!window.L)window.L=s=>s;
