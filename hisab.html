@@ -120,6 +120,7 @@ form .f2{grid-column:1/-1}
 .lg{flex:1 1 150px;display:grid;gap:8px;font-size:13px}
 .lg div{display:flex;justify-content:space-between;gap:8px}
 .lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.lg,.lg div{min-width:0}.lg div>span{min-width:0;overflow-wrap:anywhere}.lg div>b{flex:none}
 .tr{display:flex;align-items:flex-end;justify-content:space-around;gap:8px;height:158px;padding-top:8px}
 .tr>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
 .tr .bs{display:flex;gap:4px;align-items:flex-end;height:100%;width:100%;justify-content:center}
@@ -133,6 +134,7 @@ form .f2{grid-column:1/-1}
 .ei{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;flex:none}
 .rt{flex:1;min-width:0}
 .rt div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14.5px;font-weight:600}
+.rt .m{overflow-wrap:anywhere}
 .row>b{font-family:"Noto Serif Bengali",serif;font-weight:600;font-size:15px;white-space:nowrap}
 .empty{text-align:center;padding:24px 14px;color:var(--m);font-size:14px;border:1px dashed var(--ln);border-radius:14px}
 .pr{display:flex;align-items:center;gap:11px;padding:7px 0;font-size:13.5px}
@@ -336,7 +338,7 @@ const MON=['জানুয়ারি','ফেব্রুয়ারি','�
 const C={food:['🍽️','খাবার','#E0A63A','out'],trans:['🚌','যাতায়াত','#4C8BD6','out'],bill:['💡','বিল','#9B6BD6','out'],shop:['🛍️','কেনাকাটা','#D6609B','out'],health:['💊','স্বাস্থ্য','#2FB38A','out'],fun:['🎬','বিনোদন','#E0743A','out'],edu:['📚','শিক্ষা','#3AA7C9','out'],don:['💝','দান','#C9732E','out'],pvt:['📖','প্রাইভেট / কোচিং','#5B7FD6','out'],trn:['🎯','ট্রেনিং','#B07A3A','out'],cl:['👕','পোশাক','#C46B8F','out'],apply:['📝','আবেদন ফি','#2E9E9E','out'],o:['📦','অন্যান্য','#8C8576','out'],sal:['💼','বেতন','#1f9d6b','in'],biz:['📈','ব্যবসা','#2FB38A','in'],gift:['🎁','উপহার','#C9A23A','in'],oi:['💰','অন্য আয়','#6FB36F','in'],kd:['🤝','খাতা · দিলাম','#7C8FD9','out',1],kr:['🤲','খাতা · পেলাম','#4FB3A6','in',1]};
 const ck=f=>C[f.c]?f.c:(f.t=='in'?'oi':'o');
 /* ===== নিজের লেখা ক্যাটাগরি: আগে থেকে কোনো তালিকা নেই। যা লেখা হয় তা মনে রাখা হয় (S.cats) এবং পরের বার সাজেশন হিসেবে আসে। নতুন এন্ট্রিতে c = 'o'/'oi' (নিরাপদ ডিফল্ট), আসল নাম cn-এ ===== */
-const cname=s=>String(s==null?'':s).trim().replace(/\s+/g,' ').slice(0,30);
+const cname=s=>String(s==null?'':s).trim().replace(/\s+/g,' ');
 const PN={};Object.values(C).forEach(c=>{PN[c[1].toLowerCase()]=c[2]});
 const catTxt=f=>f&&f.cn?cname(f.cn):(f&&C[f.c]&&f.c!='o'&&f.c!='oi'?C[f.c][1]:'');
 function cat(f){const n=cname(f.cn)||C[ck(f)][1],k=n.toLowerCase();return{k,n,col:PN[k]||'hsl('+hue(k)+' 52% 50%)'}}
@@ -451,7 +453,7 @@ $.innerHTML=`<header><h1>হিসাব</h1><div class="tools"><div class="mn">
 <div class="chips"><div class="chip i">আয়<b class="nm">${fm(inc)}</b></div><div class="chip o">ব্যয়<b class="nm">${fm(exp)}</b></div><div class="chip">এ মাসে অবশিষ্ট<b class="nm">${fm(bal)}</b></div></div></section>
 ${wcard}
 <section class="card" id="nf"><h2>${ef?H('pen','হিসাব এডিট'):T=='tf'?H('swap','টাকা ট্রান্সফার'):H('plus','নতুন হিসাব')}${ef?' <span class="pill">'+bn(ef.d.slice(8))+' '+MON[+ef.d.slice(5,7)-1]+'</span>':''}</h2><form data-f="fin"><div class="seg f2"><button type="button" class="${T=='out'?'on':''}" data-ty="out">ব্যয়</button><button type="button" class="${T=='in'?'on':''}" data-ty="in">আয়</button><button type="button" class="${T=='tf'?'on':''}" data-ty="tf">ট্রান্সফার</button></div>
-${T=='tf'?tfm:`${T=='out'?pseg:''}<div class="f2 wl"><span class="ol">${T=='in'?'কোন অ্যাকাউন্টে যোগ হবে':'কোন অ্যাকাউন্ট থেকে খরচ'}</span>${wchips('w',ws)}</div><div class="f2"><input name="c" list="cl" placeholder="ক্যাটাগরি" aria-label="ক্যাটাগরি" maxlength="30" autocomplete="off" enterkeyhint="next" value="${ef&&ef.t==T?ex(catTxt(ef)):''}"><datalist id="cl"></datalist></div>
+${T=='tf'?tfm:`${T=='out'?pseg:''}<div class="f2 wl"><span class="ol">${T=='in'?'কোন অ্যাকাউন্টে যোগ হবে':'কোন অ্যাকাউন্ট থেকে খরচ'}</span>${wchips('w',ws)}</div><div class="f2"><input name="c" list="cl" placeholder="ক্যাটাগরি" aria-label="ক্যাটাগরি" autocomplete="off" enterkeyhint="next" value="${ef&&ef.t==T?ex(catTxt(ef)):''}"><datalist id="cl"></datalist></div>
 <input name="a" type="number" min="1" enterkeyhint="next" step="any" placeholder="টাকা" value="${ef?ef.a:''}" required><input name="d" type="date" aria-label="তারিখ (ঐচ্ছিক)" title="তারিখ (ঐচ্ছিক) — ফাঁকা রাখলে আজকের তারিখ" value="${ef?ef.d:isNow?key(now):mk+'-01'}"><input class="f2" name="n" enterkeyhint="done" placeholder="বিবরণ (ঐচ্ছিক)" value="${ef?ex(ef.n):''}"><button class="f2">${ef?'আপডেট করুন':'যোগ করুন'}</button>`}${ef?'<button type="button" class="g f2" data-a="cancel">বাতিল</button>':''}</form></section>
 ${oc}${pcs}${ac}<section class="card k-bud"><h2>${H('target','মাসিক বাজেট')}${S.bud>0?`<span class="pill nm">${bn(Math.round(pc))}%</span>`:''}</h2><div class="inl"><input id="bud" type="number" min="0" placeholder="বাজেট (৳)" value="${S.bud||''}"><button class="g" data-a="bud">সেট</button></div>
 ${S.bud>0?`<div class="bar"><i class="${pc>=80?'hot':''}" style="width:${Math.min(100,pc)}%"></i></div><div class="m nm">${fm(exp)} / ${fm(S.bud)}</div>`:''}${bm}</section>
@@ -535,3 +537,4 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){Object.key
 $.addEventListener('keydown',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.rv&&(e.key=='Enter'||e.key==' ')){e.preventDefault();t.click()}});
 seedCats();seedWal();autoRun();render();setInterval(tick,15000);
 </script><script src="pwa.js"></script></body></html>
+
