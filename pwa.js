@@ -29,6 +29,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   const typing=()=>{const a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'};
   navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl||rl||typing())return;rl=true;location.reload()});
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+    try{const nv=performance.getEntriesByType('navigation')[0],c=navigator.serviceWorker.controller||r.active;if(nv&&nv.type==='reload'&&c)c.postMessage({type:'refresh-all'})}catch(e){}   // ব্যাকআপ সংকেত: শুধু মেসেজ, কোনো রিলোড নয়, তাই লুপ নেই
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})});
   }).catch(()=>{}));
 }
