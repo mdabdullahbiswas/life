@@ -178,6 +178,13 @@ button.qc:hover{filter:none;box-shadow:none;border-color:var(--a);background:col
 .mi{flex:1;min-width:0}.mi>b{font-size:16px;font-weight:600}.bar.mini{height:4px;margin-top:8px;max-width:180px}
 .mt.fin .mi>b{color:var(--m);text-decoration:line-through}.mt.fin .dtile{opacity:.55}.mt+.res{margin-left:70px}
 @media(max-width:620px){.hid{flex-wrap:wrap}.av.lg{width:52px;height:52px;font-size:22px}.cdn{min-width:0;padding:6px 12px;margin-left:auto}.cdn b{font-size:22px}}
+#undo{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:9999;display:flex;align-items:center;gap:14px;width:min(92vw,420px);padding:12px 12px 15px 20px;border-radius:16px;overflow:hidden;background:#241B11;color:#F6EDD8;border:1px solid rgba(224,184,79,.4);box-shadow:0 22px 44px -16px rgba(0,0,0,.65);font-size:15px;font-weight:500;opacity:0;pointer-events:none;transform:translate(-50%,16px);transition:opacity .25s,transform .25s}
+#undo.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#undo span{flex:1}
+#undo button{padding:8px 16px;border-radius:10px;background:linear-gradient(135deg,#F2D88A,#E0B84F);color:#1A1304;font-size:14px;white-space:nowrap}
+#undo i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,#E0B84F,#F2D88A);transform-origin:left;transform:scaleX(0)}
+#undo.on i{animation:ub 5s linear forwards}
+@keyframes ub{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -188,7 +195,7 @@ if(!Array.isArray(S.people))S.people=[];if(!Array.isArray(S.meets))S.meets=[];if
 if(!S.skip||typeof S.skip!=='object')S.skip={};if(!S.exc||typeof S.exc!=='object')S.exc={};if(!S.sd||typeof S.sd!=='object')S.sd={};
 /* শুধু এই পেজের নিজের কী (OWN) লিখি; থিম, ভাষা ইত্যাদি সেটিং সর্বশেষ সংরক্ষিত অবস্থা থেকেই থাকে */
 const OWN=['tasks','done','bags','skip','sd','ovFrom','people','meets','pc','tkOpen','exc'];
-const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}if(!c||typeof c!=='object'||Array.isArray(c))c={};OWN.forEach(k=>{if(S[k]!==undefined)c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
+const save=()=>{if(window.UNDO)window.UNDO();try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}if(!c||typeof c!=='object'||Array.isArray(c))c={};OWN.forEach(k=>{if(S[k]!==undefined)c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const ex=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let E=null,NX=null; /* এডিট করা কাজের id · পরের বার মেনু */
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -412,5 +419,17 @@ const cur=E!=null?S.tasks.find(t=>t.id==E):null;
 if(cur){Object.assign(cur,v);if(cur.bag){const b=(S.bags||[]).find(x=>x.id===cur.bag);if(b&&typeof b.dt==='string')b.dt=v.start}E=null}
 else S.tasks.push(Object.assign({id:Date.now()},v));
 save();const was=cur;render();if(!was){const ti=document.querySelector('#tf [name=title]');if(ti)ti.focus({preventScroll:true})}});
+/* ৫ সেকেন্ডের পূর্বাবস্থা বার: প্রতিটি সেভের ঠিক আগের অবস্থা ধরে রাখে (টিক, মোছা, যোগ, বাদ দেওয়া — সব কিছুতে) */
+(function(){
+const K=['tasks','done','bags','skip','sd','people','meets','pc','exc'],D={tasks:[],people:[],meets:[],pc:[],done:{},skip:{},sd:{},exc:{}},LK=['tasks','meets','pc','people'];
+const snap=()=>{const o={};K.forEach(k=>{if(S[k]!==undefined)o[k]=S[k]});return JSON.stringify(o)};
+let base=snap(),tm=0,el=null;
+const bar=()=>{if(el)return el;el=document.createElement('div');el.id='undo';el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.innerHTML='<span></span><button type="button">পূর্বাবস্থায় ফেরান</button><i></i>';el.querySelector('button').onclick=undo;document.body.appendChild(el);return el};
+const hide=()=>{clearTimeout(tm);if(el)el.classList.remove('on')};
+function show(b){const o=JSON.parse(b),c=LK.reduce((n,k)=>n+(o[k]||[]).length,0),a=LK.reduce((n,k)=>n+(S[k]||[]).length,0),e=bar();e.firstChild.textContent=a<c?'মুছে ফেলা হয়েছে':a>c?'যোগ হয়েছে':'পরিবর্তন হয়েছে';e.dataset.b=b;e.classList.remove('on');void e.offsetWidth;e.classList.add('on');clearTimeout(tm);tm=setTimeout(hide,5000)}
+function undo(){if(!el||!el.classList.contains('on'))return;const o=JSON.parse(el.dataset.b);K.forEach(k=>{if(k in o)S[k]=o[k];else if(k in D)S[k]=D[k];else delete S[k]});base=snap();hide();save();render()}
+window.UNDO=()=>{const n=snap();if(n!==base)show(base);base=n};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key=='z'&&el&&el.classList.contains('on')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||'')){e.preventDefault();undo()}});
+})();
 render();
 </script><script src="trip.js"></script><script src="suggest.js"></script><script src="pwa.js"></script></body></html>
