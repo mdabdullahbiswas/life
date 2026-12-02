@@ -171,6 +171,12 @@ button.wc{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border
 button.wc i{width:9px;height:9px;border-radius:50%;background:var(--wc);flex:none}
 button.wc:hover:not(.on){filter:none;background:color-mix(in srgb,var(--wc) 9%,transparent)}
 button.wc.on{background:color-mix(in srgb,var(--wc) 15%,transparent);border-color:var(--wc)}
+.ppl-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+button.ppl-tgl{display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:99px;border:1px solid color-mix(in srgb,var(--a) 55%,transparent);background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;font-size:13px;font-weight:700;box-shadow:0 8px 18px -10px var(--a);cursor:pointer}
+button.ppl-tgl .chv{display:inline-block;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+button.ppl-tgl[aria-expanded="true"] .chv{transform:rotate(180deg)}
+#ppl-body,#ed-body{animation:pplIn .35s ease both}
+@keyframes pplIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* ===== ক্লিন · প্রিমিয়াম ===== */
 body::before{background:radial-gradient(60% 60% at 30% 30%,color-mix(in srgb,var(--g) 11%,transparent),transparent),radial-gradient(50% 50% at 80% 20%,color-mix(in srgb,var(--a) 7%,transparent),transparent)}
@@ -206,12 +212,12 @@ button.g.hsb{font-weight:700;font-size:13px;padding:5px 11px}
 <header class="ph"><h1>লেনদেনের খাতা</h1></header>
 
 
-<section class="card hero" id="hero"><div class="tiles"><div class="tile"><div class="hl">মোট আমি পাব</div><div class="big nm" id="hg">৳ ০</div></div><div class="tile give"><div class="hl">মোট আমি দেব</div><div class="big nm" id="ho">৳ ০</div></div></div><div class="sp"><i class="g" id="sg" style="width:0"></i><i class="o" id="so" style="width:0"></i></div><div class="hf"><a class="lk" href="hisab.html">আয়-ব্যয়ের হিসাব →</a></div></section>
 
 <div class="wrap">
  <div class="col">
   <section class="card" id="ed">
-   <h2 id="ed-t">নতুন লেনদেন</h2>
+   <div class="ppl-h"><h2 id="ed-t">নতুন লেনদেন</h2><button type="button" class="ppl-tgl" data-a="edtgl" id="ed-tgl" aria-expanded="false" aria-controls="ed-body"><span id="ed-tgl-t">＋ লেনদেন যোগ করুন</span><span class="chv">▾</span></button></div>
+   <div id="ed-body" hidden>
    <div class="tg" id="tg"></div>
    <div class="fg hidden" id="rpw" style="margin-top:14px"><label class="l">সাম্প্রতিক</label><div class="cps" id="rp" style="margin-top:0"></div></div>
    <div class="two" style="margin-top:14px">
@@ -227,16 +233,19 @@ button.g.hsb{font-weight:700;font-size:13px;padding:5px 11px}
    <label class="hs" for="hs"><input type="checkbox" id="hs"><span><b>আয়-ব্যয়ের হিসাবেও রাখুন</b></span></label>
    <div class="fg hidden" id="ww" style="margin-top:12px"><label class="l" id="wl">কোন অ্যাকাউন্ট</label><div class="wcr" id="wc"></div></div>
    <div class="acts"><button type="button" data-a="save" id="save">লেনদেন সেভ করুন</button><button class="g" type="button" data-a="cancel" id="cancel" hidden>বাতিল</button></div>
+   </div>
   </section>
 
   <section class="card hidden" id="ents"><h2 id="ents-t">লেনদেনসমূহ</h2><div class="list" id="el"></div><div class="acts"><button class="g sm" data-a="hsall">সব হিসাবে তুলুন / সরান</button><button class="x sm" style="padding:6px 12px" data-a="delp">এই মানুষের পুরো খাতা মুছুন</button></div></section>
 
   <section class="card">
-   <h2>মানুষের খাতা <span class="pill" id="cnt"></span></h2>
+   <div class="ppl-h"><h2>মানুষের খাতা <span class="pill" id="cnt"></span></h2><button type="button" class="ppl-tgl" data-a="ppltgl" id="ppl-tgl" aria-expanded="false" aria-controls="ppl-body"><span id="ppl-tgl-t">খাতা দেখুন</span><span class="chv">▾</span></button></div>
+   <div id="ppl-body" hidden>
    <input id="q" type="search" placeholder="নাম বা ফোন দিয়ে খুঁজুন">
    <div class="seg" id="seg"><button data-f="all" class="on">সবাই</button><button data-f="get">আমি পাব</button><button data-f="owe">আমি দেব</button><button data-f="zero">মিটে গেছে</button></div>
    <div class="list" id="people"></div>
    <div class="acts"><button class="g sm" data-a="backup">ব্যাকআপ</button><button class="g sm" data-a="csv">CSV</button></div>
+   </div>
   </section>
  </div>
 
@@ -286,13 +295,15 @@ const ACC=[['সোনালি','#B8892B','#E2C275'],['এমারেল্ড
 const $=id=>document.getElementById(id),root=document.documentElement;
 
 /* ডাটা: অন্য সব পেজের মতো localStorage 'dl'-এ থাকে, sync.js নিজে শিটে পাঠায়/আনে */
-let S={theme:0,dark:0,hide:0,led:[],ppl:{},myName:'',invAcc:0,hsAuto:1};
+let S={theme:0,dark:0,hide:0,led:[],ppl:{},myName:'',invAcc:0,hsAuto:1,pplOpen:0,edOpen:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
 if(!Array.isArray(S.led))S.led=[];
 if(!S.ppl||typeof S.ppl!=='object'||Array.isArray(S.ppl))S.ppl={};
 /* শুধু এই পেজের নিজের ডাটা (OWN) লিখি; ভাষা/থিম/রাতের মোডসহ বাকি সব সর্বশেষ সংরক্ষিত অবস্থা থেকে আসে — নইলে সেটিং থেকে বদলানো মান পুরনো কপি দিয়ে মুছে যেত */
-const OWN=['led','ppl','myName','invAcc','hsAuto'];
+const OWN=['led','ppl','myName','invAcc','hsAuto','pplOpen','edOpen'];
 const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}if(!c||typeof c!=='object'||Array.isArray(c))c={};OWN.forEach(k=>{c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){toast('সেভ করা যায়নি, জায়গা ভরে গেছে?')}};
+function paintEd(){const o=!!S.edOpen,b=$('ed-body'),t=$('ed-tgl');if(b)b.hidden=!o;if(t){t.setAttribute('aria-expanded',o);$('ed-tgl-t').textContent=o?'বন্ধ করুন':'＋ লেনদেন যোগ করুন'}}
+function paintPpl(){const o=!!S.pplOpen,b=$('ppl-body'),t=$('ppl-tgl');if(b)b.hidden=!o;if(t){t.setAttribute('aria-expanded',o);$('ppl-tgl-t').textContent=o?'বন্ধ করুন':'খাতা দেখুন'}}
 /* সেটিং অন্য ট্যাবে/পেজে বদলালে এখানেও সাথে সাথে প্রযোজ্য: থিম ও রাতের মোড নিজে বদলায়, ভাষা বদলালে পেজ নতুন করে লোড হয় */
 function applyPrefs(){try{const c=JSON.parse(localStorage.getItem('dl')||'{}')||{};
  if((c.lang==='en'?'en':'bn')!==(window.LANG==='en'?'en':'bn')){location.reload();return}
@@ -391,7 +402,7 @@ function editEntry(id){
  const e=S.led.find(x=>String(x.id)===String(id));if(!e)return;
  editId=e.id;TYP=tyOf(e.t);$('hs').checked=!!e.hs;WSEL=e.w||'cash';$('p').value=e.p;$('ph').value=phoneOf(e.p);$('d').value=e.d;
  $('items').innerHTML='';addRow(e.n||'',e.a,false);
- $('save').textContent='আপডেট করুন';$('cancel').hidden=false;$('ed-t').textContent='লেনদেন এডিট';paintTy();$('ed').scrollIntoView({behavior:'smooth',block:'start'})}
+ $('save').textContent='আপডেট করুন';$('cancel').hidden=false;$('ed-t').textContent='লেনদেন এডিট';S.edOpen=1;save();paintEd();paintTy();$('ed').scrollIntoView({behavior:'smooth',block:'start'})}
 
 /* ---------- রেন্ডার ---------- */
 function paintAcc(){
@@ -408,7 +419,6 @@ function render(){
  const get=list.filter(x=>x.bal>0),owe=list.filter(x=>x.bal<0),G=r2(get.reduce((s,x)=>s+x.bal,0)),O=r2(owe.reduce((s,x)=>s-x.bal,0));
  $('names').innerHTML=list.map(x=>`<option value="${ex(x.n)}">`).join('');paintSug();
  {const nm=$('p').value.trim(),pp=P[nm],cn=$('cyn'),st=!!pp&&pp.bal===0&&editId==null;cn.classList.toggle('hidden',!st);if(st)cn.textContent='✓ '+nm+'-এর আগের হিসাব মিটে গেছে — নতুন লেনদেনে নতুন পর্ব শুরু হবে।'}
- {const tt=G+O;cu($('hg'),G,fm);cu($('ho'),O,fm);$('sg').style.width=(tt?G/tt*100:0)+'%';$('so').style.width=(tt?O/tt*100:0)+'%';}
  const rc=list.slice().sort((a,b)=>(b.last||'').localeCompare(a.last||'')||b.cnt-a.cnt).slice(0,6);
  $('rpw').classList.toggle('hidden',!rc.length);
  $('rp').innerHTML=rc.map(x=>`<button type="button" class="cp" data-pc="${ex(x.n)}"${x.n===SEL?' style="border-color:var(--a);color:var(--t)"':''}>${ex(x.n)}</button>`).join('');
@@ -489,12 +499,14 @@ document.addEventListener('click',e=>{
  const rp=e.target.closest('[data-pc]');if(rp){selectP(rp.dataset.pc,false);return}
  const pr=e.target.closest('[data-pn]');if(pr){selectP(pr.dataset.pn,true);return}
  const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,id=t.dataset.i;
- if(a==='save')saveEntry();
+ if(a==='ppltgl'){S.pplOpen=S.pplOpen?0:1;save();paintPpl()}
+ else if(a==='edtgl'){S.edOpen=S.edOpen?0:1;save();paintEd()}
+ else if(a==='save')saveEntry();
  else if(a==='cancel')resetForm(true);
  else if(a==='addi')addRow();
  else if(a==='edit')editEntry(id);
  else if(a==='del'){const x=S.led.find(v=>String(v.id)===String(id));if(!x||!confirm('এই লেনদেনটি ('+fm(x.a)+') মুছে ফেলবেন?'))return;S.led=S.led.filter(v=>String(v.id)!==String(id));if(String(editId)===String(id))resetForm(true);if(!people()[SEL])SEL='';save();render();toast('মুছে ফেলা হয়েছে')}
- else if(a==='delp'){if(!confirm(SEL+'-এর সব লেনদেন মুছে ফেলবেন? এটা ফেরানো যাবে না।'))return;S.led=S.led.filter(v=>(v.p||'').trim()!==SEL);delete S.ppl[SEL];SEL='';save();resetForm(false);render();toast('খাতা মুছে ফেলা হয়েছে')}
+ else if(a==='delp'){if(!confirm(SEL+'-এর সব লেনদেন মুছে ফেলবেন? এটা ফেরানো যাবে না।'))return;S.led=S.led.filter(v=>(v.p||'').trim()!==SEL);delete S.ppl[SEL];SEL='';save();resetForm(false);paintPpl();paintEd();render();toast('খাতা মুছে ফেলা হয়েছে')}
  else if(a==='hs'){const x=S.led.find(v=>String(v.id)===String(id));if(!x)return;x.hs=x.hs?0:1;save();render();toast(x.hs?'আয়-ব্যয়ের হিসাবে যুক্ত হয়েছে':'হিসাব থেকে সরানো হয়েছে')}
  else if(a==='hsall'){const es=entsOf(SEL),all=es.length&&es.every(v=>v.hs);es.forEach(v=>{v.hs=all?0:1});save();render();toast(all?'সব হিসাব থেকে সরানো হয়েছে':'সব লেনদেন হিসাবে যুক্ত হয়েছে')}
  else if(a==='settle'){const es=entsOf(SEL),bal=r2(es.reduce((s,v)=>s+T[v.t].s*v.a,0));if(!bal)return;
