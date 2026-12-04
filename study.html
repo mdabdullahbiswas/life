@@ -346,6 +346,40 @@ button.opt.on{box-shadow:none}
  .exf{grid-template-columns:repeat(3,minmax(0,1fr))}
  .exf .fl.w:not(.nm){grid-column:auto}
 }
+/* বই পড়া */
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.bk{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border-radius:16px;border:1px solid var(--b);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 7%,transparent),transparent)}
+.bk.dn{opacity:.82}
+.bkh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.bkn{font-weight:700;font-size:15px;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+.bkp{display:flex;align-items:center;gap:10px}.bkp .bar{flex:1;margin:0}.bkp b{font-size:13px;min-width:40px;text-align:right;color:var(--p)}
+.bkm{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:12px;color:var(--m)}
+.bkc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bkc button{padding:8px 0;min-height:40px;border-radius:10px;font-size:14px}
+.bk form.bku{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;margin:0}
+.bku input:not([type=hidden]){width:100%;min-width:0;min-height:40px;flex:none;font-size:13px;padding:8px 10px;border-radius:10px;background:var(--bg);color:var(--t);border:1px solid var(--b)}
+.bku input:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+.bku button{min-height:40px;padding:8px 14px;border-radius:10px}
+.bkc2{display:flex;gap:6px;align-items:center}.bkc2 button:not(.x){flex:1;min-height:40px;padding:8px 12px;border-radius:10px}
+:root[data-d="1"] .bku input{color-scheme:dark}
+@media(min-width:680px){.bkc0 .bks{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}}
+/* বই এডিট */
+.bkz{flex:none;display:flex;align-items:center;gap:6px}
+.bkz .ib{width:36px;height:36px;border-radius:11px;color:var(--g);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 14%,transparent),color-mix(in srgb,var(--a) 3%,transparent));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,0,0,.05);transition:transform .15s,box-shadow .2s,border-color .2s}
+.bkz .ib:hover{color:var(--g);border-color:var(--a);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 16px -10px var(--sh);transform:translateY(-1px)}
+.bkz .ib:active{transform:none}
+.bkz .ib:focus-visible{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 30%,transparent)}
+.bkz .ib svg{width:16px;height:16px}
+:root[data-d="1"] .bkz .ib{color:var(--a2);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+:root[data-d="1"] .bkz .ib:hover{color:var(--a2)}
+.bk.ed{grid-column:1/-1;border-color:color-mix(in srgb,var(--a) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 11%,transparent),color-mix(in srgb,var(--a) 3%,transparent));box-shadow:0 14px 28px -20px var(--sh);animation:sgin .18s ease-out}
+.bk .exf.bkef{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bkef .fl.w{grid-column:1/-1}
+.bker{grid-column:1/-1;display:none;font-size:12.5px;font-weight:600;line-height:1.5;padding:9px 12px;border-radius:12px;color:#b3261e;background:rgba(220,60,60,.1);border:1px solid rgba(220,60,60,.28)}
+.bker.on{display:block}
+:root[data-d="1"] .bker{color:#ff9a94}
+.exf input[aria-invalid=true]{border-color:#d33;box-shadow:0 0 0 3px rgba(220,60,60,.15)}
+@media(min-width:680px){.bk .exf.bkef{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}.bkef .fl.w{grid-column:auto}.bkef .bker,.bkef .exa{grid-column:1/-1}}
 </style></head>
 <body><script src="header.js"></script>
 <main id="app"></main>
@@ -364,6 +398,7 @@ const D=S.st=Object.assign({subj:[],log:{},ses:{},goal:120,exams:[],pre:[25,5],m
 if(!Array.isArray(D.subj))D.subj=[];if(!Array.isArray(D.exams))D.exams=[];if(!Array.isArray(D.exn))D.exn=[];if(!D.exc||typeof D.exc!='object'||Array.isArray(D.exc))D.exc={};if(!D.exm){D.exm=1;D.exams.forEach(e=>{if(e.n&&!D.exn.includes(e.n))D.exn.push(e.n)})}D.exn.forEach(n=>{if(!D.exc[n])D.exc[n]=Math.max(1,D.exams.filter(e=>e.n===n).length)});if(!Array.isArray(D.pre)||D.pre.length!=2)D.pre=[25,5];
 if(!D.log||typeof D.log!='object')D.log={};if(!D.ses||typeof D.ses!='object')D.ses={};
 if(!Array.isArray(D.rt))D.rt=[];if(!D.rd||typeof D.rd!='object')D.rd={};
+if(!Array.isArray(D.bk))D.bk=[]; /* বই পড়া: {id,n,t(মোট),p(পড়া),d(শেষ পড়ার তারিখ),f(সম্পন্ন)} */
 const save=()=>{try{localStorage.setItem('dl',JSON.stringify(S))}catch(e){}};
 const $=document.getElementById('app'),root=document.documentElement;
 const COL=['#4F73F0','#DB9A12','#E8782B','#D8456B','#6A4FD0','#1F9D6B','#0EA5B7','#8A6420'];
@@ -396,6 +431,27 @@ const mr=(p,c,txt,lb)=>`<div class="mr"><div class="mrw"><svg viewBox="0 0 80 80
 const tmTot=()=>D.run?D.run.tot:(D.mode=='f'?D.pre[0]:D.pre[1])*60000;
 const tmRem=()=>{const r=D.run;return r?(r.end?Math.max(0,r.end-Date.now()):r.left):tmTot()};
 const mmss=ms=>{const q=Math.ceil(ms/1000);return String(Math.floor(q/60)).padStart(2,'0')+':'+String(q%60).padStart(2,'0')};
+/* বই: পৃষ্ঠা/মোট বসানো। পৃষ্ঠা বাড়লে শেষ পড়ার তারিখ আজ; মোট ছুঁলে সম্পন্ন */
+function bkSet(b,p,t){t=Math.max(0,Math.min(99999,Math.round(+t||0)));p=Math.max(0,Math.min(99999,Math.round(+p||0)));if(t>0&&p>t)p=t;
+ if(p>(b.p||0))b.d=key(new Date());b.p=p;b.t=t;b.f=t>0&&p>=t}
+let BKED=null,BKDR=null; /* বই এডিট: খোলা বইয়ের id, অসংরক্ষিত খসড়া */
+/* বই এডিট যাচাই + প্রয়োগ। ভুল হলে ফর্মেই বার্তা দেখায়, false ফেরত দেয় */
+function bkEdit(form,f){
+ const b=D.bk.find(x=>x.id==+f.get('id'));if(!b)return true;
+ const n=String(f.get('n')||'').trim(),ps=String(f.get('p')||'').trim(),ts=String(f.get('t')||'').trim(),p=ps===''?0:Number(ps),t=ts===''?0:Number(ts);
+ let m='',fl='';
+ if(!n){m='বইয়ের নাম খালি রাখা যাবে না।';fl='n'}
+ else if(!Number.isFinite(p)||!Number.isInteger(p)||p<0){m=p<0?'পড়া পৃষ্ঠা ঋণাত্মক হতে পারে না।':'পড়া পৃষ্ঠা একটি পূর্ণসংখ্যা দিন।';fl='p'}
+ else if(p>99999){m='পড়া পৃষ্ঠা সর্বোচ্চ '+bn(99999)+' হতে পারে।';fl='p'}
+ else if(ts!==''&&(!Number.isFinite(t)||!Number.isInteger(t)||t<1)){m='মোট পৃষ্ঠা ১ বা তার বেশি পূর্ণসংখ্যা হতে হবে।';fl='t'}
+ else if(t>99999){m='মোট পৃষ্ঠা সর্বোচ্চ '+bn(99999)+' হতে পারে।';fl='t'}
+ else if(t>0&&p>t){m='পড়া পৃষ্ঠা মোট ('+bn(t)+') এর বেশি হতে পারে না।';fl='p'}
+ if(m){const bx=form.querySelector('.bker');bx.textContent=m;bx.classList.add('on');form.querySelectorAll('input').forEach(i=>i.removeAttribute('aria-invalid'));const i=form.elements[fl];if(i){i.setAttribute('aria-invalid','true');i.focus()}return false}
+ if(p>(b.p||0))b.d=key(new Date());
+ b.n=n;b.p=p;b.t=t;
+ if(t>0)b.f=p>=t;
+ if(b.f&&!b.d)b.d=key(new Date());
+ return true}
 window.MSG='';
 function ping(msg){
  try{if(S.notif&&window.Notification&&Notification.permission=='granted')hayatNotify(msg)}catch(e){}
@@ -457,6 +513,24 @@ ${wsTot?`<div class="stk">${ids.map((id,j)=>wsAll[j]?`<i style="flex:${wsAll[j]}
  const exams=`<section class="card exc"><h2>পরীক্ষা</h2>${top}${ex.length?`<div class="exl">${ex.map((e,i)=>exGap(ex[i-1],e)+exRow(e)).join('')}</div>`:'<div class="exl"><div class="exe0">কোনো পরীক্ষা নেই</div></div>'}
 <div class="exp"><div class="spt">নতুন পরীক্ষা</div>${exForm('ex')}</div></section>`;
 
+ /* বই পড়া */
+ const bkn=v=>Math.max(0,Math.min(99999,Math.round(+v||0)));
+ const bkSrt=(x,y)=>(y.d||'')<(x.d||'')?-1:(y.d||'')>(x.d||'')?1:y.id-x.id,bkAll=[...D.bk.filter(b=>!b.f).sort(bkSrt),...D.bk.filter(b=>b.f).sort(bkSrt)];
+ const bkDate=d=>{if(!d)return 'এখনো পড়া হয়নি';const n=dd(d,K);return n<=0?'আজ':n==1?'গতকাল':fd(d)};
+ const bkRow=b=>{const has=b.t>0,pc=has?Math.min(100,Math.floor(b.p/b.t*100)):0;
+  if(BKED!=null&&b.id==BKED){const v=BKDR&&BKDR.id==b.id?BKDR:{n:b.n,p:b.p,t:has?b.t:''};
+   return `<div class="bk ed"><form class="exf bkef" data-f="bke" autocomplete="off" novalidate><input type="hidden" name="id" value="${b.id}"><div class="fl w nm"><label for="bke-n">বইয়ের নাম</label><input id="bke-n" name="n" maxlength="60" value="${esc(v.n)}"></div><label class="fl">পড়া পৃষ্ঠা<input name="p" type="number" inputmode="numeric" min="0" max="99999" placeholder="০" value="${esc(v.p)}"></label><label class="fl">মোট (ঐচ্ছিক)<input name="t" type="number" inputmode="numeric" min="1" max="99999" placeholder="—" value="${esc(v.t)}"></label><div class="bker" role="alert"></div><div class="exa"><button class="g" type="button" data-a="bkc">বাতিল</button><button>সংরক্ষণ করুন</button></div></form></div>`}
+  return `<div class="bk ${b.f?'dn':''}"><div class="bkh"><div class="bkn">${esc(b.n)}</div><div class="bkz">${b.f?'<span class="pill">সম্পন্ন</span>':''}<button class="ib" data-a="bke" data-i="${b.id}" aria-label="বই এডিট করুন" title="এডিট">${IC.ed}</button></div></div>
+${has?`<div class="bkp"><div class="bar"><i style="width:${b.f?100:pc}%"></i></div><b>${bn(b.f?100:pc)}%</b></div>`:''}
+<div class="bkm"><span>${bn(b.p)}${has?' / '+bn(b.t):''} পৃষ্ঠা</span><span>শেষ পড়া · ${bkDate(b.d)}</span></div>
+${b.f?`<div class="bkc2"><button class="g" data-a="bkf" data-i="${b.id}">আবার পড়ছি</button><button class="x ib dl" data-a="bkd" data-i="${b.id}" aria-label="মুছুন">${IC.del}</button></div>`:`<div class="bkc"><button class="g" data-a="bkp" data-i="${b.id}" data-n="-10">−${bn(10)}</button><button class="g" data-a="bkp" data-i="${b.id}" data-n="-1">−${bn(1)}</button><button class="g" data-a="bkp" data-i="${b.id}" data-n="1">+${bn(1)}</button><button class="g" data-a="bkp" data-i="${b.id}" data-n="10">+${bn(10)}</button></div>
+<form class="bku" data-f="bks"><input type="hidden" name="id" value="${b.id}"><input name="p" type="number" inputmode="numeric" min="0" max="99999" placeholder="পড়া ${bn(b.p)}" aria-label="পড়া পৃষ্ঠা"><input name="t" type="number" inputmode="numeric" min="1" max="99999" placeholder="মোট ${has?bn(b.t):'—'}" aria-label="মোট পৃষ্ঠা"><button class="g">সেট</button></form>
+<div class="bkc2"><button data-a="bkf" data-i="${b.id}">সম্পন্ন</button><button class="x ib dl" data-a="bkd" data-i="${b.id}" aria-label="মুছুন">${IC.del}</button></div>`}</div>`};
+ const bkRd=D.bk.filter(b=>!b.f).length;
+ const books=`<section class="card exc bkc0"><h2>বই পড়া ${D.bk.length?`<span class="pill">${bn(bkRd)} চলছে · ${bn(D.bk.length-bkRd)} শেষ</span>`:''}</h2>
+${D.bk.length?`<div class="bks">${bkAll.map(bkRow).join('')}</div>`:'<div class="exl"><div class="exe0">কোনো বই নেই</div></div>'}
+<div class="exp"><div class="spt">নতুন বই</div><form class="exf" data-f="bk" autocomplete="off"><div class="fl w nm"><label for="bk-n">বইয়ের নাম</label><input id="bk-n" name="n" maxlength="60" placeholder="যেমন: রাহে আমল" required></div><label class="fl">পড়া পৃষ্ঠা<input name="p" type="number" inputmode="numeric" min="0" max="99999" placeholder="০"></label><label class="fl">মোট (ঐচ্ছিক)<input name="t" type="number" inputmode="numeric" min="1" max="99999" placeholder="—"></label><div class="exa"><button>বই যোগ করুন</button></div></form></div></section>`;
+
  const dow=now.getDay();
  const due=D.rt.filter(r=>r.d.includes(dow)).sort((a,b)=>(a.t||'99')<(b.t||'99')?-1:1);
  const rdn=D.rd[K]||{},rdone=due.filter(r=>rdn[r.id]).length,rpct=due.length?rdone/due.length:0;
@@ -480,7 +554,7 @@ ${lt}
 
  document.title=L('পড়াশোনা')+' · Hayat';
  $.innerHTML=`<header><div><h1>পড়াশোনা</h1></div></header>
-<div class="grid">${window.MSG?`<div class="okb wide">${window.MSG}</div>`:''}${hero}${routine}${timer}${today}${subs}${week}${exams}${heat}</div>`}
+<div class="grid">${window.MSG?`<div class="okb wide">${window.MSG}</div>`:''}${hero}${routine}${timer}${today}${subs}${week}${exams}${books}${heat}</div>`}
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=t.dataset.i;
  if(a=='sub')return;
@@ -498,7 +572,16 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(a=='ec')EXED=null;
  if(a=='rc'){const id=+i,r=D.rt.find(x=>x.id==id);if(r){const k=key(new Date()),dn=D.rd[k]=D.rd[k]||{};if(dn[id]){subMin(k,dn[id].s,dn[id].m);delete dn[id]}else{const sid=D.subj.some(s=>s.id==r.s)?r.s:0;dn[id]={s:sid,m:r.m};addMin(sid,r.m)}}}
  if(a=='rd'){if(!confirm('রুটিনটি মুছে ফেলবেন?'))return;D.rt=D.rt.filter(x=>x.id!=+i)}
- save();render()});
+ if(a=='bkp'){const b=D.bk.find(x=>x.id==+i);if(b)bkSet(b,b.p+(+t.dataset.n||0),b.t)}
+ if(a=='bkf'){const b=D.bk.find(x=>x.id==+i);if(b){if(b.f)b.f=false;else{b.f=true;if(b.t>0)b.p=b.t;if(!b.d)b.d=key(new Date())}}}
+ if(a=='bkd'){if(!confirm('বইটি মুছে ফেলবেন?'))return;D.bk=D.bk.filter(x=>x.id!=+i);if(BKED==+i){BKED=null;BKDR=null}}
+ if(a=='bke'){BKED=+i;BKDR=null}
+ if(a=='bkc'){BKED=null;BKDR=null}
+ save();render();
+ if(a=='bke'){const q=$.querySelector('.bkef input[name=n]');if(q){q.focus();const l=q.value.length;try{q.setSelectionRange(l,l)}catch(x){}}}});
+/* বই এডিট: খসড়া ধরে রাখা, লেখা শুরু করলে ভুলের বার্তা সরানো, Esc = বাতিল */
+$.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('.bkef');if(!f)return;const c=f.elements;BKDR={id:+c.id.value,n:c.n.value,p:c.p.value,t:c.t.value};if(e.target.removeAttribute)e.target.removeAttribute('aria-invalid');const bx=f.querySelector('.bker');if(bx)bx.classList.remove('on')});
+$.addEventListener('keydown',e=>{if(e.key=='Escape'&&e.target.closest&&e.target.closest('.bkef')){BKED=null;BKDR=null;render()}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.a=='sub'){D.sel=+t.value;if(D.run&&D.run.m=='f')D.run.s=+t.value;save();render()}});
 $.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),k=e.target.dataset.f;
  if(k=='man'){addMin(+f.get('s')||0,Math.round(+f.get('m')||0))}
@@ -506,6 +589,9 @@ $.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target
  if(k=='ex'||k=='exe'){const n=String(f.get('n')||'').trim(),d=f.get('d'),t=String(f.get('t')||''),r=String(f.get('r')||'').trim().slice(0,20);
   if(n&&d){if(k=='ex')D.exams.push({id:Date.now(),n,d,t,r});else{const x=D.exams.find(x=>x.id==+f.get('id'));if(x){x.n=n;x.d=d;x.t=t;x.r=r}EXED=null}addExn(n)}}
  if(k=='rt'){const n=String(f.get('n')||'').trim(),d=f.getAll('d').map(Number);if(n&&d.length)D.rt.push({id:Date.now(),n,s:+f.get('s')||0,m:Math.max(0,Math.min(600,Math.round(+f.get('m')||0))),t:String(f.get('t')||''),d})}
+ if(k=='bk'){const n=String(f.get('n')||'').trim().slice(0,60),t=Math.min(99999,Math.round(+f.get('t')||0)),b={id:Date.now(),n,t:t>0?t:0,p:0,d:'',f:false};if(n){bkSet(b,Math.round(+f.get('p')||0),b.t);D.bk.push(b)}}
+ if(k=='bke'){if(!bkEdit(e.target,f))return;BKED=null;BKDR=null}
+ if(k=='bks'){const b=D.bk.find(x=>x.id==+f.get('id'));if(b){const pv=String(f.get('p')||'').trim(),tv=String(f.get('t')||'').trim();bkSet(b,pv===''?b.p:+pv,tv===''?b.t:+tv)}}
  save();render()});
 /* পরীক্ষার নামের সাজেশন: আগে যা লিখেছেন তা মনে রাখে */
 function sgShow(inp){const box=inp.parentNode.querySelector('.sgs');if(!box)return;const q=inp.value.trim().toLowerCase();
