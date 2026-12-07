@@ -35,7 +35,7 @@ if(!Array.isArray(S.pplInfo))S.pplInfo=[];
 const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}c.pplInfo=S.pplInfo;c.pplOpen=S.pplOpen;localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const ex=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SEC=[
- ['ব্যক্তিগত তথ্য',[['name','নাম (বাংলা)'],['nameEn','Name (English)'],['nick','ডাক নাম'],['dob','জন্ম তারিখ'],['nid','NID নম্বর'],['birthReg','জন্ম নিবন্ধন'],['blood','রক্তের গ্রুপ'],['religion','ধর্ম'],['marital','বৈবাহিক অবস্থা'],['job','পেশা']]],
+ ['ব্যক্তিগত তথ্য',[['name','নাম (বাংলা)'],['nameEn','Name (English)'],['nick','ডাক নাম'],['gender','লিঙ্গ'],['dob','জন্ম তারিখ'],['nid','NID নম্বর'],['birthReg','জন্ম নিবন্ধন'],['blood','রক্তের গ্রুপ'],['birthPlace','জন্ম স্থান'],['nationality','জাতীয়তা'],['religion','ধর্ম'],['marital','বৈবাহিক অবস্থা'],['job','পেশা']]],
  ['পরিবার',[['father','বাবার নাম (বাংলা)'],['fatherEn',"Father's Name"],['fatherPhone','বাবার মোবাইল'],['mother','মায়ের নাম (বাংলা)'],['motherEn',"Mother's Name"],['motherPhone','মায়ের মোবাইল']]],
  ['যোগাযোগ',[['phone','মোবাইল'],['email','ইমেইল'],['facebook','ফেসবুক']]],
  ['ঠিকানা',[['addr','স্থায়ী ঠিকানা (বাংলা)'],['addrEn','Permanent Address (English)'],['addrNow','বর্তমান ঠিকানা']]],
