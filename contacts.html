@@ -6,70 +6,93 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{--a:#B8892B;--a2:#E2C275;--g:#8A6420;--p:#7A5614;--on:#1F1608;--bg:#FBF7EE;--c:rgba(255,252,244,.85);--t:#2B2118;--m:#7A6A55;--b:rgba(120,90,30,.16);--sh:rgba(184,137,43,.35)}
-:root[data-d="1"]{--bg:#0C0A07;--c:rgba(32,25,14,.72);--t:#F6EDD8;--m:#B3A68B;--b:rgba(224,184,79,.2);--a:#E0B84F;--a2:#F2D88A;--p:#F2D88A;--on:#1A1304}
+:root{--a:#B8892B;--a2:#E2C275;--p:#7A5614;--on:#1F1608;--bg:#FBF7EE;--c:rgba(255,252,244,.88);--t:#2B2118;--m:#7A6A55;--b:rgba(120,90,30,.16);--sh:rgba(184,137,43,.35);--ok:#0E7A4F}
+:root[data-d="1"]{--bg:#0C0A07;--c:rgba(32,25,14,.75);--t:#F6EDD8;--m:#B3A68B;--b:rgba(224,184,79,.2);--a:#E0B84F;--a2:#F2D88A;--p:#F2D88A;--on:#1A1304}
 *{box-sizing:border-box}body{margin:0;font-family:"Hind Siliguri","Noto Serif Bengali",Inter,sans-serif;color:var(--t);background:var(--bg);min-height:100vh;line-height:1.5}
-body::before{content:"";position:fixed;inset:-20% -10% auto;height:46vh;background:radial-gradient(55% 70% at 50% 0,color-mix(in srgb,var(--a) 14%,transparent),transparent);z-index:-1;pointer-events:none}
-main{max-width:760px;margin:0 auto;padding:18px 16px 110px}
-h1{font-family:"Noto Serif Bengali",serif;font-size:26px;margin:6px 2px 14px}
-.search{display:flex;align-items:center;gap:10px;padding:0 16px;height:54px;border-radius:999px;background:var(--c);border:1px solid var(--b);box-shadow:0 14px 30px -22px var(--sh)}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:46vh;background:radial-gradient(55% 70% at 50% 0,color-mix(in srgb,var(--a) 14%,transparent),transparent);z-index:-1}
+main{max-width:780px;margin:0 auto;padding:18px 16px 110px}h1{font-family:"Noto Serif Bengali",serif;font-size:26px;margin:6px 2px 14px}
+.search{display:flex;gap:10px;align-items:center;padding:0 16px;height:54px;border-radius:999px;background:var(--c);border:1px solid var(--b)}
 .search input{flex:1;border:0;outline:0;background:none;color:var(--t);font:600 16px "Hind Siliguri",sans-serif}
 .add{margin:14px 0;width:100%;height:52px;border:0;border-radius:999px;cursor:pointer;font:700 16px "Hind Siliguri",sans-serif;color:var(--on);background:linear-gradient(110deg,var(--a),var(--a2) 45%,#FFF0A8 55%,var(--a2));box-shadow:0 14px 28px -14px var(--sh)}
 .card{background:var(--c);border:1px solid var(--b);border-radius:22px;padding:16px;margin:12px 0;box-shadow:0 16px 34px -28px var(--sh)}
-.row{display:flex;gap:14px;align-items:flex-start}
-.av{flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 22px "Noto Serif Bengali",serif;color:var(--on);background:linear-gradient(135deg,var(--a2),var(--a))}
-.nm{font:700 18px "Noto Serif Bengali",serif}
-.tag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--p);background:color-mix(in srgb,var(--a) 16%,transparent);border:1px solid var(--b)}
-.meta{color:var(--m);font-size:14.5px;white-space:pre-wrap;word-break:break-word;margin-top:3px}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.acts a,.acts button{padding:8px 14px;border-radius:999px;border:1px solid var(--b);background:none;color:var(--p);font:700 13.5px "Hind Siliguri",sans-serif;text-decoration:none;cursor:pointer}
+.row{display:flex;gap:14px;align-items:center}.av{flex:0 0 52px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 22px "Noto Serif Bengali",serif;color:var(--on);background:linear-gradient(135deg,var(--a2),var(--a))}
+.nm{font:700 18px "Noto Serif Bengali",serif}.sub{color:var(--m);font-size:14px}
+.badge{display:inline-flex;gap:4px;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--ok)}
+.sec{margin-top:14px;border-top:1px solid var(--b);padding-top:10px}.sec h3{margin:0 0 8px;font-size:15px;color:var(--p)}
+.kv{display:flex;gap:8px;align-items:flex-start;padding:5px 0}.kv .k{flex:0 0 42%;color:var(--m);font-size:14px}.kv .v{flex:1;font-weight:600;word-break:break-word}
+.cp{flex:0 0 auto;border:1px solid var(--b);background:none;color:var(--p);border-radius:999px;padding:3px 11px;font:700 12px "Hind Siliguri",sans-serif;cursor:pointer}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.acts a,.acts button{padding:8px 14px;border-radius:999px;border:1px solid var(--b);background:none;color:var(--p);font:700 13.5px "Hind Siliguri",sans-serif;text-decoration:none;cursor:pointer}
 .empty{text-align:center;color:var(--m);padding:44px 16px}
-form .f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-form input,form textarea{width:100%;padding:13px 15px;border-radius:16px;border:1px solid var(--b);background:var(--c);color:var(--t);font:600 15px "Hind Siliguri",sans-serif;outline:0}
-form textarea{grid-column:1/-1;min-height:110px;resize:vertical}
-.full{grid-column:1/-1}
-@media(max-width:560px){form .f{grid-template-columns:1fr}}
+form h3{margin:18px 0 8px;color:var(--p);font-size:16px}form .f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form input,form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--b);background:var(--c);color:var(--t);font:600 15px "Hind Siliguri",sans-serif;outline:0}
+form textarea{grid-column:1/-1;min-height:80px}.full{grid-column:1/-1}
+@media(max-width:560px){form .f{grid-template-columns:1fr}.kv .k{flex-basis:38%}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const $=document.getElementById('app');
-let S={theme:0,dark:0,pplInfo:[],pplOpen:0};
-try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
+let S={pplInfo:[],pplOpen:0};try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
 if(!Array.isArray(S.pplInfo))S.pplInfo=[];
 const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}c.pplInfo=S.pplInfo;c.pplOpen=S.pplOpen;localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const ex=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let Q='',E=null;
+const SEC=[
+ ['ব্যক্তিগত তথ্য',[['name','নাম (বাংলা)'],['nameEn','Name (English)'],['nick','ডাক নাম'],['dob','জন্ম তারিখ'],['nid','NID নম্বর'],['birthReg','জন্ম নিবন্ধন'],['blood','রক্তের গ্রুপ'],['religion','ধর্ম'],['marital','বৈবাহিক অবস্থা'],['job','পেশা']]],
+ ['পরিবার',[['father','বাবার নাম (বাংলা)'],['fatherEn',"Father's Name"],['fatherPhone','বাবার মোবাইল'],['mother','মায়ের নাম (বাংলা)'],['motherEn',"Mother's Name"],['motherPhone','মায়ের মোবাইল']]],
+ ['যোগাযোগ',[['phone','মোবাইল'],['email','ইমেইল'],['facebook','ফেসবুক']]],
+ ['ঠিকানা',[['addr','স্থায়ী ঠিকানা (বাংলা)'],['addrEn','Permanent Address (English)'],['addrNow','বর্তমান ঠিকানা']]],
+ ['মোবাইল ব্যাংকিং',[['bkash','bKash'],['nagad','Nagad'],['rocket','Rocket'],['upay','Upay']]]
+];
+const EDU=[['jsc','JSC'],['ssc','SSC'],['hsc','HSC'],['degree','স্নাতক']];
+const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয়'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ']];
+let Q='',E=null,OPEN={};
+function eduOf(x,k){return (x.edu&&x.edu[k])||{}}
+function verified(x){return EDU.some(([k])=>eduOf(x,k).verified)}
 function render(){
  const list=S.pplInfo.filter(x=>!Q||JSON.stringify(x).toLowerCase().includes(Q.toLowerCase())).sort((a,b)=>String(a.name).localeCompare(String(b.name),'bn'));
  const ef=E!=null?S.pplInfo.find(x=>x.id==E):null;
- $.innerHTML='<h1>মানুষের তথ্য</h1>'
- +'<div class="search"><span>🔍</span><input id="q" placeholder="নাম, নম্বর বা তথ্য খুঁজুন…" value="'+ex(Q)+'"></div>'
- +'<button class="add" id="toggle">'+(S.pplOpen||ef?'বন্ধ করুন':'＋ নতুন মানুষ যোগ করুন')+'</button>'
- +((S.pplOpen||ef)?'<div class="card"><form id="f"><div class="f">'
-   +'<input name="name" required placeholder="নাম *" value="'+ex(ef?ef.name:'')+'">'
-   +'<input name="phone" placeholder="মোবাইল নম্বর" value="'+ex(ef?ef.phone:'')+'">'
-   +'<input name="tag" placeholder="সম্পর্ক / ট্যাগ (যেমন: বন্ধু)" value="'+ex(ef?ef.tag:'')+'">'
-   +'<input name="addr" placeholder="ঠিকানা" value="'+ex(ef?ef.addr:'')+'">'
-   +'<textarea name="note" placeholder="সব তথ্য এখানে লিখুন — জন্মতারিখ, NID, ব্যাংক, যেকোনো নোট…">'+ex(ef?ef.note:'')+'</textarea>'
-   +'<button class="add full" style="margin:0">'+(ef?'আপডেট করুন':'সেভ করুন')+'</button>'
-   +'</div></form></div>':'')
- +(list.length?list.map(x=>'<div class="card"><div class="row"><div class="av">'+ex(Array.from(x.name||'?')[0])+'</div><div style="flex:1;min-width:0"><div class="nm">'+ex(x.name)+(x.tag?'<span class="tag">'+ex(x.tag)+'</span>':'')+'</div>'
-   +(x.phone?'<div class="meta">📱 '+ex(x.phone)+'</div>':'')
-   +(x.addr?'<div class="meta">📍 '+ex(x.addr)+'</div>':'')
-   +(x.note?'<div class="meta">'+ex(x.note)+'</div>':'')
-   +'<div class="acts">'
-   +(x.phone?'<a href="tel:'+ex(x.phone)+'">কল</a><a target="_blank" href="https://wa.me/'+ex(String(x.phone).replace(/\D/g,'').replace(/^0/,'880'))+'">WhatsApp</a>':'')
-   +'<button data-copy="'+x.id+'">কপি</button><button data-edit="'+x.id+'">এডিট</button><button data-del="'+x.id+'">মুছুন</button>'
-   +'</div></div></div></div>').join('')
- :'<div class="empty">এখনো কারো তথ্য নেই।<br>উপরের বাটনে চাপ দিয়ে যোগ করুন।</div>');
+ let h='<h1>মানুষের তথ্য</h1><div class="search"><span>🔍</span><input id="q" placeholder="নাম, নম্বর বা তথ্য খুঁজুন…" value="'+ex(Q)+'"></div>';
+ h+='<button class="add" id="toggle">'+(S.pplOpen||ef?'বন্ধ করুন':'＋ নতুন মানুষ যোগ করুন')+'</button>';
+ if(S.pplOpen||ef){
+  h+='<div class="card"><form id="f">';
+  SEC.forEach(([t,fs])=>{h+='<h3>'+t+'</h3><div class="f">'+fs.map(([k,l])=>'<input name="'+k+'" placeholder="'+l+(k=='name'?' *':'')+'" '+(k=='name'?'required':'')+' value="'+ex(ef?ef[k]:'')+'">').join('')+'</div>'});
+  h+='<h3>শিক্ষা</h3>';
+  EDU.forEach(([k,t])=>{const e=ef?eduOf(ef,k):{};h+='<h3 style="font-size:14px">'+t+'</h3><div class="f">'+EF.map(([f,l])=>'<input name="edu_'+k+'_'+f+'" placeholder="'+t+' '+l+'" value="'+ex(e[f])+'">').join('')+'</div>'});
+  h+='<h3>অন্যান্য নোট</h3><div class="f"><textarea name="note" placeholder="আর যা তথ্য আছে…">'+ex(ef?ef.note:'')+'</textarea></div>';
+  h+='<button class="add">'+(ef?'আপডেট করুন':'সেভ করুন')+'</button></form></div>';
+ }
+ if(!list.length)h+='<div class="empty">কারো তথ্য নেই।</div>';
+ list.forEach(x=>{
+  const open=OPEN[x.id];
+  h+='<div class="card"><div class="row"><div class="av">'+ex(Array.from(x.name||'?')[0])+'</div><div style="flex:1;min-width:0"><div class="nm">'+ex(x.name)+(verified(x)?'<span class="badge">✓ যাচাই করা</span>':'')+'</div><div class="sub">'+ex(x.nameEn||'')+(x.phone?' · '+ex(x.phone):'')+'</div></div><button class="cp" data-open="'+x.id+'">'+(open?'বন্ধ':'সব তথ্য')+'</button></div>';
+  if(open){
+   SEC.forEach(([t,fs])=>{const rows=fs.filter(([k])=>x[k]);if(!rows.length)return;
+    h+='<div class="sec"><h3>'+t+'</h3>'+rows.map(([k,l])=>'<div class="kv"><span class="k">'+l+'</span><span class="v">'+ex(x[k])+'</span><button class="cp" data-copy="'+ex(x[k])+'">কপি</button></div>').join('')+'</div>'});
+   EDU.forEach(([k,t])=>{const e=eduOf(x,k),rows=EF.filter(([f])=>e[f]);if(!rows.length)return;
+    h+='<div class="sec"><h3>'+t+(e.verified?'<span class="badge">✓ যাচাই করা</span>':'')+'</h3>'
+    +rows.map(([f,l])=>'<div class="kv"><span class="k">'+l+'</span><span class="v">'+ex(e[f])+'</span><button class="cp" data-copy="'+ex(e[f])+'">কপি</button></div>').join('')
+    +'<div class="acts"><a target="_blank" href="https://www.educationboardresults.gov.bd/">বোর্ডের সাইটে যাচাই করুন</a>'
+    +(e.verified?'':'<button data-verify="'+x.id+':'+k+'">যাচাই হয়েছে ✓</button>')+'</div></div>'});
+   if(x.note)h+='<div class="sec"><h3>অন্যান্য নোট</h3><div class="kv"><span class="v" style="white-space:pre-wrap">'+ex(x.note)+'</span><button class="cp" data-copy="'+ex(x.note)+'">কপি</button></div></div>';
+   h+='<div class="acts">'
+    +(x.phone?'<a href="tel:'+ex(x.phone)+'">কল</a><a target="_blank" href="https://wa.me/'+ex(String(x.phone).replace(/\D/g,'').replace(/^0/,'880'))+'">WhatsApp</a>':'')
+    +'<button data-edit="'+x.id+'">এডিট</button><button data-del="'+x.id+'">মুছুন</button></div>';
+  }
+  h+='</div>';
+ });
+ $.innerHTML=h;
  const q=document.getElementById('q');q.addEventListener('input',()=>{Q=q.value;const p=q.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)});
  document.getElementById('toggle').onclick=()=>{S.pplOpen=S.pplOpen?0:1;E=null;save();render()};
  const f=document.getElementById('f');
- if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),v={name:String(d.get('name')).trim(),phone:String(d.get('phone')).trim(),tag:String(d.get('tag')).trim(),addr:String(d.get('addr')).trim(),note:String(d.get('note')).trim()};
-   if(ef)Object.assign(ef,v);else S.pplInfo.push(Object.assign({id:Date.now()},v));
-   E=null;S.pplOpen=0;save();render()};
+ if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),v={edu:{}};
+  SEC.forEach(([,fs])=>fs.forEach(([k])=>v[k]=String(d.get(k)||'').trim()));
+  EDU.forEach(([k])=>{v.edu[k]={};EF.forEach(([ff])=>v.edu[k][ff]=String(d.get('edu_'+k+'_'+ff)||'').trim());if(ef&&eduOf(ef,k).verified)v.edu[k].verified=1});
+  v.note=String(d.get('note')||'').trim();
+  if(ef)Object.assign(ef,v);else S.pplInfo.push(Object.assign({id:Date.now()},v));
+  E=null;S.pplOpen=0;save();render()};
+ $.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{OPEN[b.dataset.open]=!OPEN[b.dataset.open];render()});
+ $.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='কপি ✓';setTimeout(()=>b.textContent='কপি',1200)});
+ $.querySelectorAll('[data-verify]').forEach(b=>b.onclick=()=>{const[id,k]=b.dataset.verify.split(':');const x=S.pplInfo.find(y=>y.id==id);if(x){x.edu=x.edu||{};x.edu[k]=x.edu[k]||{};x.edu[k].verified=1;save();render()}});
  $.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{E=+b.dataset.edit;S.pplOpen=1;render();window.scrollTo({top:0,behavior:'smooth'})});
  $.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const x=S.pplInfo.find(y=>y.id==b.dataset.del);if(confirm((x?x.name:'')+'-এর তথ্য মুছবেন?')){S.pplInfo=S.pplInfo.filter(y=>y.id!=b.dataset.del);save();render()}});
- $.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{const x=S.pplInfo.find(y=>y.id==b.dataset.copy);if(x)navigator.clipboard&&navigator.clipboard.writeText([x.name,x.phone,x.addr,x.note].filter(Boolean).join('\n'));b.textContent='কপি হয়েছে ✓'});
 }
 render();
 </script><script src="pwa.js"></script></body></html>
