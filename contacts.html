@@ -43,7 +43,7 @@ const SEC=[
  ['মোবাইল ব্যাংকিং',[['bkash','bKash'],['bkashOwner','bKash মালিক'],['nagad','Nagad'],['nagadOwner','Nagad মালিক'],['rocket','Rocket'],['rocketOwner','Rocket মালিক'],['upay','Upay'],['upayOwner','Upay মালিক']]]
 ];
 const EDU=[['psc','PSC'],['jsc','JSC'],['ssc','SSC'],['hsc','HSC'],['degree','স্নাতক']];
-const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয় (বাংলা)'],['boardEn','Board / University (English)'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ (বাংলা)'],['instEn','Institute / Department (English)']];
+const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয় (বাংলা)'],['boardEn','Board / University (English)'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ (বাংলা)'],['instEn','Institute / Department (English)'],['eiin','EIIN'],['group','বিভাগ (বাংলা)'],['groupEn','Group (English)'],['session','শিক্ষাবর্ষ'],['sessionEn','Session']];
 let Q='',E=null,OPEN={};const LOGO={bkash:['bKash','#E2136E'],nagad:['Nagad','#F6921E'],rocket:['Rocket','#8C3494'],upay:['Upay','#00A651']};const lab=(k,l)=>LOGO[k]?'<span class="logo"><i style="background:'+LOGO[k][1]+'">'+LOGO[k][0]+'</i></span>':l;
 function eduOf(x,k){return (x.edu&&x.edu[k])||{}}
 function verified(x){return EDU.some(([k])=>eduOf(x,k).verified)}
