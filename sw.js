@@ -1,7 +1,7 @@
 /* Hayat — Service Worker
    অ্যাপের নিজের পেজ/স্ক্রিপ্ট: ক্যাশে থাকলে সাথে সাথে দেখায়, পেছনে নেটওয়ার্ক থেকে হালনাগাদ করে — তাই ধীর নেটেও সাথে সাথে খোলে।
    ফন্ট ইত্যাদি বাইরের ফাইল আগের মতো ক্যাশ-আগে। VER বাড়ালে পুরনো ক্যাশ নিজে মুছে যায়। */
-const VER='hayat-v24';
+const VER='hayat-v25';
 const NET_WAIT=800;
 const PRE=['./','index.html','tasks.html','namaz.html','roza.html','study.html','hisab.html','invoice.html','bags.html','items.html','settings.html','lang.js','trip.js','sync.js','header.js','suggest.js','pwa.js','digest.js','digest-core.js','dialog.js','push.js','manifest.json','offline.html',
   'icon-192.png','icon-512.png','icon-maskable-512.png','badge-96.png'];
@@ -11,13 +11,38 @@ const DB=()=>new Promise((res,rej)=>{const q=indexedDB.open('hayat-n',1);q.onupg
 const dbGet=k=>DB().then(d=>new Promise(res=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}));
 const dbPut=(k,v)=>DB().then(d=>new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)}));
 const bnum=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+
+/* পেজ না খুললেও: সেটিংস IndexedDB-তে থাকলে service worker নিজেই নামাজের সময় হিসাব করে */
+function calcP(d){const r=Math.PI/180,lat=23.8103*r,lon=90.4125,N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+const B=360/365*(N-81)*r,E=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=23.45*Math.sin(B)*r;
+const noon=12+6-lon/15-E/60;
+const ha=a=>Math.acos((Math.sin(a*r)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)))/r/15;
+const asr=Math.atan(1/(2+Math.tan(Math.abs(lat-dec))))/r;
+return{fajr:noon-ha(-18),noon,asr:noon+ha(asr),maghrib:noon+ha(-.833),isha:noon+ha(-18)}}
+const hmP=v=>{const m=/^(\d{1,2}):(\d{2})$/.exec(v||'');return m&&+m[1]<24&&+m[2]<60?+m[1]+m[2]/60:null};
+const keyP=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TP=h=>{h=((h%24)+24)%24;const m=Math.round(h*60),H=Math.floor(m/60)%24,M=m%60,p=H<4?'রাত':H<6?'ভোর':H<12?'সকাল':H<15?'দুপুর':H<17?'বিকাল':H<19?'সন্ধ্যা':'রাত';return p+' '+bnum((H%12||12)+':'+String(M).padStart(2,'0'))};
+async function dynSched(){
+  const s=await dbGet('locset');if(!s||!s.loc||!s.loc.on)return[];
+  const L=s.loc,st=Array.isArray(L.st)?L.st:[],jm=Array.isArray(L.jm)?L.jm:[],rm=Array.isArray(L.rm)?L.rm:[10,10,10,10,10];
+  const items=[],now=new Date(),n=now.getTime();
+  for(let dI=0;dI<3;dI++){
+    const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+dI),K=keyP(d),c=calcP(d);
+    const E=[c.fajr,c.noon+.05,c.asr,c.maghrib,c.isha].map((v,i)=>{const o=hmP(st[i]);return o==null?v:o});
+    const pd=(s.pr||{})[K]||{},mid=d.getTime(),nm=['ফজর',d.getDay()==5?'জুম্মা':'যোহর','আসর','মাগরিব','এশা'];
+    for(let i=0;i<5;i++){const r=+rm[i];if(!(r>0)||pd['f'+i])continue;
+      const j=(i==1&&d.getDay()==5&&hmP(L.jum)!=null)?hmP(L.jum):hmP(jm[i]);
+      const tg=j!=null?j:E[i],tm=mid+Math.round(tg*60)*6e4;if(tm<=n-30*6e4)continue;
+      items.push({id:K+'-'+i,f:tm-r*6e4,tm,t:nm[i]+(j!=null?' · জামাত':' · ওয়াক্ত'),tg:TP(tg)});}}
+  return items;
+}
 async function checkSched(){
-  const it=(await dbGet('sched'))||[],fr=(await dbGet('fired'))||{},n=Date.now();let ch=false;
+  let it=(await dbGet('sched'))||[];try{const dyn=await dynSched();const ids=new Set(it.map(x=>x.id));dyn.forEach(x=>{if(!ids.has(x.id))it.push(x)})}catch(e){}const fr=(await dbGet('fired'))||{},n=Date.now();let ch=false;
   for(const x of it){
-    if(n>=x.f&&n<x.tm&&!fr[x.id]){
+    if(n>=x.f&&n<x.tm+30*6e4&&!fr[x.id]){
       fr[x.id]=n;ch=true;
       const m=Math.max(1,Math.round((x.tm-n)/6e4));
-      await self.registration.showNotification('🔔 '+x.t,{body:bnum(m)+' মিনিট পরে ('+x.tg+')',icon:'icon-512.png',badge:'badge-96.png',tag:'nr-'+x.id,renotify:false,vibrate:[200,100,200],data:{url:'namaz.html'}});
+      await self.registration.showNotification('🔔 '+x.t,{body:n<x.tm?bnum(m)+' মিনিট পরে ('+x.tg+')':'সময় হয়ে গেছে ('+x.tg+')',icon:'icon-512.png',badge:'badge-96.png',tag:'nr-'+x.id,renotify:false,vibrate:[200,100,200],data:{url:'namaz.html'}});
     }
   }
   for(const k in fr)if(n-fr[k]>2*864e5){delete fr[k];ch=true}
@@ -56,7 +81,7 @@ self.addEventListener('install',e=>{
 });
 
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(()=>{try{if(self.registration.periodicSync)return self.registration.periodicSync.register('namaz-rem',{minInterval:15*60*1000})}catch(e){}}));
 });
 
 self.addEventListener('fetch',e=>{

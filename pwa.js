@@ -102,3 +102,44 @@ tasks.forEach(function(t){
  }
 });
 }catch(e){}})();
+/* নামাজের রিমাইন্ডার সময়সূচি: আগে শুধু namaz.html খুললেই ৩ দিনের সময়সূচি তৈরি হতো, তাই ওই পেজ না খুললে কয়েক দিন পর নোটিফিকেশন বন্ধ হয়ে যেত।
+   এখন প্রতিটি পেজ থেকেই এক বছরের সময়সূচি IndexedDB-তে হালনাগাদ হয়। */
+(function(){try{
+var dl=JSON.parse(localStorage.getItem('dl')||'{}'),L=dl.loc||{};
+if(!L.on)return;
+var bn=function(n){return String(n).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+var key=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+var hm=function(v){var m=/^(\d{1,2}):(\d{2})$/.exec(v||'');return m&&+m[1]<24&&+m[2]<60?+m[1]+m[2]/60:null};
+var T=function(h){h=((h%24)+24)%24;var m=Math.round(h*60),H=Math.floor(m/60)%24,M=m%60,p=H<4?'রাত':H<6?'ভোর':H<12?'সকাল':H<15?'দুপুর':H<17?'বিকাল':H<19?'সন্ধ্যা':'রাত';return p+' '+bn((H%12||12)+':'+String(M).padStart(2,'0'))};
+function calc(d){var r=Math.PI/180,lat=23.8103*r,lon=90.4125,N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+var B=360/365*(N-81)*r,E=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=23.45*Math.sin(B)*r;
+var noon=12+6-lon/15-E/60;
+var ha=function(a){return Math.acos((Math.sin(a*r)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)))/r/15};
+var asr=Math.atan(1/(2+Math.tan(Math.abs(lat-dec))))/r;
+return{fajr:noon-ha(-18),noon:noon,asr:noon+ha(asr),maghrib:noon+ha(-.833),isha:noon+ha(-18)}}
+var st=Array.isArray(L.st)?L.st:[],jm=Array.isArray(L.jm)?L.jm:[],rm=Array.isArray(L.rm)?L.rm:[10,10,10,10,10];
+var items=[],now=new Date(),n=now.getTime();
+for(var dI=0;dI<365;dI++){
+ var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+dI),K=key(d),c=calc(d);
+ var E=[c.fajr,c.noon+.05,c.asr,c.maghrib,c.isha].map(function(v,i){var o=hm(st[i]);return o==null?v:o});
+ var pd=(dl.pr||{})[K]||{},mid=d.getTime(),nm=['ফজর',d.getDay()==5?'জুম্মা':'যোহর','আসর','মাগরিব','এশা'];
+ for(var i=0;i<5;i++){var r=+rm[i];if(!(r>0)||pd['f'+i])continue;
+  var j=(i==1&&d.getDay()==5&&hm(L.jum)!=null)?hm(L.jum):hm(jm[i]);
+  var tg=j!=null?j:E[i],tm=mid+Math.round(tg*60)*6e4;if(tm<=n)continue;
+  items.push({id:K+'-'+i,f:tm-r*6e4,tm:tm,t:nm[i]+(j!=null?' · জামাত':' · ওয়াক্ত'),tg:T(tg)});}}
+var idb=function(){return new Promise(function(res,rej){var q=indexedDB.open('hayat-n',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})};
+var idbSet=function(k,v){return idb().then(function(d){return new Promise(function(res,rej){var t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){rej(t.error)}})})};
+idbSet('locset',{loc:L,pr:dl.pr||{}}).then(function(){return idbSet('sched',items)}).then(function(){
+ if(!navigator.serviceWorker||!navigator.serviceWorker.getRegistration)return;
+ return navigator.serviceWorker.getRegistration().then(function(reg){
+  if(!reg)return;
+  if(reg.periodicSync)reg.periodicSync.register('namaz-rem',{minInterval:15*60*1000}).catch(function(){});
+  if(window.Notification&&Notification.permission==='granted'&&typeof TimestampTrigger!=='undefined'){
+   var ids=new Set(items.map(function(x){return 'nr-'+x.id}));
+   reg.getNotifications({includeTriggered:true}).then(function(ns){ns.forEach(function(x){if(x.tag&&x.tag.indexOf('nr-')==0&&!ids.has(x.tag))x.close()})}).catch(function(){});
+   items.forEach(function(x){if(x.f>n)reg.showNotification('🔔 '+x.t,{body:bn(Math.round((x.tm-x.f)/6e4))+' মিনিট পরে ('+x.tg+')',tag:'nr-'+x.id,icon:'icon-512.png',badge:'badge-96.png',data:{url:'namaz.html'},showTrigger:new TimestampTrigger(x.f)}).catch(function(){})});
+  }
+  if(reg.active)reg.active.postMessage({type:'namaz-check'});
+ });
+}).catch(function(){});
+}catch(e){}})();
