@@ -35,14 +35,14 @@ if(!Array.isArray(S.pplInfo))S.pplInfo=[];
 const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}c.pplInfo=S.pplInfo;c.pplOpen=S.pplOpen;localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const ex=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SEC=[
- ['ব্যক্তিগত তথ্য',[['name','নাম (বাংলা)'],['nameEn','Name (English)'],['nick','ডাক নাম'],['gender','লিঙ্গ'],['dob','জন্ম তারিখ'],['nid','NID নম্বর'],['birthReg','জন্ম নিবন্ধন'],['blood','রক্তের গ্রুপ'],['birthPlace','জন্ম স্থান'],['nationality','জাতীয়তা'],['religion','ধর্ম'],['marital','বৈবাহিক অবস্থা'],['job','পেশা']]],
+ ['ব্যক্তিগত তথ্য',[['name','নাম (বাংলা)'],['nameEn','Name (English)'],['nick','ডাক নাম (বাংলা)'],['nickEn','Nickname (English)'],['gender','লিঙ্গ (বাংলা)'],['genderEn','Gender (English)'],['dob','জন্ম তারিখ'],['nid','NID নম্বর'],['birthReg','জন্ম নিবন্ধন'],['blood','রক্তের গ্রুপ'],['birthPlace','জন্ম স্থান (বাংলা)'],['birthPlaceEn','Birth Place (English)'],['nationality','জাতীয়তা (বাংলা)'],['nationalityEn','Nationality (English)'],['religion','ধর্ম (বাংলা)'],['religionEn','Religion (English)'],['marital','বৈবাহিক অবস্থা (বাংলা)'],['maritalEn','Marital Status (English)'],['job','পেশা (বাংলা)'],['jobEn','Occupation (English)']]],
  ['পরিবার',[['father','বাবার নাম (বাংলা)'],['fatherEn',"Father's Name"],['fatherPhone','বাবার মোবাইল'],['mother','মায়ের নাম (বাংলা)'],['motherEn',"Mother's Name"],['motherPhone','মায়ের মোবাইল']]],
  ['যোগাযোগ',[['phone','মোবাইল'],['email','ইমেইল'],['facebook','ফেসবুক']]],
- ['ঠিকানা',[['addr','স্থায়ী ঠিকানা (বাংলা)'],['addrEn','Permanent Address (English)'],['addrNow','বর্তমান ঠিকানা']]],
+ ['ঠিকানা',[['addr','স্থায়ী ঠিকানা (বাংলা)'],['addrEn','Permanent Address (English)'],['addrNow','বর্তমান ঠিকানা (বাংলা)'],['addrNowEn','Present Address (English)']]],
  ['মোবাইল ব্যাংকিং',[['bkash','bKash'],['nagad','Nagad'],['rocket','Rocket'],['upay','Upay']]]
 ];
 const EDU=[['jsc','JSC'],['ssc','SSC'],['hsc','HSC'],['degree','স্নাতক']];
-const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয়'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ']];
+const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয় (বাংলা)'],['boardEn','Board / University (English)'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ (বাংলা)'],['instEn','Institute / Department (English)']];
 let Q='',E=null,OPEN={};
 function eduOf(x,k){return (x.edu&&x.edu[k])||{}}
 function verified(x){return EDU.some(([k])=>eduOf(x,k).verified)}
