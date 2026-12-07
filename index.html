@@ -260,6 +260,25 @@ h2::before{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);backgr
 .pill{font-weight:700;letter-spacing:.2px}
 /* মোবাইলে আরও খোলামেলা */
 @media(max-width:699px){main{padding:16px 14px 80px}.grid>.card{padding:16px}h2{font-size:16px}}
+/* রাতের খরচ-চেক নোটিফিকেশন */
+#xn{position:fixed;left:0;right:0;top:0;z-index:9999;display:flex;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 0;pointer-events:none;transform:translateY(-130%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1),opacity .4s}
+#xn.on{transform:none;opacity:1}
+#xn .xb{pointer-events:auto;box-sizing:border-box;width:100%;max-width:420px;padding:14px 16px;border-radius:18px;background:var(--bg);color:var(--t);border:1px solid var(--cb);box-shadow:0 12px 34px var(--sh),0 2px 8px rgba(0,0,0,.12);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#xn .xt{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;line-height:1.35;margin-bottom:12px}
+#xn .xi{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--on)}
+#xn .xr{display:flex;gap:8px}
+#xn button{flex:1;min-width:0;padding:10px 8px;border-radius:12px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:1px solid var(--cb);background:transparent;color:var(--t)}
+#xn button.y{border:0;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--on)}
+#xc{position:fixed;left:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:9000;display:flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font:inherit;font-weight:700;font-size:12px;cursor:pointer;color:var(--t);background:var(--bg);border:1px solid var(--cb);box-shadow:0 4px 14px var(--sh);opacity:.88;max-width:calc(100vw - 24px);box-sizing:border-box}
+#xp{position:fixed;left:0;right:0;bottom:0;z-index:10000;display:flex;justify-content:center;padding:0 12px calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateY(130%);transition:transform .4s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+#xp.on{transform:none}
+#xp .xb{pointer-events:auto;box-sizing:border-box;width:100%;max-width:420px;padding:16px;border-radius:18px;background:var(--bg);color:var(--t);border:1px solid var(--cb);box-shadow:0 12px 34px var(--sh),0 2px 8px rgba(0,0,0,.12)}
+#xp .xt{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:12px}
+#xp input{flex:1;min-width:0;box-sizing:border-box;padding:10px;border-radius:12px;font:inherit;font-size:16px;font-weight:700;color:var(--t);background:transparent;border:1px solid var(--cb)}
+#xp .xr{display:flex;gap:8px}
+#xp button{flex:1;min-width:0;padding:10px 8px;border-radius:12px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;border:1px solid var(--cb);background:transparent;color:var(--t)}
+#xp button.y{border:0;background:linear-gradient(135deg,var(--a),var(--a2));color:var(--on)}
+#xn .xt .xs{flex:none;width:auto;min-width:0;margin-left:auto;padding:4px 7px;border-radius:10px;font-size:15px;line-height:1}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -420,4 +439,32 @@ S.tasks.filter(t=>t.time==hm&&due(t,n)).forEach(t=>hayatNotify('কাজের 
 setInterval(()=>loadWX(),6e5);
 loadWX();
 render();
+
+/* রাত ৯টায় খরচের হিসাব-চেক: দিনে একবার, S.xc-তে তারিখ সংরক্ষিত */
+(function(){const EN=window.LANG==='en',TX=EN?'Any expenses to record today?':'আজ কোনো খরচের হিসাব আছে?',YS=EN?'Yes, add expenses':'হ্যাঁ, হিসাব যোগ করি',NO=EN?'No, nothing today':'না, আজ নেই';
+let el=null;
+function hide(){if(!el)return;const e=el;el=null;e.classList.remove('on');setTimeout(()=>e.remove(),600)}
+function show(){if(el)return;el=document.createElement('div');el.id='xn';el.setAttribute('role','alert');
+el.innerHTML='<div class="xb"><div class="xt"><span class="xi">💸</span><span></span><button type="button" class="xs" aria-label="time">⏰</button></div><div class="xr"><button type="button" class="y"></button><button type="button" class="n"></button></div></div>';
+el.querySelector('.xt span:nth-child(2)').textContent=TX;el.querySelector('.xs').onclick=()=>panel(1);el.querySelector('.y').textContent=YS;el.querySelector('.n').textContent=NO;
+el.querySelector('.y').onclick=()=>{hide();location.href='hisab.html'};el.querySelector('.n').onclick=hide;
+document.body.appendChild(el);void el.offsetWidth;el.classList.add('on');
+try{if(window.Notification&&Notification.permission=='granted'){const o={body:TX,icon:'icon-192.png',tag:'hayat-xp'},go=n=>{n.onclick=()=>{try{window.focus()}catch(e){}location.href='hisab.html'}};
+if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification('MyHayat',o)).catch(()=>{try{go(new Notification('MyHayat',o))}catch(e){}});else go(new Notification('MyHayat',o))}}catch(e){}}
+const tm=()=>{const m=/^(\d{1,2}):(\d{2})$/.exec(S.xt||'');return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:1260};
+const lab=()=>{const m=tm(),h=Math.floor(m/60),mi=String(m%60).padStart(2,'0');if(EN)return (h%12||12)+':'+mi+(h<12?' AM':' PM');return bn((h%12||12)+':'+mi)+' '+(h<5?'রাত':h<12?'সকাল':h<16?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত')};
+let chip=null,pn=null;
+function chipUp(){if(chip)chip.querySelector('span').textContent=lab()}
+function panel(o){if(!o){if(pn){const e=pn;pn=null;e.classList.remove('on');setTimeout(()=>e.remove(),500)}return}if(pn)return;pn=document.createElement('div');pn.id='xp';
+pn.innerHTML='<div class="xb"><div class="xt"><span>⏰</span><span></span></div><div class="xr"><input type="time"><button type="button" class="y"></button><button type="button" class="n"></button></div></div>';
+const i=pn.querySelector('input'),t=tm();i.value=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+pn.querySelector('.xt span:last-child').textContent=EN?'Nightly expense check time':'রাতের খরচ-চেকের সময়';pn.querySelector('.y').textContent=EN?'Save':'সংরক্ষণ';pn.querySelector('.n').textContent=EN?'Cancel':'বাতিল';
+pn.querySelector('.n').onclick=()=>panel(0);
+pn.querySelector('.y').onclick=()=>{if(/^\d{2}:\d{2}$/.test(i.value)){S.xt=i.value;const n=new Date();if(tm()>n.getHours()*60+n.getMinutes())S.xc='';save();chipUp();chk()}panel(0)};
+document.body.appendChild(pn);void pn.offsetWidth;pn.classList.add('on')}
+function mkChip(){chip=document.createElement('button');chip.id='xc';chip.type='button';chip.innerHTML='<b>⏰</b><span></span>';chip.setAttribute('aria-label',EN?'Expense check time':'খরচ-চেকের সময়');chip.onclick=()=>panel(1);document.body.appendChild(chip);chipUp()}
+function chk(){const n=new Date(),k=key(n);if(n.getHours()*60+n.getMinutes()<tm()||S.xc===k)return;S.xc=k;save();show()}
+/* নোটিফিকেশন অনুমতি: একবার, ব্লক না করে প্রথম ট্যাপে চাওয়া হয় */
+if(window.Notification&&Notification.permission=='default'&&!S.xp){const ask=()=>{document.removeEventListener('click',ask,true);S.xp=1;save();try{Notification.requestPermission()}catch(e){}};document.addEventListener('click',ask,true)}
+setInterval(chk,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});setTimeout(chk,2500);mkChip()})();
 </script><script src="trip.js"></script><script src="suggest.js"></script><script src="pwa.js"></script></body></html>

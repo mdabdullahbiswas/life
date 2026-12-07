@@ -334,6 +334,7 @@ const ck=f=>C[f.c]?f.c:(f.t=='in'?'oi':'o');
 const cname=s=>String(s==null?'':s).trim().replace(/\s+/g,' ');
 const PN={};Object.values(C).forEach(c=>{PN[c[1].toLowerCase()]=c[2]});
 const catTxt=f=>f&&f.cn?cname(f.cn):(f&&C[f.c]&&f.c!='o'&&f.c!='oi'?C[f.c][1]:'');
+const catFor=(f,t)=>{if(!f)return'';const n=catTxt(f);if(!n)return'';if(f.t==t)return n;if(f.cn){const m=(S.cats&&S.cats[t])||{},lk=n.toLowerCase();for(const k in m)if(k.toLowerCase()==lk)return n}return''};
 function cat(f){const n=cname(f.cn)||C[ck(f)][1],k=n.toLowerCase();return{k,n,col:PN[k]||'hsl('+hue(k)+' 52% 50%)'}}
 const ini=n=>Array.from(n)[0]||'•';
 function grp(l){const m={};l.forEach(f=>{if(f.t!='out')return;const c=cat(f),o=m[c.k]||(m[c.k]={k:c.k,n:c.n,col:c.col,a:0});o.a+=f.a});return Object.values(m).sort((a,b)=>b.a-a.a)}
@@ -455,7 +456,7 @@ $.innerHTML=`<header><h1>হিসাব</h1><div class="tools"><div class="mn">
 <section class="card hero wide"><div class="hl">এখন আমার হাতে আছে</div><div class="big nm"><span class="cur">৳</span><span id="cu" data-v="${cashNow()}">${fmn(cashNow())}</span></div>${inc>0?`<div class="split nm"><i style="width:${Math.min(100,exp/inc*100)}%"></i></div>`:''}</section>
 ${wcard}
 <section class="card" id="nf"><h2>${ef?H('pen','হিসাব এডিট'):T=='tf'?H('swap','টাকা ট্রান্সফার'):H('plus','নতুন হিসাব')}${ef?' <span class="pill">'+bn(ef.d.slice(8))+' '+MON[+ef.d.slice(5,7)-1]+'</span>':''}</h2><form data-f="fin"><div class="seg f2"><button type="button" class="${T=='out'?'on':''}" data-ty="out">ব্যয়</button><button type="button" class="${T=='in'?'on':''}" data-ty="in">আয়</button><button type="button" class="${T=='tf'?'on':''}" data-ty="tf">ট্রান্সফার</button></div>
-${T=='tf'?tfm:`${T=='out'?pseg:''}<div class="f2 wl"><span class="ol">${T=='in'?'কোন অ্যাকাউন্টে যোগ হবে':'কোন অ্যাকাউন্ট থেকে খরচ'}</span>${wchips('w',ws)}</div><div class="f2"><input name="c" list="cl" placeholder="ক্যাটাগরি" aria-label="ক্যাটাগরি" autocomplete="off" enterkeyhint="next" value="${ef&&ef.t==T?ex(catTxt(ef)):''}"><datalist id="cl"></datalist></div>
+${T=='tf'?tfm:`${T=='out'?pseg:''}<div class="f2 wl"><span class="ol">${T=='in'?'কোন অ্যাকাউন্টে যোগ হবে':'কোন অ্যাকাউন্ট থেকে খরচ'}</span>${wchips('w',ws)}</div><div class="f2"><input name="c" list="cl" placeholder="ক্যাটাগরি" aria-label="ক্যাটাগরি" autocomplete="off" enterkeyhint="next" value="${ef?ex(catFor(ef,T)):''}"><datalist id="cl"></datalist></div>
 <input name="a" type="number" min="1" enterkeyhint="next" step="any" placeholder="টাকা" value="${ef?ef.a:''}" required><input name="d" type="date" aria-label="তারিখ (ঐচ্ছিক)" title="তারিখ (ঐচ্ছিক) — ফাঁকা রাখলে আজকের তারিখ" value="${ef?ef.d:isNow?key(now):mk+'-01'}"><input class="f2" name="n" enterkeyhint="done" placeholder="বিবরণ (ঐচ্ছিক)" value="${ef?ex(ef.n):''}"><button class="f2">${ef?'আপডেট করুন':'যোগ করুন'}</button>`}${ef?'<button type="button" class="g f2" data-a="cancel">বাতিল</button>':''}</form></section>
 ${oc}${pcs}${ac}${bc}
 ${gc}
@@ -491,7 +492,7 @@ if(T=='tf'){const a=+f.get('a'),fee=Math.max(0,+f.get('fee')||0),fr=TF.from,to=T
  if(!(a>0))return;if(fr==to){ask({t:'দুটি অ্যাকাউন্ট আলাদা হতে হবে',m:'যেখান থেকে সরাবেন আর যেখানে রাখবেন — দুটি আলাদা বেছে নিন।',no:null});return}
  const go=()=>{const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);S.tf.push({id,from:fr,to,a,fee,d,n:nt});if(fee>0)S.fin.push({t:'out',c:'o',cn:'ট্রান্সফার চার্জ',a:fee,n:'',d,w:fr,tid:id});save();render()};
  if(a+fee>wb(fr))ask({t:'ব্যালান্স কম পড়ছে',m:wnm(fr)+'-এ এখন যা আছে তার চেয়ে বেশি সরাচ্ছেন। তবুও সরাবেন?',ok:'হ্যাঁ, সরান'}).then(y=>{if(y)go()});else go();return}
-const nmv=cname(f.get('c')),eo=E!=null?S.fin[E]:null,it={t:T,c:T=='in'?'oi':'o',a:+f.get('a'),n:f.get('n').trim(),d:f.get('d')||(eo&&eo.d)||((mk0)=>mk0==key(new Date()).slice(0,7)?key(new Date()):mk0+'-01')(key(V).slice(0,7))};if(nmv){if(eo&&!eo.cn&&eo.t==T&&C[eo.c]&&C[eo.c][1]==nmv)it.c=eo.c;else it.cn=nmv;bump(T,nmv,it.a)}if(T=='out'&&PP)it.p=PP;it.w=WM()[WS]&&!WM()[WS].h?WS:(S.wal.find(w=>!w.h)||{id:'cash'}).id;if(eo&&eo.tid)it.tid=eo.tid;if(E!=null&&S.fin[E])S.fin[E]=it;else S.fin.push(it);E=null;save();render()});
+const eo=E!=null?S.fin[E]:null,nmv=cname(f.get('c')),it={t:T,c:T=='in'?'oi':'o',a:+f.get('a'),n:f.get('n').trim(),d:f.get('d')||(eo&&eo.d)||((mk0)=>mk0==key(new Date()).slice(0,7)?key(new Date()):mk0+'-01')(key(V).slice(0,7))};if(nmv){if(eo&&!eo.cn&&eo.t==T&&C[eo.c]&&C[eo.c][1]==nmv)it.c=eo.c;else it.cn=nmv;bump(T,nmv,it.a)}if(T=='out'&&PP)it.p=PP;it.w=WM()[WS]&&!WM()[WS].h?WS:(S.wal.find(w=>!w.h)||{id:'cash'}).id;if(eo&&eo.tid)it.tid=eo.tid;if(E!=null&&S.fin[E])S.fin[E]=it;else S.fin.push(it);E=null;save();render()});
 $.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;SC=b.dataset.sc;if(SC=='c'&&!CF){CF=key(V).slice(0,7)+'-01';CT=key(new Date(V.getFullYear(),V.getMonth()+1,0))}saveUi();list()});
 $.addEventListener('change',e=>{if(e.target.id=='sf'||e.target.id=='st'){if(e.target.id=='sf')CF=e.target.value;else CT=e.target.value;saveUi();list()}});
 $.addEventListener('input',e=>{if(e.target.id=='q'){Q=e.target.value;list()}if(e.target.name=='c')sg()});
