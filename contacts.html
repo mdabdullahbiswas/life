@@ -20,7 +20,7 @@ main{max-width:780px;margin:0 auto;padding:18px 16px 110px}h1{font-family:"Noto 
 .badge{display:inline-flex;gap:4px;align-items:center;margin-left:8px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff;background:var(--ok)}
 .sec{margin-top:14px;border-top:1px solid var(--b);padding-top:10px}.sec h3{margin:0 0 8px;font-size:15px;color:var(--p)}
 .kv{display:flex;gap:8px;align-items:flex-start;padding:5px 0}.kv .k{flex:0 0 42%;color:var(--m);font-size:14px}.kv .v{flex:1;font-weight:600;word-break:break-word}
-.cp{flex:0 0 auto;border:1px solid var(--b);background:none;color:var(--p);border-radius:999px;padding:3px 11px;font:700 12px "Hind Siliguri",sans-serif;cursor:pointer}
+.logo{display:inline-flex;align-items:center;gap:6px;font-weight:700}.logo i{font-style:normal;color:#fff;border-radius:7px;padding:2px 8px;font-size:12px}.cp{flex:0 0 auto;border:1px solid var(--b);background:none;color:var(--p);border-radius:999px;padding:3px 11px;font:700 12px "Hind Siliguri",sans-serif;cursor:pointer}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.acts a,.acts button{padding:8px 14px;border-radius:999px;border:1px solid var(--b);background:none;color:var(--p);font:700 13.5px "Hind Siliguri",sans-serif;text-decoration:none;cursor:pointer}
 .empty{text-align:center;color:var(--m);padding:44px 16px}
 form h3{margin:18px 0 8px;color:var(--p);font-size:16px}form .f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -44,7 +44,7 @@ const SEC=[
 ];
 const EDU=[['jsc','JSC'],['ssc','SSC'],['hsc','HSC'],['degree','স্নাতক']];
 const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয় (বাংলা)'],['boardEn','Board / University (English)'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ (বাংলা)'],['instEn','Institute / Department (English)']];
-let Q='',E=null,OPEN={};
+let Q='',E=null,OPEN={};const LOGO={bkash:['bKash','#E2136E'],nagad:['Nagad','#F6921E'],rocket:['Rocket','#8C3494'],upay:['Upay','#00A651']};const lab=(k,l)=>LOGO[k]?'<span class="logo"><i style="background:'+LOGO[k][1]+'">'+LOGO[k][0]+'</i></span>':l;
 function eduOf(x,k){return (x.edu&&x.edu[k])||{}}
 function verified(x){return EDU.some(([k])=>eduOf(x,k).verified)}
 function render(){
@@ -66,10 +66,10 @@ function render(){
   h+='<div class="card"><div class="row"><div class="av">'+ex(Array.from(x.name||'?')[0])+'</div><div style="flex:1;min-width:0"><div class="nm">'+ex(x.name)+(verified(x)?'<span class="badge">✓ যাচাই করা</span>':'')+'</div><div class="sub">'+ex(x.nameEn||'')+(x.phone?' · '+ex(x.phone):'')+'</div></div><button class="cp" data-open="'+x.id+'">'+(open?'বন্ধ':'সব তথ্য')+'</button></div>';
   if(open){
    SEC.forEach(([t,fs])=>{const rows=fs.filter(([k])=>x[k]);if(!rows.length)return;
-    h+='<div class="sec"><h3>'+t+'</h3>'+rows.map(([k,l])=>'<div class="kv"><span class="k">'+l+'</span><span class="v">'+ex(x[k])+'</span><button class="cp" data-copy="'+ex(x[k])+'">কপি</button></div>').join('')+'</div>'});
+    h+='<div class="sec"><h3>'+t+'</h3>'+rows.map(([k,l])=>'<div class="kv"><span class="k">'+lab(k,l)+'</span><span class="v">'+ex(x[k])+'</span><button class="cp" data-copy="'+ex(x[k])+'">কপি</button></div>').join('')+'</div>'});
    EDU.forEach(([k,t])=>{const e=eduOf(x,k),rows=EF.filter(([f])=>e[f]);if(!rows.length)return;
     h+='<div class="sec"><h3>'+t+(e.verified?'<span class="badge">✓ যাচাই করা</span>':'')+'</h3>'
-    +rows.map(([f,l])=>'<div class="kv"><span class="k">'+l+'</span><span class="v">'+ex(e[f])+'</span><button class="cp" data-copy="'+ex(e[f])+'">কপি</button></div>').join('')
+    +rows.map(([f,l])=>'<div class="kv"><span class="k">'+lab(k,l)+'</span><span class="v">'+ex(e[f])+'</span><button class="cp" data-copy="'+ex(e[f])+'">কপি</button></div>').join('')
     +'<div class="acts"><a target="_blank" href="https://www.educationboardresults.gov.bd/">বোর্ডের সাইটে যাচাই করুন</a>'
     +(e.verified?'':'<button data-verify="'+x.id+':'+k+'">যাচাই হয়েছে ✓</button>')+'</div></div>'});
    if(x.note)h+='<div class="sec"><h3>অন্যান্য নোট</h3><div class="kv"><span class="v" style="white-space:pre-wrap">'+ex(x.note)+'</span><button class="cp" data-copy="'+ex(x.note)+'">কপি</button></div></div>';
