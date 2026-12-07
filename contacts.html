@@ -37,12 +37,12 @@ const ex=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 const SEC=[
  ['ব্যক্তিগত তথ্য',[['name','নাম (বাংলা)'],['nameEn','Name (English)'],['nick','ডাক নাম (বাংলা)'],['nickEn','Nickname (English)'],['gender','লিঙ্গ (বাংলা)'],['genderEn','Gender (English)'],['dob','জন্ম তারিখ'],['nid','NID নম্বর'],['birthReg','জন্ম নিবন্ধন'],['blood','রক্তের গ্রুপ'],['birthPlace','জন্ম স্থান (বাংলা)'],['birthPlaceEn','Birth Place (English)'],['nationality','জাতীয়তা (বাংলা)'],['nationalityEn','Nationality (English)'],['religion','ধর্ম (বাংলা)'],['religionEn','Religion (English)'],['marital','বৈবাহিক অবস্থা (বাংলা)'],['maritalEn','Marital Status (English)'],['job','পেশা (বাংলা)'],['jobEn','Occupation (English)']]],
  ['পরিবার',[['father','বাবার নাম (বাংলা)'],['fatherEn',"Father's Name"],['fatherPhone','বাবার মোবাইল'],['mother','মায়ের নাম (বাংলা)'],['motherEn',"Mother's Name"],['motherPhone','মায়ের মোবাইল']]],
- ['যোগাযোগ',[['phone','মোবাইল'],['email','ইমেইল'],['facebook','ফেসবুক']]],
+ ['যোগাযোগ',[['phone','মোবাইল'],['altPhone','বিকল্প মোবাইল'],['emergency','জরুরি যোগাযোগ'],['email','ইমেইল'],['email2','ইমেইল ২'],['facebook','ফেসবুক']]],
  ['স্থায়ী ঠিকানা',[['vVillage','গ্রাম (বাংলা)'],['vVillageEn','Village (English)'],['vPost','ডাকঘর (বাংলা)'],['vPostEn','Post Office (English)'],['vThana','উপজেলা / থানা (বাংলা)'],['vThanaEn','Upazila / Thana (English)'],['vDistrict','জেলা (বাংলা)'],['vDistrictEn','District (English)'],['addr','পূর্ণ স্থায়ী ঠিকানা (বাংলা)'],['addrEn','Full Permanent Address (English)']]],
  ['বর্তমান ঠিকানা',[['nowHouse','বাসার নাম ও নং (বাংলা)'],['nowHouseEn','House Name & No (English)'],['nowRoad','রোড নং (বাংলা)'],['nowRoadEn','Road No (English)'],['nowArea','এলাকা (বাংলা)'],['nowAreaEn','Area (English)'],['nowThana','থানা (বাংলা)'],['nowThanaEn','Thana (English)'],['nowDistrict','জেলা (বাংলা)'],['nowDistrictEn','District (English)'],['addrNow','পূর্ণ বর্তমান ঠিকানা (বাংলা)'],['addrNowEn','Full Present Address (English)']]],
- ['মোবাইল ব্যাংকিং',[['bkash','bKash'],['nagad','Nagad'],['rocket','Rocket'],['upay','Upay']]]
+ ['মোবাইল ব্যাংকিং',[['bkash','bKash'],['bkashOwner','bKash মালিক'],['nagad','Nagad'],['nagadOwner','Nagad মালিক'],['rocket','Rocket'],['rocketOwner','Rocket মালিক'],['upay','Upay'],['upayOwner','Upay মালিক']]]
 ];
-const EDU=[['jsc','JSC'],['ssc','SSC'],['hsc','HSC'],['degree','স্নাতক']];
+const EDU=[['psc','PSC'],['jsc','JSC'],['ssc','SSC'],['hsc','HSC'],['degree','স্নাতক']];
 const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয় (বাংলা)'],['boardEn','Board / University (English)'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ (বাংলা)'],['instEn','Institute / Department (English)']];
 let Q='',E=null,OPEN={};const LOGO={bkash:['bKash','#E2136E'],nagad:['Nagad','#F6921E'],rocket:['Rocket','#8C3494'],upay:['Upay','#00A651']};const lab=(k,l)=>LOGO[k]?'<span class="logo"><i style="background:'+LOGO[k][1]+'">'+LOGO[k][0]+'</i></span>':l;
 function eduOf(x,k){return (x.edu&&x.edu[k])||{}}
