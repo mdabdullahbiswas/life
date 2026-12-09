@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>নামাজ · Hayat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet"></noscript>
 <style>
 /* প্যালেট: সোনালি মূল রঙ (#B8892B → #E2C275, ডার্কে #E0B84F → #F2D88A) · ব্রোঞ্জ #8A6420 · এসপ্রেসো #2B2118 · ক্রিম #FBF7EE · উষ্ণ কালো #0C0A07 */
 :root{--a:#B8892B;--a2:#E2C275;--g:#8A6420;--p:#7A5614;--on:#1F1608;--bb:var(--t);--bt:var(--a2);--bd:var(--a);--bg:#FBF7EE;--c:rgba(255,252,244,.8);--t:#2B2118;--m:#7A6A55;--b:rgba(120,90,30,.15);--cb:rgba(184,137,43,.42);--sh:rgba(184,137,43,.38);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -637,6 +637,34 @@ main .grid>.card .sr>*{min-width:0}
  .merged .ftiles .ft{margin-left:0;text-align:left}
 }
 @media(max-width:480px){.card.merged .orb{top:50px}.merged .hrow{gap:10px}.merged .hfaraz{margin-top:13px;padding-top:12px}}
+
+/* মার্জড কার্ড: আরও কালারফুল + ডিজিটাল ঘড়ির কাউন্টডাউন */
+.card.merged{background:radial-gradient(80% 160% at 95% -20%,color-mix(in srgb,var(--pk2) 55%,transparent),transparent 60%),radial-gradient(70% 140% at 0% 115%,color-mix(in srgb,var(--pk) 38%,transparent),transparent 65%),radial-gradient(55% 110% at 55% 120%,rgba(255,190,70,.28),transparent 70%),linear-gradient(125deg,color-mix(in srgb,var(--pk) 26%,var(--c)),var(--c) 58%,color-mix(in srgb,var(--pk2) 22%,var(--c)));border-color:color-mix(in srgb,var(--pk) 65%,transparent);box-shadow:0 30px 60px -28px var(--pk),0 10px 28px -18px var(--pk2),inset 0 1px 0 rgba(255,255,255,.6)}
+.card.merged::after{height:4px;background:linear-gradient(90deg,#4F73F0,#DB9A12,#E8782B,#D8456B,#6A4FD0)}
+.merged .hl{overflow:hidden}.merged .hdate{display:inline-block;max-width:100%;padding:3px 10px;border-radius:99px;font-weight:600;color:color-mix(in srgb,var(--pk) 78%,var(--t));background:linear-gradient(90deg,color-mix(in srgb,var(--pk) 18%,transparent),color-mix(in srgb,var(--pk2) 14%,transparent));border:1px solid color-mix(in srgb,var(--pk) 38%,transparent)}
+:root[data-d="1"] .merged .hdate{color:var(--pk2)}
+.merged .hd{background:linear-gradient(95deg,var(--t) 25%,var(--pk) 75%,var(--pk2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.merged .hpill{background:linear-gradient(135deg,var(--pk),var(--pk2));box-shadow:0 8px 18px -8px var(--pk),inset 0 1px 0 rgba(255,255,255,.45)}
+.merged .hn{padding:9px 16px 8px;border-radius:16px;background:linear-gradient(160deg,#232946,#0d1024 55%,#191233);border:1px solid color-mix(in srgb,var(--pk2) 65%,transparent);box-shadow:inset 0 2px 14px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.14),0 14px 28px -16px var(--pk)}
+.merged .hn b{position:relative;display:block;font-family:"Share Tech Mono",ui-monospace,monospace;font-weight:400;font-size:clamp(30px,5.2vw,46px);letter-spacing:.04em;line-height:1.1;color:#aef3ff;background:none;-webkit-background-clip:initial;filter:none;text-shadow:0 0 6px color-mix(in srgb,var(--pk2) 85%,transparent),0 0 20px var(--pk),0 0 42px color-mix(in srgb,var(--pk) 65%,transparent)}
+.merged .hn b::before{content:"88:88:88";position:absolute;left:50%;top:0;transform:translateX(-50%);color:rgba(174,243,255,.10);text-shadow:none;pointer-events:none}
+.merged .hn b .cln{font-style:normal;animation:clnb 1s steps(1) infinite}
+@keyframes clnb{0%,55%{opacity:1}56%,100%{opacity:.18}}
+@media(prefers-reduced-motion:reduce){.merged .hn b .cln{animation:none}}
+.merged .hn .m{color:#cfd6ff;font-weight:600;letter-spacing:.02em}
+.merged .hfaraz::before{height:2px;background:linear-gradient(90deg,transparent,#4F73F0 12%,#DB9A12 32%,#E8782B 50%,#D8456B 68%,#6A4FD0 88%,transparent);opacity:.75}
+.merged .hfaraz>h2 .pill{background:linear-gradient(135deg,var(--pk),var(--pk2));color:#fff;border-color:transparent;box-shadow:0 6px 14px -8px var(--pk)}
+.merged .ftiles{gap:6px}
+.merged .ftiles>.sr{border-radius:14px;border:1px solid color-mix(in srgb,var(--pk) 48%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--pk) 20%,var(--c)),color-mix(in srgb,var(--pk2) 10%,var(--c)));box-shadow:inset 0 3px 0 var(--pk),0 8px 18px -16px var(--pk)}
+.merged .ftiles>.sr .fn{color:color-mix(in srgb,var(--pk) 72%,var(--t))}
+:root[data-d="1"] .merged .ftiles>.sr .fn{color:var(--pk2)}
+.merged .ftiles>.sr.on{background:linear-gradient(135deg,var(--pk),var(--pk2));border-color:transparent;color:#fff;box-shadow:0 14px 28px -14px var(--pk),inset 0 1px 0 rgba(255,255,255,.45)}
+.merged .ftiles>.sr.on .fn,.merged .ftiles>.sr.on .ft{color:#fff}
+.merged .ftiles>.sr.dn{background:linear-gradient(135deg,rgba(31,157,107,.24),color-mix(in srgb,var(--pk2) 10%,var(--c)));border-color:rgba(31,157,107,.55);box-shadow:inset 0 3px 0 #1f9d6b}
+.merged .ftiles>.sr.past{opacity:.68}
+@media(max-width:699px){.merged .ftiles>.sr{padding:8px 10px}}
+@media(max-width:480px){.merged .hn{padding:7px 11px 6px;border-radius:13px}.merged .hn b{font-size:27px}.merged .hn .m{font-size:11px}}
+@media(max-width:350px){.merged .hn b{font-size:23px}.merged .hn{padding:6px 9px 5px}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -716,7 +744,8 @@ const LRN=[
 {ic:'🕌',t:'জুম্মার নামাজ',s:'২ রাকাত ফরজ · জামাত ও খুতবাসহ · যোহরের ওয়াক্তে',b:[['r',[['আগের সুন্নত',4,'m','মুয়াক্কাদা'],['ফরজ',2,'f',''],['পরের সুন্নত',4,'m','মুয়াক্কাদা'],['পরের সুন্নত',2,'m','মুয়াক্কাদা'],['নফল',2,'s','']]],['x',[['সময়','যোহরের ওয়াক্তে — সূর্য ঢলে পড়ার (জাওয়ালের) পর থেকে আসরের ওয়াক্ত শুরুর আগ পর্যন্ত'],['ফরজ','২ রাকাত, ইমামের খুতবা শোনার পর জামাতের সাথে']]],['n','কার ওপর ফরজ','প্রাপ্তবয়স্ক, সুস্থ ও মুকিম (সফরে নেই এমন) মুসলিম পুরুষের ওপর জুম্মা ফরজ। জুম্মার জন্য জামাত ও খুতবা শর্ত, তাই এটি একা পড়া যায় না।'],['n','আজানের পর','জুম্মার আজান হলে কেনাবেচাসহ সব দুনিয়াবি কাজ রেখে মসজিদের পথে রওনা দিতে হয় (সূরা জুমুআ: ৯)। খুতবা চলাকালে কথা বলা ও অন্য নামাজ পড়া নিষেধ।'],['n','জুম্মা ছুটে গেলে','জুম্মার কাযা হয় না। জামাত না পেলে বা কোনো কারণে জুম্মা পড়তে না পারলে সেদিন ৪ রাকাত যোহর আদায় করতে হয়।'],['n','সুন্নত আমল','শুক্রবারে গোসল করা, পরিচ্ছন্ন পোশাক পরা, সুগন্ধি লাগানো, আগেভাগে মসজিদে যাওয়া এবং সূরা কাহফ তিলাওয়াত করা মুস্তাহাব।']]}
 ];
 const mr=(p,c,txt,lb)=>`<div class="mr"><div class="mrw"><svg viewBox="0 0 80 80"><circle class="t" cx="40" cy="40" r="34"/><circle class="p" cx="40" cy="40" r="34" style="stroke:${c}" stroke-dasharray="${RG}" stroke-dashoffset="${RG*(1-Math.min(1,p))}"/></svg><b>${txt}</b></div><span>${lb}</span></div>`;
-const cdf=ms=>{const q=Math.max(0,Math.ceil(ms/1000)),p=n=>String(n).padStart(2,'0');return bn(p(Math.floor(q/3600))+':'+p(Math.floor(q%3600/60))+':'+p(q%60))};
+const cdfh=ms=>cdf(ms).replace(/:/g,'<i class="cln">:</i>');
+const cdf=ms=>{const q=Math.max(0,Math.ceil(ms/1000)),p=n=>String(n).padStart(2,'0');return p(Math.floor(q/3600))+':'+p(Math.floor(q%3600/60))+':'+p(q%60)};
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function calc(d){const r=Math.PI/180,lat=23.8103*r,lon=90.4125,N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
 const B=360/365*(N-81)*r,E=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=23.45*Math.sin(B)*r;
@@ -764,7 +793,7 @@ const frow=(x,i)=>{const{w,r,past}=x,dn=!!pd['f'+i],j=effJ(i,now);return `<div c
 const ni=FW.findIndex(w=>w[0]==nxt.n),ci=curW?FW.findIndex(w=>w[0]==curW.w[0]):ni;
 const endTs=curW?bt+Math.round(curW.r.end*36e5):0;
 const hst=curW?curW.w[0]+' চলছে':'পরবর্তী · '+nxt.n,hcd=curW?endTs:nxt.t,hlab=curW?'ওয়াক্ত শেষ হতে বাকি':'শুরু হতে বাকি';
-const hero=`<section class="card hero wide t-f merged" style="${pk(ci)}"><i class="stars" aria-hidden="true"></i><i class="orb${sky.m?' mn':''}" style="--ox:${sky.x.toFixed(1)};--oy:${sky.y.toFixed(1)}" aria-hidden="true"></i><div class="hrow"><div class="hl"><div class="m hdate">${bn(now.getDate())} ${MON[now.getMonth()]}${hj?' · '+hj.replace(',','').split(' ').slice(0,3).join(' '):''}</div><div class="hd">${WFD[now.getDay()]}<span class="hpill">${hst}</span>${stk?`<span class="hpill stk">🔥 ${bn(stk)} দিন</span>`:''}</div></div><div class="hn"><b id="nx" data-cd="${hcd}">${cdf(hcd-now.getTime())}</b><span class="m">${hlab}</span></div></div><div class="hfaraz"><h2>ফরজ নামাজ <span class="pill">${bn(fd)}/${bn(5)}</span></h2><div class="ftiles">${fs.map(frow).join('')}</div></div></section>`;
+const hero=`<section class="card hero wide t-f merged" style="${pk(ci)}"><i class="stars" aria-hidden="true"></i><i class="orb${sky.m?' mn':''}" style="--ox:${sky.x.toFixed(1)};--oy:${sky.y.toFixed(1)}" aria-hidden="true"></i><div class="hrow"><div class="hl"><div class="m hdate">${bn(now.getDate())} ${MON[now.getMonth()]}${hj?' · '+hj.replace(',','').split(' ').slice(0,3).join(' '):''}</div><div class="hd">${WFD[now.getDay()]}<span class="hpill">${hst}</span>${stk?`<span class="hpill stk">🔥 ${bn(stk)} দিন</span>`:''}</div></div><div class="hn"><b id="nx" data-cd="${hcd}">${cdfh(hcd-now.getTime())}</b><span class="m">${hlab}</span></div></div><div class="hfaraz"><h2>ফরজ নামাজ <span class="pill">${bn(fd)}/${bn(5)}</span></h2><div class="ftiles">${fs.map(frow).join('')}</div></div></section>`;
 const pTot=5+nf.length,pDone=fd+nd,pPct=Math.round(pDone/pTot*100);
 const prem=`<section class="card wide prem"><h2>আজকের অগ্রগতি <span class="pill">${bn(pPct)}%</span></h2><div class="pm"><div class="pmr">${mr(fd/5,'var(--a)',bn(fd)+'/'+bn(5),'ফরজ')}${mr(nd/nf.length,'#1f9d6b',bn(nd)+'/'+bn(nf.length),'নফল')}</div><div class="pms"><div class="pmt"><span>মোট আমল</span><b>${bn(pDone)}<small>/${bn(pTot)}</small></b></div><div class="pmb"><i style="width:${pPct}%"></i></div><div class="pmc">${FW.map((w,i)=>`<span class="pc ${pd['f'+i]?'on':''}" style="${pk(i)}">${w[0]}</span>`).join('')}</div>${stk?`<div class="pmk">🔥 ${bn(stk)} দিন টানা সব ওয়াক্ত</div>`:''}</div></div></section>`;
 const ts=S.ts,eh=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
@@ -827,7 +856,7 @@ document.addEventListener('click',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if
  if(a=='qz'){QZO=QZO?0:1;qzArm()}
  if(a=='qd'){qzArm();const k=t.dataset.k;const o=S.pr[k]=S.pr[k]||{};o['f'+i]=true;o['q'+i]=true}
  save();render()});
-setInterval(()=>{const els=document.querySelectorAll('#app [data-cd]');for(const el of els){const ms=+el.dataset.cd-Date.now();if(ms<=0){lastR='';render();return}el.textContent=cdf(ms)}},1000);
+setInterval(()=>{const els=document.querySelectorAll('#app [data-cd]');for(const el of els){const ms=+el.dataset.cd-Date.now();if(ms<=0){lastR='';render();return}el.innerHTML=cdfh(ms)}},1000);
 
 /* রিমাইন্ডার ইঞ্জিন */
 const lt=document.createElement('div');lt.id='lt';lt.addEventListener('click',()=>lt.classList.remove('on'));document.body.appendChild(lt);
