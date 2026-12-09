@@ -555,7 +555,7 @@ main .grid>.card{padding:15px 16px!important;border-radius:20px}
 @media(max-width:699px){main{padding:12px 12px 96px}main .grid>.card{padding:14px!important}.hero{padding:16px!important}.prem .mrw{width:80px;height:80px}.pm{gap:14px}}
 @media(max-width:380px){.hw span{padding:4px 9px;font-size:12px}}
 .qz h2{margin-bottom:0}.qz .qzb{margin-top:10px}.qz .qzt{margin-left:auto}
-.fx h2{margin-bottom:0}.fx .fxb{margin-top:10px}.fx .fxt{margin-left:auto}
+.fx .sr{flex-wrap:nowrap;align-items:center}.fx .sr>span:last-child{white-space:nowrap;margin-left:auto}
 .spt.xh button{margin-left:auto}
 .qrn .qhero{display:flex;align-items:center;gap:14px}
 .qrn .qring{position:relative;width:104px;height:104px;flex:none}
@@ -571,6 +571,24 @@ main .grid>.card{padding:15px 16px!important;border-radius:20px}
 .qrn .qstats .qbx b{font-size:23px}
 .qrn .qnext{margin-top:9px;padding:7px 11px;border-radius:11px;font-size:12.5px;font-weight:600;color:var(--m);background:color-mix(in srgb,var(--k) 10%,transparent);border:1px solid color-mix(in srgb,var(--k) 28%,transparent)}
 @media(max-width:380px){.qrn .qring{width:88px;height:88px}}
+
+/* hero + ফরজ: তথ্য এক জায়গায়, এক লাইনে */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+.hero .hl{min-width:0;position:relative;z-index:1}
+.hero .hdate{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.hero .hd{display:flex;align-items:center;gap:9px;white-space:nowrap;margin:3px 0 0;font-size:clamp(25px,4vw,36px)}
+.hero .hpill{font-family:inherit;font-size:12px;font-weight:700;line-height:1;padding:6px 11px;border-radius:99px;color:#fff;background:linear-gradient(135deg,var(--pk),var(--pk2));box-shadow:0 6px 14px -8px var(--pk)}
+.hero .hpill.stk{background:color-mix(in srgb,var(--pk) 14%,transparent);color:var(--t);border:1px solid color-mix(in srgb,var(--pk) 40%,transparent);box-shadow:none}
+.hero .hn{flex:none;text-align:right;align-items:flex-end;gap:1px;margin:0;position:relative;z-index:1}
+.hero .hn b{font-size:clamp(27px,5vw,42px);line-height:1.15;white-space:nowrap}
+.hero .hn .m{white-space:nowrap;font-size:12px}
+.t-f .sr{flex-wrap:nowrap;align-items:center;gap:8px;padding:8px 9px}
+.t-f .fn{white-space:nowrap;font-weight:600}
+.t-f .ft{margin-left:auto;white-space:nowrap;text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums}
+.t-f .sr.past{opacity:.52}
+.t-f .sr.dn .ft{color:#1f9d6b;font-weight:700}
+@media(max-width:480px){.hero{gap:10px;padding:15px 16px!important}.hero .hd{font-size:23px;gap:7px}.hero .hpill{font-size:11px;padding:5px 8px}.hero .hn b{font-size:25px}.hero .hdate{font-size:11.5px}.t-f .ft{font-size:11.5px}.t-f .sr{padding:7px 7px}}
+@media(max-width:350px){.hero .hpill.stk{display:none}.hero .hd{font-size:21px}.hero .hn b{font-size:22px}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -659,13 +677,14 @@ const ha=a=>Math.acos((Math.sin(a*r)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)
 const asr=Math.atan(1/(2+Math.tan(Math.abs(lat-dec))))/r;
 return{fajr:noon-ha(-18),sunrise:noon-ha(-.833),noon,asr:noon+ha(asr),maghrib:noon+ha(-.833),isha:noon+ha(-18)}}
 const T=h=>{h=((h%24)+24)%24;let m=Math.round(h*60),H=Math.floor(m/60)%24,M=m%60,p=H<12?'ভোর':H<15?'দুপুর':H<17?'বিকাল':H<19?'সন্ধ্যা':'রাত';if(H<4)p='রাত';else if(H<6)p='ভোর';else if(H<12)p='সকাল';return p+' '+bn((H%12||12)+':'+String(M).padStart(2,'0'))};
+const Ts=h=>{h=((h%24)+24)%24;const m=Math.round(h*60),H=Math.floor(m/60)%24;return bn((H%12||12)+':'+String(m%60).padStart(2,'0'))};
 const dur=h=>{const m=Math.max(1,Math.round(h*60)),H=Math.floor(m/60),M=m%60;return (H?bn(H)+' ঘণ্টা ':'')+(M||!H?bn(M)+' মিনিট':'')};
 function skyOf(c,cur){const f=c.fajr,sr=c.sunrise,n=c.noon,mg=c.maghrib,is=c.isha;let nm;
 if(cur>=f-.3&&cur<sr+.3)nm='dawn';else if(cur>=sr+.3&&cur<n-1.5)nm='morning';else if(cur>=n-1.5&&cur<n+1.5)nm='noon';else if(cur>=n+1.5&&cur<mg-1)nm='after';else if(cur>=mg-1&&cur<mg+.5)nm='sunset';else if(cur>=mg+.5&&cur<is)nm='dusk';else nm='night';
 const day=cur>=sr-.2&&cur<mg+.2;let p;
 if(day)p=(cur-sr)/(mg-sr);else{const c2=cur<sr?cur+24:cur;p=(c2-mg)/(sr+24-mg)}
 p=Math.min(1,Math.max(0,p));return{n:nm,m:!day,x:54+p*34,y:66-Math.sin(Math.PI*p)*46}}
-let QZO=0,QZT,XNO=0,XNT,FZO=0,FZT;function fzArm(){clearTimeout(FZT);if(FZO)FZT=setTimeout(()=>{if(typing()){fzArm();return}FZO=0;render()},180000)}function xnArm(){clearTimeout(XNT);if(XNO)XNT=setTimeout(()=>{if(typing()){xnArm();return}XNO=0;render()},180000)}function qzArm(){clearTimeout(QZT);if(QZO)QZT=setTimeout(()=>{if(typing()){qzArm();return}QZO=0;render()},180000)}
+let QZO=0,QZT,XNO=0,XNT;function xnArm(){clearTimeout(XNT);if(XNO)XNT=setTimeout(()=>{if(typing()){xnArm();return}XNO=0;render()},180000)}function qzArm(){clearTimeout(QZT);if(QZO)QZT=setTimeout(()=>{if(typing()){qzArm();return}QZO=0;render()},180000)}
 function masonry(){document.querySelectorAll('.grid>.card').forEach(c=>{const h=c.getBoundingClientRect().height;c.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+12)/4))})}
 let mzT;addEventListener('resize',()=>{clearTimeout(mzT);mzT=setTimeout(masonry,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>masonry());
 function render(){const now=new Date(),K=key(now),c=calc(now),cur=now.getHours()+now.getMinutes()/60,night=c.fajr+24-c.maghrib,pd=S.pr[K]||{};
@@ -693,13 +712,11 @@ const xsec=`<div class="spt xh"><span>আরও নফল নামাজ</span>
 const xr=(i,t,d)=>`<div class="sr" data-sh="${i}" role="button" tabindex="0"><span>${t}</span><span>${d}</span></div>`;
 const extra=`<div class="spt">আরও জানুন</div>${xr(0,'নফল নামাজের ফজিলত','ফজিলত ও গুরুত্ব')}${xr(3,'সালাতুত তওবা','২ রাকাত · গুনাহের পর')}`;
 let hj='';try{hj=new Intl.DateTimeFormat('bn-BD-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(now)}catch(e){}
-const frow=(x,i)=>{const{w,r,past}=x,dn=!!pd['f'+i];return `<div class="sr pr ${r.on?'on':''}" style="${pk(i)}" data-sh="${i==1&&now.getDay()==5?10:5+i}" role="button" tabindex="0"><span><input type="checkbox" class="chk" data-i="f${i}" ${dn?'checked':''} aria-label="${w[0]}">${w[0]}</span><span>${[T(w[1])+' – '+T(w[2]),dn?(pd['q'+i]?'কাযা আদায় ✓':'আদায় হয়েছে ✓'):r.on?'চলছে':past?'ওয়াক্ত শেষ':'',jj(i).replace(/^ · /,'')].filter(Boolean).join(' · ')}</span></div>`};
+const frow=(x,i)=>{const{w,r,past}=x,dn=!!pd['f'+i],j=effJ(i,now);return `<div class="sr pr ${r.on?'on':''} ${past&&!dn?'past':''} ${dn?'dn':''}" style="${pk(i)}" data-sh="${i==1&&now.getDay()==5?10:5+i}" role="button" tabindex="0" title="${w[0]} · ${T(w[1])} – ${T(w[2])}${j!=null?' · জামাত '+T(j):''}"><span class="fn"><input type="checkbox" class="chk" data-i="f${i}" ${dn?'checked':''} aria-label="${w[0]}">${w[0]}</span><span class="ft">${Ts(w[1])}–${Ts(w[2])}${j!=null?' · জামাত '+Ts(j):''}${dn?' ✓':''}</span></div>`};
 const ni=FW.findIndex(w=>w[0]==nxt.n),ci=curW?FW.findIndex(w=>w[0]==curW.w[0]):ni;
-const jx=curW?ci:ni;let jh=effJ(jx,now),jt=jh==null?null:bt+Math.round(jh*60)*6e4;if(jt!=null&&jt<=now.getTime()&&!curW)jt+=864e5;
-const nj=jt!=null&&jt>now.getTime()?`<div class="m" style="margin-top:6px">${FW[jx][0]} জামাত · ${T(jh)} · <b id="nj" data-cd="${jt}" style="font-family:inherit">${cdf(jt-now.getTime())}</b> বাকি</div>`:'';
 const endTs=curW?bt+Math.round(curW.r.end*36e5):0;
-const hnb=curW?`<div class="hn"><span class="m">এখন চলছে · ${curW.w[0]} · ওয়াক্ত শেষ হতে বাকি</span><b id="nx" data-cd="${endTs}">${cdf(endTs-now.getTime())}</b></div>${nj}`:`<div class="hn"><span class="m">পরবর্তী ওয়াক্ত · ${nxt.n}</span><b id="nx" data-cd="${nxt.t}">${cdf(nxt.t-now.getTime())}</b></div>${nj}`;
-const hero=`<section class="card hero wide" style="${pk(ni)}"><i class="stars" aria-hidden="true"></i><i class="orb${sky.m?' mn':''}" style="--ox:${sky.x.toFixed(1)};--oy:${sky.y.toFixed(1)}" aria-hidden="true"></i><div><div class="m">${bn(now.getDate())} ${MON[now.getMonth()]} ${bn(now.getFullYear())}${hj?' · '+hj+' (আনুমানিক)':''}</div><div class="hd">${WFD[now.getDay()]}</div>${hnb}<div class="hcs">${stk?`<span class="pill">🔥 ${bn(stk)} দিন সব ওয়াক্ত</span>`:''}</div><div class="hw">${fs.map((x,i)=>`<span class="${x.r.on?'on':''} ${pd['f'+i]?'dn':''}">${pd['f'+i]?'✓ ':''}${x.w[0]} <b>${T(x.w[1])}</b></span>`).join('')}</div></div></section>`;
+const hst=curW?curW.w[0]+' চলছে':'পরবর্তী · '+nxt.n,hcd=curW?endTs:nxt.t,hlab=curW?'ওয়াক্ত শেষ হতে বাকি':'শুরু হতে বাকি';
+const hero=`<section class="card hero wide" style="${pk(ci)}"><i class="stars" aria-hidden="true"></i><i class="orb${sky.m?' mn':''}" style="--ox:${sky.x.toFixed(1)};--oy:${sky.y.toFixed(1)}" aria-hidden="true"></i><div class="hl"><div class="m hdate">${bn(now.getDate())} ${MON[now.getMonth()]}${hj?' · '+hj.replace(',','').split(' ').slice(0,3).join(' '):''}</div><div class="hd">${WFD[now.getDay()]}<span class="hpill">${hst}</span>${stk?`<span class="hpill stk">🔥 ${bn(stk)} দিন</span>`:''}</div></div><div class="hn"><b id="nx" data-cd="${hcd}">${cdf(hcd-now.getTime())}</b><span class="m">${hlab}</span></div></section>`;
 const pTot=5+nf.length,pDone=fd+nd,pPct=Math.round(pDone/pTot*100);
 const prem=`<section class="card wide prem"><h2>আজকের অগ্রগতি <span class="pill">${bn(pPct)}%</span></h2><div class="pm"><div class="pmr">${mr(fd/5,'var(--a)',bn(fd)+'/'+bn(5),'ফরজ')}${mr(nd/nf.length,'#1f9d6b',bn(nd)+'/'+bn(nf.length),'নফল')}</div><div class="pms"><div class="pmt"><span>মোট আমল</span><b>${bn(pDone)}<small>/${bn(pTot)}</small></b></div><div class="pmb"><i style="width:${pPct}%"></i></div><div class="pmc">${FW.map((w,i)=>`<span class="pc ${pd['f'+i]?'on':''}" style="${pk(i)}">${w[0]}</span>`).join('')}</div>${stk?`<div class="pmk">🔥 ${bn(stk)} দিন টানা সব ওয়াক্ত</div>`:''}</div></div></section>`;
 const fard=`<section class="card t-f"><h2>ফরজ নামাজ <span class="pill">${bn(fd)}/${bn(5)}</span></h2>${fs.map(frow).join('')}</section>`;
@@ -733,7 +750,7 @@ const jsum=[0,1,2,3,4].filter(i=>effJ(i,now)!=null).map(i=>`${FW[i][0]} ${T(effJ
 const loc=`<section class="card wide t-l"><h2>স্থানীয় সময় ও রিমাইন্ডার <span class="pill ${L.on?'':'bad'}">${L.on?'চালু':'বন্ধ'}</span></h2><div class="row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="chk" data-lc="on" ${L.on?'checked':''}>নামাজের রিমাইন্ডার চালু করুন</label><button class="g opt" data-a="lo">${L.open?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>লুকান':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>সেটিংস'}</button></div>${L.open?`<div class="row"><span class="m">নোটিফিকেশন অনুমতি: ${np=='granted'?'অনুমতি দেওয়া আছে ✓':np=='denied'?'বন্ধ আছে (ব্রাউজারের সেটিংসে গিয়ে চালু করুন)':np=='x'?'এই ব্রাউজারে নেই':'এখনও অনুমতি দেওয়া হয়নি'}</span><span class="lcs">${np=='default'?'<button class="g opt" data-a="ln">অনুমতি দিন</button>':''}<button class="g opt" data-a="lt">টেস্ট</button></span></div>${[0,1,2,3,4].map(lrow).join('')}<div class="row"><span class="m">সব ওয়াক্তে একই মিনিট</span><span class="lcs"><input type="number" inputmode="numeric" min="0" max="180" data-lc="dm" value="${L.dm}"><button class="g opt" data-a="la">সবগুলোতে বসান</button></span></div><div class="m" style="margin-top:8px">আপনার এলাকার মসজিদের সময় দিলে ওয়াক্ত শুরুর সময় ও তার হিসাব সেই অনুযায়ী মিলে যাবে; খালি রাখলে স্বয়ংক্রিয় সময়ই থাকবে। জামাতের সময় দিলে রিমাইন্ডার জামাতের আগে আসবে, না দিলে ওয়াক্ত শুরুর আগে। নামাজে টিক দিলে সেই ওয়াক্তের রিমাইন্ডার আর আসবে না। অ্যাপ খোলা থাকলে ঠিক সময়েই রিমাইন্ডার পাবেন। অ্যাপ বন্ধ থাকলে Android Chrome-এ ইনস্টল করা অ্যাপ ব্যাকগ্রাউন্ডে সময় দেখে নেওয়ার চেষ্টা করে — তাই সময় কিছুটা আগে-পিছে হতে পারে।</div>`:`<div class="m">${jsum?'জামাত: '+jsum:'নিজের এলাকার ওয়াক্ত ও জামাতের সময় যোগ করতে "সেটিংস" খুলুন'}</div>`}</section>`;
 $.innerHTML=`<header><div><h1>🕌 নামাজ</h1></div></header>
 <div class="grid">${hero}${fard}<section class="card t-n"><h2>নফল নামাজের সময় <span class="pill">${bn(nd)}/${bn(nf.length)}</span></h2>${nf.map((x,i)=>row(x,i)).join('')}${xsec}${extra}</section>${qrCard}
-<section class="card t-x fx"><h2>নিষিদ্ধ সময় <span class="pill">${bn(WS.filter(([w])=>w[3]=='f').length)}টি</span><button class="g opt fxt" data-a="fz" aria-expanded="${FZO?'true':'false'}">${FZO?'লুকান':'দেখুন'}</button></h2>${FZO?`<div class="fxb">${WS.filter(([w])=>w[3]=='f').map(x=>row(x)).join('')}<div class="nt">ঢাকার সময় অনুযায়ী (আনুমানিক)</div></div>`:''}</section>${tasbih}${autoQ}${loc}${prem}${week}</div>`;requestAnimationFrame(masonry)}
+<section class="card t-x fx"><h2>নিষিদ্ধ সময় <span class="pill">${bn(WS.filter(([w])=>w[3]=='f').length)}টি</span></h2>${WS.filter(([w])=>w[3]=='f').map(x=>row(x)).join('')}</section>${tasbih}${autoQ}${loc}${prem}${week}</div>`;requestAnimationFrame(masonry)}
 $.addEventListener('change',e=>{const t=e.target,k=t.dataset.lc;if(!k)return;const L=S.loc,i=+t.dataset.n,mn=v=>Math.max(0,Math.min(180,parseInt(v)||0));
  if(k=='on'){L.on=t.checked?1:0;if(L.on&&window.Notification&&Notification.permission=='default')try{Notification.requestPermission().then(()=>render())}catch(x){}}
  else if(k=='st'||k=='jm')L[k][i]=t.value;
@@ -745,7 +762,7 @@ $.addEventListener('change',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if(e.tar
 $.addEventListener('input',e=>{const t=e.target,id=t.id;if(id=='qrj')KQ.j=t.value;else if(id=='qrp')KQ.p=t.value;else if(id=='qrn')KQ.n=t.value;else if(id=='qrd')KQ.d=t.value;else return;if(KQ.bad){KQ.bad='';t.style.borderColor=''}});
 $.addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing)return;const id=e.target.id;if(id=='qrj'||id=='qrp'||id=='qrn'||id=='qrd'){e.preventDefault();kqAct(id=='qrj'?'kj':'ks');save();render()}});
 let lastR='';render();setInterval(()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();if(m!==lastR&&!typing()){lastR=m;render()}},5000);
-document.addEventListener('click',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if(XNO&&e.target.closest('.t-n'))xnArm();if(FZO&&e.target.closest('.fx'))fzArm();const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=+t.dataset.i,K=key(new Date()),ts=S.ts;
+document.addEventListener('click',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if(XNO&&e.target.closest('.t-n'))xnArm();const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=+t.dataset.i,K=key(new Date()),ts=S.ts;
  if(a[0]=='t'&&a.length==2&&'ta tz te td tx'.includes(a)){const gn=document.getElementById('tn'),gc=document.getElementById('tc'),gd=document.getElementById('td');if(gn)TD.n=gn.value;if(gc)TD.c=gc.value;if(gd&&gd.value)TD.d=gd.value;
   if(a=='tz'){TD.n=t.dataset.n}
   if(a=='ta'){const nm=(TD.n||'').trim(),c=Math.round(+TD.c),d=/^\d{4}-\d{2}-\d{2}$/.test(TD.d||'')&&TD.d<=K?TD.d:K;if(!nm||!(c>0)){const f=document.getElementById(nm?'tc':'tn');if(f){f.focus();f.style.borderColor='#D9606B'}return}
@@ -761,7 +778,6 @@ document.addEventListener('click',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if
  if(a=='la'){S.loc.rm=[0,1,2,3,4].map(()=>S.loc.dm);S.loc.lf={}}
  if(a=='xn'){XNO=XNO?0:1;xnArm()}
  if(a=='qz'){QZO=QZO?0:1;qzArm()}
- if(a=='fz'){FZO=FZO?0:1;fzArm()}
  if(a=='qd'){qzArm();const k=t.dataset.k;const o=S.pr[k]=S.pr[k]||{};o['f'+i]=true;o['q'+i]=true}
  save();render()});
 setInterval(()=>{const els=document.querySelectorAll('#app [data-cd]');for(const el of els){const ms=+el.dataset.cd-Date.now();if(ms<=0){lastR='';render();return}el.textContent=cdf(ms)}},1000);
