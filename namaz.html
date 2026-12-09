@@ -528,7 +528,7 @@ body::before{background:radial-gradient(60% 60% at 30% 30%,color-mix(in srgb,var
 /* ══ কমপ্যাক্ট প্রিমিয়াম: ফাঁকা জায়গা নেই ══ */
 main{padding:14px 16px 44px}
 header{padding-bottom:10px;margin-bottom:14px}
-main .grid{row-gap:0!important;column-gap:12px!important;grid-auto-rows:4px;grid-auto-flow:dense;align-items:start}
+main .grid{row-gap:0!important;column-gap:12px!important;grid-auto-rows:4px;grid-auto-flow:dense;align-items:start}@media(min-width:1024px){main .grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:auto;row-gap:20px!important;column-gap:20px!important}}
 main .grid>.card{padding:15px 16px!important;border-radius:20px}
 .card h2{margin-bottom:9px;font-size:16px}
 .sr{padding:7px 8px;gap:8px}
@@ -685,7 +685,7 @@ const day=cur>=sr-.2&&cur<mg+.2;let p;
 if(day)p=(cur-sr)/(mg-sr);else{const c2=cur<sr?cur+24:cur;p=(c2-mg)/(sr+24-mg)}
 p=Math.min(1,Math.max(0,p));return{n:nm,m:!day,x:54+p*34,y:66-Math.sin(Math.PI*p)*46}}
 let QZO=0,QZT,XNO=0,XNT;function xnArm(){clearTimeout(XNT);if(XNO)XNT=setTimeout(()=>{if(typing()){xnArm();return}XNO=0;render()},180000)}function qzArm(){clearTimeout(QZT);if(QZO)QZT=setTimeout(()=>{if(typing()){qzArm();return}QZO=0;render()},180000)}
-function masonry(){document.querySelectorAll('.grid>.card').forEach(c=>{const h=c.getBoundingClientRect().height;c.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+12)/4))})}
+function masonry(){if(innerWidth>=1024){document.querySelectorAll('.grid>.card').forEach(c=>c.style.gridRowEnd='');return}document.querySelectorAll('.grid>.card').forEach(c=>{const h=c.getBoundingClientRect().height;c.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+12)/4))})}
 let mzT;addEventListener('resize',()=>{clearTimeout(mzT);mzT=setTimeout(masonry,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>masonry());
 function render(){const now=new Date(),K=key(now),c=calc(now),cur=now.getHours()+now.getMinutes()/60,night=c.fajr+24-c.maghrib,pd=S.pr[K]||{};
 root.dataset.t=S.theme||0;root.dataset.d=S.dark||0;const sky=skyOf(c,cur);root.dataset.sky=sky.n;
@@ -750,7 +750,7 @@ const jsum=[0,1,2,3,4].filter(i=>effJ(i,now)!=null).map(i=>`${FW[i][0]} ${T(effJ
 const loc=`<section class="card wide t-l"><h2>স্থানীয় সময় ও রিমাইন্ডার <span class="pill ${L.on?'':'bad'}">${L.on?'চালু':'বন্ধ'}</span></h2><div class="row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="chk" data-lc="on" ${L.on?'checked':''}>নামাজের রিমাইন্ডার চালু করুন</label><button class="g opt" data-a="lo">${L.open?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>লুকান':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>সেটিংস'}</button></div>${L.open?`<div class="row"><span class="m">নোটিফিকেশন অনুমতি: ${np=='granted'?'অনুমতি দেওয়া আছে ✓':np=='denied'?'বন্ধ আছে (ব্রাউজারের সেটিংসে গিয়ে চালু করুন)':np=='x'?'এই ব্রাউজারে নেই':'এখনও অনুমতি দেওয়া হয়নি'}</span><span class="lcs">${np=='default'?'<button class="g opt" data-a="ln">অনুমতি দিন</button>':''}<button class="g opt" data-a="lt">টেস্ট</button></span></div>${[0,1,2,3,4].map(lrow).join('')}<div class="row"><span class="m">সব ওয়াক্তে একই মিনিট</span><span class="lcs"><input type="number" inputmode="numeric" min="0" max="180" data-lc="dm" value="${L.dm}"><button class="g opt" data-a="la">সবগুলোতে বসান</button></span></div><div class="m" style="margin-top:8px">আপনার এলাকার মসজিদের সময় দিলে ওয়াক্ত শুরুর সময় ও তার হিসাব সেই অনুযায়ী মিলে যাবে; খালি রাখলে স্বয়ংক্রিয় সময়ই থাকবে। জামাতের সময় দিলে রিমাইন্ডার জামাতের আগে আসবে, না দিলে ওয়াক্ত শুরুর আগে। নামাজে টিক দিলে সেই ওয়াক্তের রিমাইন্ডার আর আসবে না। অ্যাপ খোলা থাকলে ঠিক সময়েই রিমাইন্ডার পাবেন। অ্যাপ বন্ধ থাকলে Android Chrome-এ ইনস্টল করা অ্যাপ ব্যাকগ্রাউন্ডে সময় দেখে নেওয়ার চেষ্টা করে — তাই সময় কিছুটা আগে-পিছে হতে পারে।</div>`:`<div class="m">${jsum?'জামাত: '+jsum:'নিজের এলাকার ওয়াক্ত ও জামাতের সময় যোগ করতে "সেটিংস" খুলুন'}</div>`}</section>`;
 $.innerHTML=`<header><div><h1>🕌 নামাজ</h1></div></header>
 <div class="grid">${hero}${fard}<section class="card t-n"><h2>নফল নামাজের সময় <span class="pill">${bn(nd)}/${bn(nf.length)}</span></h2>${nf.map((x,i)=>row(x,i)).join('')}${xsec}${extra}</section>${qrCard}
-<section class="card t-x fx"><h2>নিষিদ্ধ সময় <span class="pill">${bn(WS.filter(([w])=>w[3]=='f').length)}টি</span></h2>${WS.filter(([w])=>w[3]=='f').map(x=>row(x)).join('')}</section>${tasbih}${autoQ}${loc}${prem}${week}</div>`;requestAnimationFrame(masonry)}
+<section class="card t-x fx"><h2>নিষিদ্ধ সময় <span class="pill">${bn(WS.filter(([w])=>w[3]=='f').length)}টি</span></h2>${WS.filter(([w])=>w[3]=='f').map(x=>row(x)).join('')}</section>${tasbih}${autoQ}${loc}${week}</div>`;requestAnimationFrame(masonry)}
 $.addEventListener('change',e=>{const t=e.target,k=t.dataset.lc;if(!k)return;const L=S.loc,i=+t.dataset.n,mn=v=>Math.max(0,Math.min(180,parseInt(v)||0));
  if(k=='on'){L.on=t.checked?1:0;if(L.on&&window.Notification&&Notification.permission=='default')try{Notification.requestPermission().then(()=>render())}catch(x){}}
  else if(k=='st'||k=='jm')L[k][i]=t.value;
