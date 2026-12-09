@@ -121,7 +121,7 @@ const $=document.getElementById('app'),root=document.documentElement;
 let S={theme:0,dark:0,items:[],itOpen:0};
 try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
 if(!Array.isArray(S.items))S.items=[];
-const OWN=['items','itOpen'];
+const OWN=['items'];   /* itOpen = ভিউ-অবস্থা, আর 'dl'-এ লেখা/সিঙ্ক হয় না */
 const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}if(!c||typeof c!=='object'||Array.isArray(c))c={};OWN.forEach(k=>{if(S[k]!==undefined)c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const ex=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -131,7 +131,7 @@ const dl=d=>bn(+d.slice(8))+' '+MON[+d.slice(5,7)-1]+' '+bn(d.slice(0,4));
 const hd=n=>{n=Math.abs(n);const y=Math.floor(n/365),m=Math.floor(n%365/30),d=n%365%30;return[y&&bn(y)+' বছর',m&&bn(m)+' মাস',(d||(!y&&!m))&&bn(d)+' দিন'].filter(Boolean).join(' ')};
 const tm=n=>{const h=Math.floor(n/60),m=n%60;return(h?bn(h)+' ঘণ্টা ':'')+(m||!h?bn(m)+' মিনিট':'')};
 const CATS=['সাবস্ক্রিপশন','ডকুমেন্ট','খাবার ও ওষুধ','গ্যাজেট','অন্যান্য'];
-let E=null,CAT='';
+let E=null,CAT='',PO=0;
 /* ব্যবহার = শুরু থেকে আজ · বাকি = আজ থেকে মেয়াদ শেষ · অবস্থা: o ঠিক, s ৩০ দিনের মধ্যে, u ৭ দিনের মধ্যে, x শেষ, n মেয়াদ নেই */
 function calc(t,K){const used=Math.max(0,diff(t.start,K));if(!t.end)return{t,used,st:'n',left:null,pct:0};const left=diff(K,t.end),tot=Math.max(1,diff(t.start,t.end));return{t,used,left,pct:Math.min(100,Math.round(used/tot*100)),st:left<0?'x':left<=7?'u':left<=30?'s':'o'}}
 const ord=(a,b)=>(a.left==null)-(b.left==null)||(a.left==null?b.used-a.used:a.left-b.left);
@@ -140,7 +140,7 @@ const card=x=>{const t=x.t;return `<div class="ic" data-s="${x.st}"><div class="
 function itH(K){const all=S.items.map(t=>calc(t,K)).sort(ord),urg=all.filter(x=>'xus'.includes(x.st)),em=E!=null?S.items.find(t=>t.id==E):null;if(E!=null&&!em)E=null;
 const fv=em||{name:'',cat:CATS[0],start:K,end:'',note:'',shop:'',price:'',web:''},shown=all.filter(x=>!CAT||x.t.cat==CAT);
 return `<section class="card wide c1"><h2>মেয়াদের দিকে নজর <span class="pill">${bn(urg.length)} টি</span></h2>${urg.length?`<div class="cols" style="margin-top:0">${urg.slice(0,3).map(x=>`<div class="col"><div class="ct">${ex(x.t.name)}</div><div class="hn">${lmsg(x)}</div><div class="m">${dl(x.t.end)}</div></div>`).join('')}</div>`:'<div class="m">৩০ দিনের মধ্যে কোনো জিনিসের মেয়াদ শেষ হচ্ছে না।</div>'}</section>
-<section class="card wide"><div class="fold-h"><h2>${em?'জিনিস এডিট':'নতুন জিনিস'}</h2><button type="button" class="fold-tgl" data-a="ittgl" aria-expanded="${S.itOpen||em?'true':'false'}" aria-controls="it-body"><span>${S.itOpen||em?'বন্ধ করুন':'＋ জিনিস যোগ করুন'}</span><span class="chv">▾</span></button></div><div id="it-body"${S.itOpen||em?'':' hidden'}>${em?`<div class="ebn">${ex(em.name)}<button type="button" class="x" data-a="icancel" style="margin-left:auto">✕</button></div>`:''}
+<section class="card wide"><div class="fold-h"><h2>${em?'জিনিস এডিট':'নতুন জিনিস'}</h2><button type="button" class="fold-tgl" data-a="ittgl" aria-expanded="${PO||em?'true':'false'}" aria-controls="it-body"><span>${PO||em?'বন্ধ করুন':'＋ জিনিস যোগ করুন'}</span><span class="chv">▾</span></button></div><div id="it-body"${PO||em?'':' hidden'}>${em?`<div class="ebn">${ex(em.name)}<button type="button" class="x" data-a="icancel" style="margin-left:auto">✕</button></div>`:''}
 <form id="if"><input name="name" placeholder="জিনিসের নাম (যেমন: ইন্টারনেট প্যাকেজ)" value="${ex(fv.name)}" required maxlength="80" style="flex:2 1 200px"><select name="cat" style="flex:1 1 150px">${CATS.map(c=>`<option${c==fv.cat?' selected':''}>${c}</option>`).join('')}</select>
 <div class="fc2"><div><label>ব্যবহার শুরু</label><input type="date" name="start" value="${fv.start}" required></div><div><label>মেয়াদ শেষ (ঐচ্ছিক)</label><input type="date" name="end" value="${fv.end||''}"></div></div>
 <div class="pre"><span class="pl">মেয়াদ বসান:</span>${[['৩০ দিন',30,'d'],['৬ মাস',6,'m'],['১ বছর',1,'y']].map(([l,n,u])=>`<button type="button" class="pb" data-a="pre" data-n="${n}" data-u="${u}">+ ${l}</button>`).join('')}<button type="button" class="g" data-a="pre" data-n="0">মেয়াদ নেই</button><span class="pc"><input id="pren" type="number" min="1" max="9999" placeholder="সংখ্যা" aria-label="কত দিন মাস বা বছর"><select id="preu" aria-label="দিন মাস বছর"><option value="d">দিন</option><option value="m">মাস</option><option value="y">বছর</option></select><button type="button" class="pb" data-a="precust">＋ যোগ</button></span></div>
@@ -152,18 +152,58 @@ function render(){const sy=window.scrollY,K=key(new Date());root.dataset.t=S.the
 $.innerHTML=`<header><h1>জিনিস</h1><div class="sub">কোন জিনিস কত দিন চলছে, মেয়াদ কত বাকি</div></header><div class="grid">${itH(K)}</div>`;if(sy>0)window.scrollTo(0,sy)}
 const go=id=>{const f=document.getElementById(id);if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=f.elements[0];if(n)n.focus({preventScroll:true})}};
 $.addEventListener('click',e=>{const bt=e.target.closest('[data-a]');if(!bt||bt.type=='checkbox')return;const a=bt.dataset.a,i=bt.dataset.i,K=key(new Date());
-if(a=='ittgl'){S.itOpen=S.itOpen?0:1;save();render();return}
+if(a=='ittgl'){PO=PO?0:1;if(!PO)dClr();render();return}
 if(a=='cat'){CAT=bt.dataset.c;render();return}
 if(a=='pre'||a=='precust'){const f=bt.closest('form');let n,u;if(a=='precust'){n=+document.getElementById('pren').value;u=document.getElementById('preu').value;if(!n||n<1)return}else{n=+bt.dataset.n;u=bt.dataset.u;if(!n){f.elements.end.value='';return}}const base=/^\d{4}-\d\d-\d\d$/.test(f.elements.end.value)?f.elements.end.value:(f.elements.start.value||K),d=D0(base);if(u=='d')d.setDate(d.getDate()+n);else if(u=='m')d.setMonth(d.getMonth()+n);else d.setFullYear(d.getFullYear()+n);f.elements.end.value=key(d);return}
-if(a=='iedit'){E=+i;S.itOpen=1;save();render();go('if');return}
-if(a=='icancel'){E=null;render();return}
+if(a=='iedit'){E=+i;PO=1;render();go('if');return}
+if(a=='icancel'){E=null;dClr();render();return}
 if(a=='renew'){const t=S.items.find(x=>x.id==i);if(!t)return;hconfirm(t.name,{title:'আজ থেকে নবায়ন করবেন?',ok:'হ্যাঁ, নবায়ন'}).then(ok=>{if(!ok)return;const sp=t.end?diff(t.start,t.end):0;t.start=K;if(t.end){const d=D0(K);d.setDate(d.getDate()+sp);t.end=key(d)}t.ren=(t.ren||0)+1;save();render()});return}
 if(a=='idel'){const t=S.items.find(x=>x.id==i);hconfirm(t?t.name:'',{title:'জিনিসটি মুছে ফেলবেন?',ok:'হ্যাঁ, মুছুন',danger:1}).then(ok=>{if(!ok)return;if(E==i)E=null;S.items=S.items.filter(x=>x.id!=i);save();render()});return}});
 $.addEventListener('submit',e=>{e.preventDefault();const F=e.target,f=new FormData(F),K=key(new Date()),ok=/^\d{4}-\d\d-\d\d$/;
 if(F.id=='if'){const name=(f.get('name')||'').trim(),st=ok.test(f.get('start')||'')?f.get('start'):K,en=ok.test(f.get('end')||'')?f.get('end'):'';if(!name)return;
 if(en&&en<st){F.elements.end.setCustomValidity('মেয়াদ শেষের তারিখ শুরুর আগে হতে পারে না');F.elements.end.reportValidity();F.elements.end.setCustomValidity('');return}
 const v={name,cat:f.get('cat'),start:st,end:en,note:(f.get('note')||'').trim(),shop:(f.get('shop')||'').trim(),price:(f.get('price')||'').trim(),web:(f.get('web')||'').trim()},cur=E!=null?S.items.find(t=>t.id==E):null;
-if(cur){Object.assign(cur,v);E=null}else S.items.push(Object.assign({id:Date.now(),ren:0},v));save();render();return}
+if(cur){Object.assign(cur,v);E=null}else S.items.push(Object.assign({id:Date.now(),ren:0},v));dClr();save();render();return}
 });
-render();
+/* ===== ভিউ-অবস্থা: 'dl_view' (সিঙ্ক হয় না) + history (Back/Forward) + ড্রাফট (sessionStorage) ===== */
+const VK='dl_view',VP='items',DKY='dl_draft:items';let DX=0,vt=0,vh=0,POP=0;
+const navT=()=>{try{return performance.getEntriesByType('navigation')[0].type}catch(e){return''}};
+const vSnap=()=>({c:CAT,e:E,p:PO?1:0});
+const isBase=s=>!!s&&!s.c&&s.e==null&&!s.p;
+function vApply(v){if(!v||typeof v!=='object')return;CAT=CATS.includes(v.c)?v.c:'';E=null;PO=v.p?1:0;
+  if(v.e!=null){if(S.items.some(t=>t.id==v.e)){E=+v.e;PO=1}else{DX=1;PO=1}}}   /* জিনিসটি আর নেই → নতুন-এন্ট্রি ড্রাফট হিসেবে খোলে */
+
+const vAll=()=>{try{const o=JSON.parse(localStorage.getItem(VK)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}};
+function vPut(){const s=vSnap(),y=scrollY;
+  try{const a=vAll();a[VP]=Object.assign({y},s);localStorage.setItem(VK,JSON.stringify(a))}catch(e){}
+  try{const h=history.state,hv=h&&h.v;
+    if(hv&&isBase(hv)&&!isBase(s)&&!POP){history.pushState({v:s,y,s:1},'');vt=Date.now()}      /* খোলা/এডিট/সার্চ/ফিল্টার = এক ধাপ: Back আগে সেটা বন্ধ করে */
+    else if(Date.now()-vt>300){history.replaceState({v:s,y,s:h&&h.s?1:0},'');vt=Date.now()}
+    else{clearTimeout(vh);vh=setTimeout(vPut,320)}}catch(e){}}
+const dClr=()=>{try{sessionStorage.removeItem(DKY)}catch(e){}};
+
+const dTgt=()=>E!=null?'e:'+E:'n';
+const dSave=f=>{try{const o={};new FormData(f).forEach((v,k)=>{o[k]=String(v)});sessionStorage.setItem(DKY,JSON.stringify({t:dTgt(),v:o}))}catch(e){}};
+function dRestore(f){try{const d=JSON.parse(sessionStorage.getItem(DKY)||'null');if(!d||!d.v)return;const t=dTgt();if(d.t!==t&&!(DX&&t=='n'&&String(d.t).slice(0,2)=='e:'))return;for(const k in d.v){const el=f.elements[k];if(el&&el.value!==d.v[k])el.value=d.v[k]}}catch(e){}}
+{const r0=render;render=function(){const a=document.activeElement,fk=a&&$.contains(a)&&(a.id||a.name)?(a.id||a.name):null;let ss=0,se=0;try{ss=a.selectionStart;se=a.selectionEnd}catch(e){}
+  r0.apply(this,arguments);const f=document.getElementById('if');if(f)dRestore(f);DX=0;
+  if(fk){const n=document.getElementById(fk)||(f&&f.elements[fk]);if(n&&n!==document.activeElement){try{n.focus({preventScroll:true});n.setSelectionRange(ss,se)}catch(e){}}}vPut()}}
+$.addEventListener('input',e=>{const f=e.target.form;if(f&&f.id=='if')dSave(f)});
+function reloadData(){let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')||{}}catch(e){return}
+  if(!Array.isArray(c.items)||JSON.stringify(c.items)===JSON.stringify(S.items))return;
+  S.items=c.items;if(E!=null&&!S.items.some(t=>t.id==E)){E=null;DX=1}render()}
+addEventListener('hsyncdata',e=>{e.preventDefault();reloadData()});   /* সিঙ্কের পর রিলোড নয় — জায়গায় রি-রেন্ডার */
+addEventListener('pageshow',e=>{if(e.persisted)reloadData()});
+addEventListener('storage',e=>{if(!e.key||e.key=='dl')reloadData()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloadData()});
+
+addEventListener('popstate',e=>{const st=e.state;if(!st||!st.v)return;
+  if(isBase(st.v)&&JSON.stringify(st.v)===JSON.stringify(vSnap())&&history.length>1){history.back();return}   /* UI থেকে বন্ধ করার পর পড়ে থাকা একই-রকম এন্ট্রি টপকে যাওয়া */
+  POP=1;try{vApply(st.v);render();scrollTo(0,st.y||0)}finally{POP=0}});
+addEventListener('pagehide',vPut);
+{let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(vPut,250)},{passive:true})}
+
+try{history.scrollRestoration='manual'}catch(e){}
+let RES=0;{const hs0=history.state&&history.state.v,nt=navT(),sv=vAll()[VP];const v0=hs0||((nt=='reload'||nt=='back_forward')&&sv?sv:null);if(v0){vApply(v0);RES=1}}
+render();{const st=history.state,y=st&&st.y!=null?st.y:((vAll()[VP]||{}).y||0);if(RES&&y>0)requestAnimationFrame(()=>scrollTo(0,y))}
 </script><script src="pwa.js"></script></body></html>

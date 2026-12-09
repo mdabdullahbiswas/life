@@ -32,7 +32,7 @@ form textarea{grid-column:1/-1;min-height:80px}.full{grid-column:1/-1}
 const $=document.getElementById('app');
 let S={pplInfo:[],pplOpen:0};try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
 if(!Array.isArray(S.pplInfo))S.pplInfo=[];
-const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}c.pplInfo=S.pplInfo;c.pplOpen=S.pplOpen;localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
+const save=()=>{try{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(e){}c.pplInfo=S.pplInfo;localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const ex=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SEC=[
  ['ব্যক্তিগত তথ্য',[['name','নাম (বাংলা)'],['nameEn','Name (English)'],['nick','ডাক নাম (বাংলা)'],['nickEn','Nickname (English)'],['gender','লিঙ্গ (বাংলা)'],['genderEn','Gender (English)'],['dob','জন্ম তারিখ'],['nid','NID নম্বর'],['birthReg','জন্ম নিবন্ধন'],['blood','রক্তের গ্রুপ'],['birthPlace','জন্ম স্থান (বাংলা)'],['birthPlaceEn','Birth Place (English)'],['nationality','জাতীয়তা (বাংলা)'],['nationalityEn','Nationality (English)'],['religion','ধর্ম (বাংলা)'],['religionEn','Religion (English)'],['marital','বৈবাহিক অবস্থা (বাংলা)'],['maritalEn','Marital Status (English)'],['job','পেশা (বাংলা)'],['jobEn','Occupation (English)']]],
@@ -44,15 +44,15 @@ const SEC=[
 ];
 const EDU=[['psc','PSC'],['jsc','JSC'],['ssc','SSC'],['hsc','HSC'],['degree','স্নাতক']];
 const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয় (বাংলা)'],['boardEn','Board / University (English)'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ (বাংলা)'],['instEn','Institute / Department (English)'],['eiin','EIIN'],['group','বিভাগ (বাংলা)'],['groupEn','Group (English)'],['session','শিক্ষাবর্ষ'],['sessionEn','Session']];
-let Q='',E=null,OPEN={};const LOGO={bkash:['bKash','#E2136E'],nagad:['Nagad','#F6921E'],rocket:['Rocket','#8C3494'],upay:['Upay','#00A651']};const lab=(k,l)=>LOGO[k]?'<span class="logo"><i style="background:'+LOGO[k][1]+'">'+LOGO[k][0]+'</i></span>':l;
+let Q='',E=null,OPEN={},PO=0;const LOGO={bkash:['bKash','#E2136E'],nagad:['Nagad','#F6921E'],rocket:['Rocket','#8C3494'],upay:['Upay','#00A651']};const lab=(k,l)=>LOGO[k]?'<span class="logo"><i style="background:'+LOGO[k][1]+'">'+LOGO[k][0]+'</i></span>':l;
 function eduOf(x,k){return (x.edu&&x.edu[k])||{}}
 function verified(x){return EDU.some(([k])=>eduOf(x,k).verified)}
 function render(){
  const list=S.pplInfo.filter(x=>!Q||JSON.stringify(x).toLowerCase().includes(Q.toLowerCase())).sort((a,b)=>String(a.name).localeCompare(String(b.name),'bn'));
  const ef=E!=null?S.pplInfo.find(x=>x.id==E):null;
  let h='<h1>মানুষের তথ্য</h1><div class="search"><span>🔍</span><input id="q" placeholder="নাম, নম্বর বা তথ্য খুঁজুন…" value="'+ex(Q)+'"></div>';
- h+='<button class="add" id="toggle">'+(S.pplOpen||ef?'বন্ধ করুন':'＋ নতুন মানুষ যোগ করুন')+'</button>';
- if(S.pplOpen||ef){
+ h+='<button class="add" id="toggle">'+(PO||ef?'বন্ধ করুন':'＋ নতুন মানুষ যোগ করুন')+'</button>';
+ if(PO||ef){
   h+='<div class="card"><form id="f">';
   SEC.forEach(([t,fs])=>{h+='<h3>'+t+'</h3><div class="f">'+fs.map(([k,l])=>'<input name="'+k+'" placeholder="'+l+(k=='name'?' *':'')+'" '+(k=='name'?'required':'')+' value="'+ex(ef?ef[k]:'')+'">').join('')+'</div>'});
   h+='<h3>শিক্ষা</h3>';
@@ -81,19 +81,60 @@ function render(){
  });
  $.innerHTML=h;
  const q=document.getElementById('q');q.addEventListener('input',()=>{Q=q.value;const p=q.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)});
- document.getElementById('toggle').onclick=()=>{S.pplOpen=S.pplOpen?0:1;E=null;save();render()};
+ document.getElementById('toggle').onclick=()=>{PO=PO?0:1;E=null;if(!PO)dClr();render()};
  const f=document.getElementById('f');
  if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),v={edu:{}};
   SEC.forEach(([,fs])=>fs.forEach(([k])=>v[k]=String(d.get(k)||'').trim()));
   EDU.forEach(([k])=>{v.edu[k]={};EF.forEach(([ff])=>v.edu[k][ff]=String(d.get('edu_'+k+'_'+ff)||'').trim());if(ef&&eduOf(ef,k).verified)v.edu[k].verified=1});
   v.note=String(d.get('note')||'').trim();
   if(ef)Object.assign(ef,v);else S.pplInfo.push(Object.assign({id:Date.now()},v));
-  E=null;S.pplOpen=0;save();render()};
+  E=null;PO=0;dClr();save();render()};
  $.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{OPEN[b.dataset.open]=!OPEN[b.dataset.open];render()});
  $.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy);b.textContent='কপি ✓';setTimeout(()=>b.textContent='কপি',1200)});
  $.querySelectorAll('[data-verify]').forEach(b=>b.onclick=()=>{const[id,k]=b.dataset.verify.split(':');const x=S.pplInfo.find(y=>y.id==id);if(x){x.edu=x.edu||{};x.edu[k]=x.edu[k]||{};x.edu[k].verified=1;save();render()}});
- $.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{E=+b.dataset.edit;S.pplOpen=1;render();window.scrollTo({top:0,behavior:'smooth'})});
+ $.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{E=+b.dataset.edit;PO=1;render();window.scrollTo({top:0,behavior:'smooth'})});
  $.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const x=S.pplInfo.find(y=>y.id==b.dataset.del);if(confirm((x?x.name:'')+'-এর তথ্য মুছবেন?')){S.pplInfo=S.pplInfo.filter(y=>y.id!=b.dataset.del);save();render()}});
 }
-render();
+/* ===== ভিউ-অবস্থা: 'dl_view' (সিঙ্ক হয় না) + history (Back/Forward) + ড্রাফট (sessionStorage) ===== */
+const VK='dl_view',VP='contacts',DKY='dl_draft:contacts';let DX=0,vt=0,vh=0,POP=0;
+const navT=()=>{try{return performance.getEntriesByType('navigation')[0].type}catch(e){return''}};
+const vSnap=()=>({q:Q,o:Object.keys(OPEN).filter(k=>OPEN[k]),e:E,p:PO?1:0});
+const isBase=s=>!!s&&!s.q&&!(s.o||[]).length&&s.e==null&&!s.p;
+function vApply(v){if(!v||typeof v!=='object')return;Q=typeof v.q=='string'?v.q:'';OPEN={};(Array.isArray(v.o)?v.o:[]).forEach(k=>{if(S.pplInfo.some(x=>String(x.id)==String(k)))OPEN[k]=true});
+  E=null;PO=v.p?1:0;if(v.e!=null){if(S.pplInfo.some(x=>x.id==v.e)){E=+v.e;PO=1}else{DX=1;PO=1}}}   /* এন্ট্রি আর নেই → নতুন-এন্ট্রি ড্রাফট হিসেবে খোলে, ভুল এন্ট্রি এডিট নয় */
+
+const vAll=()=>{try{const o=JSON.parse(localStorage.getItem(VK)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}};
+function vPut(){const s=vSnap(),y=scrollY;
+  try{const a=vAll();a[VP]=Object.assign({y},s);localStorage.setItem(VK,JSON.stringify(a))}catch(e){}
+  try{const h=history.state,hv=h&&h.v;
+    if(hv&&isBase(hv)&&!isBase(s)&&!POP){history.pushState({v:s,y,s:1},'');vt=Date.now()}      /* খোলা/এডিট/সার্চ/ফিল্টার = এক ধাপ: Back আগে সেটা বন্ধ করে */
+    else if(Date.now()-vt>300){history.replaceState({v:s,y,s:h&&h.s?1:0},'');vt=Date.now()}
+    else{clearTimeout(vh);vh=setTimeout(vPut,320)}}catch(e){}}
+const dClr=()=>{try{sessionStorage.removeItem(DKY)}catch(e){}};
+
+const dTgt=()=>E!=null?'e:'+E:'n';
+const dSave=f=>{try{const o={};new FormData(f).forEach((v,k)=>{o[k]=String(v)});sessionStorage.setItem(DKY,JSON.stringify({t:dTgt(),v:o}))}catch(e){}};
+function dRestore(f){try{const d=JSON.parse(sessionStorage.getItem(DKY)||'null');if(!d||!d.v)return;const t=dTgt();if(d.t!==t&&!(DX&&t=='n'&&String(d.t).slice(0,2)=='e:'))return;for(const k in d.v){const el=f.elements[k];if(el&&el.value!==d.v[k])el.value=d.v[k]}}catch(e){}}
+/* রেন্ডার বদলালেও (সিঙ্ক/সার্চ/কার্ড খোলা) ফর্মের লেখা ড্রাফট থেকে ফেরে, ফোকাস/কার্সরও থাকে */
+{const r0=render;render=function(){const a=document.activeElement,fk=a&&$.contains(a)&&(a.id||a.name)?(a.id||a.name):null;let ss=0,se=0;try{ss=a.selectionStart;se=a.selectionEnd}catch(e){}
+  r0.apply(this,arguments);const f=document.getElementById('f');if(f)dRestore(f);DX=0;
+  if(fk){const n=document.getElementById(fk)||(f&&f.elements[fk]);if(n&&n!==document.activeElement){try{n.focus({preventScroll:true});n.setSelectionRange(ss,se)}catch(e){}}}vPut()}}
+$.addEventListener('input',e=>{const f=e.target.form;if(f&&f.id=='f')dSave(f)});
+function reloadData(){let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')||{}}catch(e){return}
+  if(!Array.isArray(c.pplInfo)||JSON.stringify(c.pplInfo)===JSON.stringify(S.pplInfo))return;
+  S.pplInfo=c.pplInfo;if(E!=null&&!S.pplInfo.some(x=>x.id==E)){E=null;DX=1}render()}
+addEventListener('hsyncdata',e=>{e.preventDefault();reloadData()});   /* সিঙ্কের পর রিলোড নয় — জায়গায় রি-রেন্ডার */
+addEventListener('pageshow',e=>{if(e.persisted)reloadData()});
+addEventListener('storage',e=>{if(!e.key||e.key=='dl')reloadData()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloadData()});
+
+addEventListener('popstate',e=>{const st=e.state;if(!st||!st.v)return;
+  if(isBase(st.v)&&JSON.stringify(st.v)===JSON.stringify(vSnap())&&history.length>1){history.back();return}   /* UI থেকে বন্ধ করার পর পড়ে থাকা একই-রকম এন্ট্রি টপকে যাওয়া */
+  POP=1;try{vApply(st.v);render();scrollTo(0,st.y||0)}finally{POP=0}});
+addEventListener('pagehide',vPut);
+{let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(vPut,250)},{passive:true})}
+
+try{history.scrollRestoration='manual'}catch(e){}
+let RES=0;{const hs0=history.state&&history.state.v,nt=navT(),sv=vAll()[VP];const v0=hs0||((nt=='reload'||nt=='back_forward')&&sv?sv:null);if(v0){vApply(v0);RES=1}}
+render();{const st=history.state,y=st&&st.y!=null?st.y:((vAll()[VP]||{}).y||0);if(RES&&y>0)requestAnimationFrame(()=>scrollTo(0,y))}
 </script><script src="pwa.js"></script></body></html>
