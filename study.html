@@ -380,6 +380,24 @@ button.opt.on{box-shadow:none}
 :root[data-d="1"] .bker{color:#ff9a94}
 .exf input[aria-invalid=true]{border-color:#d33;box-shadow:0 0 0 3px rgba(220,60,60,.15)}
 @media(min-width:680px){.bk .exf.bkef{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}.bkef .fl.w{grid-column:auto}.bkef .bker,.bkef .exa{grid-column:1/-1}}
+
+/* বিষয়সমূহ: অটো-উচ্চতা, ফাঁকা জায়গা নেই */
+.grid{align-items:start}
+.subjc{align-self:start;height:auto;padding:18px 20px}
+.subjc h2{margin-bottom:10px}
+.subjc .stk{margin:2px 0 8px}
+.subjc .srow{min-height:44px;padding:7px 8px;gap:8px;flex-wrap:nowrap}
+.subjc .srow b{font-size:15px}
+.subjc .stm{white-space:nowrap;font-size:12.5px}
+.subjc .sacts{display:inline-flex;align-items:center;gap:2px;flex:none}
+.subjc .sacts .ib{width:32px;height:32px;min-height:32px;padding:0}
+.subjc form.sjf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px;flex-wrap:nowrap}
+.subjc form.sjf input{min-height:44px;width:100%}
+.subjc form.sjf button{min-height:44px;padding:10px 18px;white-space:nowrap;border-radius:12px}
+.subjc form.sje{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;margin:0;flex:1;flex-wrap:nowrap}
+.subjc form.sje input{min-height:40px;width:100%;padding:8px 11px}
+.subjc form.sje button{min-height:40px;padding:8px 13px;white-space:nowrap;border-radius:11px}
+@media(max-width:560px){.subjc{padding:16px}.subjc form.sjf button{padding:10px 14px}.subjc form.sje{grid-template-columns:1fr 1fr}.subjc form.sje input[name=n]{grid-column:1/-1}}
 </style></head>
 <body><script src="header.js"></script>
 <main id="app"></main>
@@ -434,7 +452,7 @@ const mmss=ms=>{const q=Math.ceil(ms/1000);return String(Math.floor(q/60)).padSt
 /* বই: পৃষ্ঠা/মোট বসানো। পৃষ্ঠা বাড়লে শেষ পড়ার তারিখ আজ; মোট ছুঁলে সম্পন্ন */
 function bkSet(b,p,t){t=Math.max(0,Math.min(99999,Math.round(+t||0)));p=Math.max(0,Math.min(99999,Math.round(+p||0)));if(t>0&&p>t)p=t;
  if(p>(b.p||0))b.d=key(new Date());b.p=p;b.t=t;b.f=t>0&&p>=t}
-let BKED=null,BKDR=null; /* বই এডিট: খোলা বইয়ের id, অসংরক্ষিত খসড়া */
+let BKED=null,BKDR=null,SJED=null; /* SJED: এডিট হচ্ছে এমন বিষয়ের id */ /* বই এডিট: খোলা বইয়ের id, অসংরক্ষিত খসড়া */
 /* বই এডিট যাচাই + প্রয়োগ। ভুল হলে ফর্মেই বার্তা দেখায়, false ফেরত দেয় */
 function bkEdit(form,f){
  const b=D.bk.find(x=>x.id==+f.get('id'));if(!b)return true;
@@ -494,10 +512,10 @@ ${r?'':`<div class="chs"><button class="opt ${!isB?'on':''}" data-a="md" data-i=
 <div class="m" style="margin-top:8px;display:flex;gap:16px;flex-wrap:wrap"><span>গড় ${fm(avg)}</span><span style="display:inline-flex;align-items:center;gap:6px"><i class="lg"></i>লক্ষ্য পূরণ</span></div></section>`;
 
  const wsAll=ids.map(id=>wt(id)),wsTot=wsAll.reduce((a,b)=>a+b,0);
- const subs=`<section class="card"><h2>বিষয়সমূহ</h2>
+ const subs=`<section class="card subjc"><h2>বিষয়সমূহ <span class="pill">${bn(ids.length)}টি</span></h2>
 ${wsTot?`<div class="stk">${ids.map((id,j)=>wsAll[j]?`<i style="flex:${wsAll[j]};background:${cl(id)}" title="${esc(nm(id))} · ${fm(wsAll[j])}"></i>`:'').join('')}</div>`:''}
-<div style="margin-top:8px">${ids.map(id=>`<div class="row srow ${selId==id?'on':''}" data-a="ss" data-i="${id}"><span style="display:flex;align-items:center;gap:10px;min-width:0"><i class="dt" style="background:${cl(id)}"></i><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm(id))}</b></span><span class="m" style="display:flex;align-items:center;gap:6px;flex:none">আজ ${fm((D.log[K]||{})[id]||0)}${id?`<button class="x" data-a="sd" data-i="${id}" aria-label="মুছুন">✕</button>`:''}</span></div>`).join('')}</div>
-<form data-f="sj"><input name="n" maxlength="30" placeholder="বিষয়ের নাম" required><button>যোগ করুন</button></form></section>`;
+<div>${ids.map(id=>SJED==id&&id?`<div class="row srow on"><i class="dt" style="background:${cl(id)}"></i><form class="sje" data-f="sje"><input type="hidden" name="id" value="${id}"><input name="n" maxlength="30" value="${esc(nm(id))}" required aria-label="বিষয়ের নতুন নাম"><button>সংরক্ষণ</button><button class="g" type="button" data-a="sjc">বাতিল</button></form></div>`:`<div class="row srow ${selId==id?'on':''}" data-a="ss" data-i="${id}"><span style="display:flex;align-items:center;gap:10px;min-width:0;flex:1"><i class="dt" style="background:${cl(id)}"></i><b style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(nm(id))}</b></span><span class="m stm">আজ ${fm((D.log[K]||{})[id]||0)}</span>${id?`<span class="sacts"><button class="x ib" data-a="se" data-i="${id}" aria-label="বিষয় এডিট করুন" title="এডিট">${IC.ed}</button><button class="x ib dl" data-a="sd" data-i="${id}" aria-label="মুছুন" title="মুছুন">${IC.del}</button></span>`:''}</div>`).join('')}</div>
+<form class="sjf" data-f="sj"><input name="n" maxlength="30" placeholder="বিষয়ের নাম" required><button>যোগ করুন</button></form></section>`;
 
  const ex=[...D.exams].sort((a,b)=>(a.d+(a.t||''))<(b.d+(b.t||''))?-1:1);
  const exGap=(p,e)=>{if(!p||p.d<K)return '';const g=Math.round((new Date(e.d+'T00:00')-new Date(p.d+'T00:00'))/864e5)-1;
@@ -566,7 +584,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(a=='pr'&&!D.run&&PRE[+i])D.pre=PRE[+i].slice();
  if(a=='gl')D.goal=Math.max(15,Math.min(720,D.goal+ +i));
  if(a=='ss'){D.sel=+i;if(D.run&&D.run.m=='f')D.run.s=+i}
- if(a=='sd'){if(!confirm('বিষয়টি মুছে ফেলবেন?'))return;const id=+i;D.subj=D.subj.filter(s=>s.id!=id);for(const k in D.log){const L=D.log[k];if(L[id]){L[0]=(L[0]||0)+L[id];delete L[id]}}if(D.sel==id)D.sel=0;if(D.run&&D.run.s==id)D.run.s=0}
+ if(a=='se'){SJED=+i}
+ if(a=='sjc'){SJED=null}
+ if(a=='sd'){if(!confirm('বিষয়টি মুছে ফেলবেন?'))return;const id=+i;D.subj=D.subj.filter(s=>s.id!=id);for(const k in D.log){const L=D.log[k];if(L[id]){L[0]=(L[0]||0)+L[id];delete L[id]}}if(D.sel==id)D.sel=0;if(SJED==id)SJED=null;if(D.run&&D.run.s==id)D.run.s=0}
  if(a=='ed'){if(!confirm('পরীক্ষাটি মুছে ফেলবেন?'))return;D.exams=D.exams.filter(x=>x.id!=i);if(EXED==i)EXED=null}
  if(a=='ee')EXED=+i;
  if(a=='ec')EXED=null;
@@ -578,6 +598,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(a=='bke'){BKED=+i;BKDR=null}
  if(a=='bkc'){BKED=null;BKDR=null}
  save();render();
+ if(a=='se'){const q=$.querySelector('.sje input[name=n]');if(q){q.focus();const l=q.value.length;try{q.setSelectionRange(l,l)}catch(x){}}}
  if(a=='bke'){const q=$.querySelector('.bkef input[name=n]');if(q){q.focus();const l=q.value.length;try{q.setSelectionRange(l,l)}catch(x){}}}});
 /* বই এডিট: খসড়া ধরে রাখা, লেখা শুরু করলে ভুলের বার্তা সরানো, Esc = বাতিল */
 $.addEventListener('input',e=>{const f=e.target.closest&&e.target.closest('.bkef');if(!f)return;const c=f.elements;BKDR={id:+c.id.value,n:c.n.value,p:c.p.value,t:c.t.value};if(e.target.removeAttribute)e.target.removeAttribute('aria-invalid');const bx=f.querySelector('.bker');if(bx)bx.classList.remove('on')});
@@ -586,6 +607,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.
 $.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),k=e.target.dataset.f;
  if(k=='man'){addMin(+f.get('s')||0,Math.round(+f.get('m')||0))}
  if(k=='sj'){const n=String(f.get('n')||'').trim();if(n)D.subj.push({id:Date.now(),name:n,c:COL[D.subj.length%COL.length]})}
+ if(k=='sje'){const n=String(f.get('n')||'').trim().slice(0,30),x=D.subj.find(v=>v.id==+f.get('id'));if(n&&x)x.name=n;SJED=null}
  if(k=='ex'||k=='exe'){const n=String(f.get('n')||'').trim(),d=f.get('d'),t=String(f.get('t')||''),r=String(f.get('r')||'').trim().slice(0,20);
   if(n&&d){if(k=='ex')D.exams.push({id:Date.now(),n,d,t,r});else{const x=D.exams.find(x=>x.id==+f.get('id'));if(x){x.n=n;x.d=d;x.t=t;x.r=r}EXED=null}addExn(n)}}
  if(k=='rt'){const n=String(f.get('n')||'').trim(),d=f.getAll('d').map(Number);if(n&&d.length)D.rt.push({id:Date.now(),n,s:+f.get('s')||0,m:Math.max(0,Math.min(600,Math.round(+f.get('m')||0))),t:String(f.get('t')||''),d})}
