@@ -12,7 +12,7 @@ const CK='dl_sync',DK='dl',SK='dl_sg';
 const LOCAL={notif:1,url:1,lastBak:1,tn:1,tp:1,ui:1,pplOpen:1,itOpen:1,tkOpen:1,edOpen:1}; /* ui/*Open = শুধু ভিউ-অবস্থা, কখনো সিঙ্ক হয় না */
 const SKIP={'st/run':1,'st/sel':1,'st/mode':1,'ts/ed':1}; /* ts/ed = তাসবিহ এডিটের সাময়িক অবস্থা, সিঙ্ক হবে না */
 /* কোন কী শিটের কোন ট্যাবে যাবে (বাকি সব settings-এ) */
-const TABS={tasks:'tasks',done:'tasks',fin:'hisab',goal:'hisab',bud:'hisab',hide:'hisab',pr:'namaz',qaza:'namaz',ts:'namaz',
+const TABS={tasks:'tasks',done:'tasks',meets:'tasks',people:'tasks',pc:'tasks',fin:'hisab',goal:'hisab',bud:'hisab',hide:'hisab',pr:'namaz',qaza:'namaz',ts:'namaz',
   fast:'roza',rf:'roza',rq:'roza',ho:'roza',loc:'roza',fn:'roza',ram:'roza',bags:'bags',st:'study',led:'invoice',ppl:'invoice',inv:'invoice',open:'hisab',wal:'hisab',tf:'hisab'};
 const tabOf=k=>TABS[k.split(/[\/#]/)[0]]||'settings';
 /* সারির পরিচয় = বিষয়বস্তুর হ্যাশ + ট্যাব। আগে ভুল ট্যাবে (যেমন settings) গেছে এমন সারি নতুন ট্যাবে আবার যাবে */
@@ -86,7 +86,8 @@ async function run(c){
   const first=!c.init,T=Date.now()+off,out=[],dirty={};
   /* dirty = লোকালে বদলেছে কিন্তু শিট এখনো নিশ্চিত করেনি। প্রথম সিঙ্কে ফাঁকা/ডিফল্ট সারি dirty নয় (শিট জেতে), বাকি সব লোকাল সারি dirty (লোকাল জেতে) */
   for(const k in rows){
-    if(!same(sh[k],rows[k])){const bl=first&&blank(rows[k]);if(!bl)dirty[k]=1;out.push({k,tab:tabOf(k),v:rows[k],u:bl?1:T,d:0})}
+    const tabBad=sh[k]!=null&&same(sh[k],rows[k])&&sh[k]!==sig(k,rows[k])&&(String(sh[k]).includes('@')||/^(meets|people|pc)(#|$)/.test(k));
+    if(!same(sh[k],rows[k])||tabBad){const bl=first&&blank(rows[k])&&!tabBad;if(!bl)dirty[k]=1;out.push({k,tab:tabOf(k),v:rows[k],u:bl?1:T,d:0})}
     else if(sh[k]!==sig(k,rows[k]))sh[k]=sig(k,rows[k])}          /* পুরনো হ্যাশ → নতুন ফরম্যাটে নীরব মাইগ্রেশন, কিছু পাঠানো হয় না */
   for(const k in sh)if(!(k in rows)){dirty[k]=1;out.push({k,tab:tabOf(k),v:'',u:T,d:1})}
 
@@ -168,7 +169,7 @@ function setup(url,token){
 function clear(){const c=cfg();put({dev:c.dev});fire()}
 function status(){
   const c=cfg(),on=!!(c.url&&c.token);let pending=0;
-  if(c.url){const rows=flat(getAll()),sh=c.sh||{};for(const k in rows)if(!same(sh[k],rows[k]))pending++;for(const k in sh)if(!(k in rows)&&!isLocalK(k))pending++}
+  if(c.url){const rows=flat(getAll()),sh=c.sh||{};for(const k in rows)if(!same(sh[k],rows[k])||(sh[k]!=null&&sh[k]!==sig(k,rows[k])&&(String(sh[k]).includes('@')||/^(meets|people|pc)(#|$)/.test(k))))pending++;for(const k in sh)if(!(k in rows)&&!isLocalK(k))pending++}
   const bz=!!busy||!!(c.run&&Date.now()-c.run<35000),offl=navigator.onLine===false;
   /* off | ok | syncing | retry | error — URL+টোকেন থাকলে কখনো 'off' নয় */
   const state=!on?'off':bz?'syncing':offl?'retry':(c.st||(c.err?(c.tr?'retry':'error'):'ok'));

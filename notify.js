@@ -1,4 +1,4 @@
-/* MyHayat — একক নোটিফিকেশন ইঞ্জিন: নামাজ/রোজা/কাজ/পরীক্ষা/খরচ-চেক/জিনিসের মেয়াদ/যাত্রা।
+/* MyHayat — একক নোটিফিকেশন ইঞ্জিন: নামাজ/রোজা/কাজ/সাক্ষাৎ/পরীক্ষা/খরচ-চেক/জিনিসের মেয়াদ/যাত্রা।
    পেজ খোলা থাকলে ঠিক সেকেন্ডে টাইমার; বন্ধ থাকলে TimestampTrigger (সমর্থিত ব্রাউজারে) + Periodic Sync + SW-এর IDB সময়সূচি।
    দৈনিক সামারি digest.js আলাদা থাকে। সব ব্যবহারকারী-দেওয়া সময় ডিভাইসের স্থানীয় সময়; নামাজের হিসাব ঢাকা (Asia/Dhaka)। */
 (function(){
@@ -79,6 +79,14 @@ function build(dl,now){
       const tm=localInstant(K,th);
       push('task-'+t.id+'-'+K,tm-rm*6e4,tm+30*6e4,'⏰ কাজ: '+t.title,(t.note?t.note+' · ':'')+'সময় '+t.time+(rm?' · '+bn(rm>=1440?rm/1440+' দিন':rm>=60?rm/60+' ঘণ্টা':rm+' মিনিট')+' আগে':''),'tasks.html');
     }});
+  /* সাক্ষাৎ: ১ ঘণ্টা আগে ও ঠিক সময়ে (সময় না থাকলে সকাল ৯টা) */
+  const ppl={};(Array.isArray(dl.people)?dl.people:[]).forEach(p=>{if(p&&p.id!=null)ppl[p.id]=p.name||''});
+  (Array.isArray(dl.meets)?dl.meets:[]).forEach(m=>{
+    if(!m||m.fin||!/^\d{4}-\d{2}-\d{2}$/.test(m.date||''))return;
+    const th=hm(m.time),tm=localInstant(m.date,th==null?9:th),who=ppl[m.pid]||'সাক্ষাৎ';
+    const body=[m.time?'সময় '+m.time:'',m.place||''].filter(Boolean).join(' · ');
+    if(th!=null)push('meet1h-'+m.id+'-'+m.date,tm-36e5,tm+30*6e4,'🤝 ১ ঘণ্টা পরে সাক্ষাৎ: '+who,body,'tasks.html#meet');
+    push('meet-'+m.id+'-'+m.date,tm,tm+30*6e4,'🤝 সাক্ষাৎ: '+who,body,'tasks.html#meet')});
   /* পরীক্ষা */
   (((dl.st||{}).exams)||[]).forEach(e=>{const th=hm(e.t);if(th==null||!/^\d{4}-\d{2}-\d{2}$/.test(e.d||''))return;
     const tm=localInstant(e.d,th);push('exam-'+e.id+'-'+e.d,tm,tm+30*6e4,'🎓 পরীক্ষা শুরু হচ্ছে: '+e.n,'আজ '+e.t+'-এ পরীক্ষা'+(e.r?' · রুম '+e.r:''),'study.html')});
