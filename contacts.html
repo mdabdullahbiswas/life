@@ -100,6 +100,8 @@ const VK='dl_view',VP='contacts',DKY='dl_draft:contacts';let DX=0,vt=0,vh=0,POP=
 const navT=()=>{try{return performance.getEntriesByType('navigation')[0].type}catch(e){return''}};
 const vSnap=()=>({q:Q,o:Object.keys(OPEN).filter(k=>OPEN[k]),e:E,p:PO?1:0});
 const isBase=s=>!!s&&!s.q&&!(s.o||[]).length&&s.e==null&&!s.p;
+const vLayer=s=>[s.p?'p':'',s.e!=null?'e'+s.e:'',(s.o||[]).length?'o'+s.o.join('.'):''].filter(Boolean).join(',');
+const vClosed=v=>{const c=Object.assign({},v);delete c.y;c.p=0;c.e=null;c.o=[];return c};
 function vApply(v){if(!v||typeof v!=='object')return;Q=typeof v.q=='string'?v.q:'';OPEN={};(Array.isArray(v.o)?v.o:[]).forEach(k=>{if(S.pplInfo.some(x=>String(x.id)==String(k)))OPEN[k]=true});
   E=null;PO=v.p?1:0;if(v.e!=null){if(S.pplInfo.some(x=>x.id==v.e)){E=+v.e;PO=1}else{DX=1;PO=1}}}   /* এন্ট্রি আর নেই → নতুন-এন্ট্রি ড্রাফট হিসেবে খোলে, ভুল এন্ট্রি এডিট নয় */
 
@@ -107,7 +109,7 @@ const vAll=()=>{try{const o=JSON.parse(localStorage.getItem(VK)||'{}');return o&
 function vPut(){const s=vSnap(),y=scrollY;
   try{const a=vAll();a[VP]=Object.assign({y},s);localStorage.setItem(VK,JSON.stringify(a))}catch(e){}
   try{const h=history.state,hv=h&&h.v;
-    if(hv&&isBase(hv)&&!isBase(s)&&!POP){history.pushState({v:s,y,s:1},'');vt=Date.now()}      /* খোলা/এডিট/সার্চ/ফিল্টার = এক ধাপ: Back আগে সেটা বন্ধ করে */
+    if(hv&&!POP&&((isBase(hv)&&!isBase(s))||(vLayer(s)&&vLayer(s)!==vLayer(hv)))){history.pushState({v:s,y,s:1},'');vt=Date.now()}      /* খোলা/এডিট/সার্চ/ফিল্টার = এক ধাপ: Back আগে সেটা বন্ধ করে */
     else if(Date.now()-vt>300){history.replaceState({v:s,y,s:h&&h.s?1:0},'');vt=Date.now()}
     else{clearTimeout(vh);vh=setTimeout(vPut,320)}}catch(e){}}
 const dClr=()=>{try{sessionStorage.removeItem(DKY)}catch(e){}};
@@ -135,6 +137,6 @@ addEventListener('pagehide',vPut);
 {let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(vPut,250)},{passive:true})}
 
 try{history.scrollRestoration='manual'}catch(e){}
-let RES=0;{const hs0=history.state&&history.state.v,nt=navT(),sv=vAll()[VP];const v0=hs0||((nt=='reload'||nt=='back_forward')&&sv?sv:null);if(v0){vApply(v0);RES=1}}
+let RES=0;{const hs0=history.state&&history.state.v,nt=navT(),sv=vAll()[VP];const v0=hs0||sv||null;if(v0){vApply(v0);RES=1;if(!hs0&&vLayer(v0))try{history.replaceState({v:vClosed(v0),y:0,s:0},'')}catch(e){}}}
 render();{const st=history.state,y=st&&st.y!=null?st.y:((vAll()[VP]||{}).y||0);if(RES&&y>0)requestAnimationFrame(()=>scrollTo(0,y))}
 </script><script src="pwa.js"></script></body></html>

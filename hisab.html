@@ -98,6 +98,7 @@ input:focus,select:focus{outline:none;border-color:var(--a);box-shadow:0 0 0 3px
 select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5l5 5 5-5' fill='none' stroke='%238A7A60' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");background-repeat:no-repeat;background-position:right 13px center}
 form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 form .f2{grid-column:1/-1}
+.sgb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sgb .sgc{padding:6px 12px;border-radius:99px;font-size:13px;cursor:pointer}
 .inl{display:flex;gap:8px;align-items:center}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .flt{display:grid;grid-template-columns:1fr auto auto;gap:8px;margin-bottom:6px}
@@ -343,11 +344,22 @@ function allCats(){const m={};['out','in'].forEach(t=>{const o=(S.cats&&S.cats[t
 function getCat(t,n){const lk=String(n||'').toLowerCase();return allCats().find(x=>x.n.toLowerCase()==lk)||null}
 function seedCats(){if(S.cats&&typeof S.cats==='object'&&S.cats.out&&S.cats.in){backfillA();return}const o={out:{},in:{}};S.fin.forEach((f,i)=>{if(!f||f.au)return;const n=catTxt(f);if(!n)return;const m=o[f.t=='in'?'in':'out'],e=m[n]||(m[n]={c:0,l:0});e.c++;if(i>=e.l){e.l=i;e.a=f.a}});S.cats=o}
 function bump(t,n,a){const m=S.cats[t],lk=n.toLowerCase();let e={c:0,l:0};for(const k in m)if(k.toLowerCase()==lk){e=m[k];delete m[k]}e.c++;e.l=Date.now();if(a>0)e.a=a;m[n]=e}
-function sg(){const f=$.querySelector('form[data-f=fin]');if(!f||!S.cats)return;const dl=f.querySelector('#cl'),inp=f.elements.c;if(!dl||!inp)return;
+/* দৃশ্যমান সাজেশন চিপ: নেটিভ datalist অনেক ব্রাউজারে টাইপের সময় খোলে না, তাই নিজের তালিকা */
+function sgBox(inp,items){let b=inp.parentNode.querySelector(':scope>.sgb');if(!b){b=document.createElement('div');b.className='sgb'+(inp.classList.contains('f2')?' f2':'');inp.after(b)}
+ const show=items.length&&(document.activeElement===inp||cname(inp.value));
+ b.style.display=show?'flex':'none';b.innerHTML=show?items.map(n=>`<button type="button" class="sgc" data-sg="${ex(n)}">${ex(n)}</button>`).join(''):'';
+ b.querySelectorAll('[data-sg]').forEach(x=>x.onmousedown=e=>{e.preventDefault();inp.value=x.dataset.sg;inp.dispatchEvent(new Event('input',{bubbles:true}));b.style.display='none';inp.focus()})}
+function sg(){const f=$.querySelector('form[data-f=fin]');if(!f||!S.cats)return;const dl=f.querySelector('#cl'),inp=f.elements.c;if(!inp)return;
  const q=cname(inp.value).toLowerCase();let l=allCats();
  if(q)l=l.filter(x=>x.n.toLowerCase().includes(q));
  l.sort((a,b)=>(q?(b.n.toLowerCase().startsWith(q)-a.n.toLowerCase().startsWith(q)):0)||b.c-a.c||b.l-a.l);
- dl.innerHTML=l.slice(0,5).map(x=>`<option value="${ex(x.n)}"></option>`).join('')}
+ if(dl)dl.innerHTML=l.slice(0,5).map(x=>`<option value="${ex(x.n)}"></option>`).join('');
+ sgBox(inp,l.slice(0,5).map(x=>x.n))}
+function sgN(){const f=$.querySelector('form[data-f=fin]');if(!f)return;const inp=f.elements.n;if(!inp)return;
+ const q=cname(inp.value).toLowerCase(),m={};S.fin.forEach((x,i)=>{const n=cname(x&&x.n);if(!n)return;const k=n.toLowerCase(),e=m[k]||(m[k]={n,c:0,l:0});e.c++;e.l=i});
+ let l=Object.values(m);if(q)l=l.filter(x=>x.n.toLowerCase().includes(q)&&x.n.toLowerCase()!==q);
+ l.sort((a,b)=>(q?(b.n.toLowerCase().startsWith(q)-a.n.toLowerCase().startsWith(q)):0)||b.c-a.c||b.l-a.l);
+ sgBox(inp,l.slice(0,5).map(x=>x.n))}
 let V=new Date();V.setDate(1);const UI=S.ui||{},UIC=UI.cv||{},UIX=UI.cx||{},UIP=UI.pv||{};let SC=['m','a','c'].includes(UI.sc)?UI.sc:'m',CF=/^\d{4}-\d{2}-\d{2}$/.test(UI.cf||'')?UI.cf:'',CT=/^\d{4}-\d{2}-\d{2}$/.test(UI.ct||'')?UI.ct:'',Q='',F='all',T='out',E=null,PP='',FP='',PV={edu:UIP.edu=='a'?'a':'m',job:UIP.job=='a'?'a':'m'},WS=typeof UI.ws=='string'&&UI.ws?UI.ws:'cash',TF={from:'bkash',to:'cash'},WE=0,WV=0,WO=0,CV={don:S.ui?(UIC.don?1:0):(S.auto.on?1:0),bud:UIC.bud?1:0,goal:UIC.goal?1:0},CX={don:UIX.don?1:0,bud:UIX.bud?1:0,goal:UIX.goal?1:0},RV={},RT={};
 const saveUi=()=>{S.ui={cv:CV,cx:CX,sc:SC,cf:CF,ct:CT,pv:PV,ws:WS};save()};
 /* S.ui থেকে ভিউ-ভ্যারিয়েবলগুলো নতুন করে বানানো (পুল/রিস্টোরের পর) — নইলে পরের saveUi() পুরনো ভ্যারিয়েবল দিয়ে নতুন ui ওভাররাইট করত */
@@ -458,7 +470,7 @@ $.innerHTML=`<header><h1>হিসাব</h1><div class="tools"><div class="mn">
 <section class="card hero wide"><div class="hl">এখন আমার হাতে আছে</div><div class="big nm"><span class="cur">৳</span><span id="cu" data-v="${cashNow()}">${fmn(cashNow())}</span></div>${inc>0?`<div class="split nm"><i style="width:${Math.min(100,exp/inc*100)}%"></i></div>`:''}</section>
 ${wcard}
 <section class="card" id="nf"><h2>${ef?H('pen','হিসাব এডিট'):T=='tf'?H('swap','টাকা ট্রান্সফার'):H('plus','নতুন হিসাব')}${ef?' <span class="pill">'+bn(ef.d.slice(8))+' '+MON[+ef.d.slice(5,7)-1]+'</span>':''}</h2><form data-f="fin"><div class="seg f2"><button type="button" class="${T=='out'?'on':''}" data-ty="out">ব্যয়</button><button type="button" class="${T=='in'?'on':''}" data-ty="in">আয়</button><button type="button" class="${T=='tf'?'on':''}" data-ty="tf">ট্রান্সফার</button></div>
-${T=='tf'?tfm:`${T=='out'?pseg:''}<div class="f2 wl"><span class="ol">${T=='in'?'কোন অ্যাকাউন্টে যোগ হবে':'কোন অ্যাকাউন্ট থেকে খরচ'}</span>${wchips('w',ws)}</div><div class="f2"><input name="c" list="cl" placeholder="ক্যাটাগরি" aria-label="ক্যাটাগরি" autocomplete="off" enterkeyhint="next" value="${ef?ex(catFor(ef,T)):''}"><datalist id="cl"></datalist></div>
+${T=='tf'?tfm:`${T=='out'?pseg:''}<div class="f2 wl"><span class="ol">${T=='in'?'কোন অ্যাকাউন্টে যোগ হবে':'কোন অ্যাকাউন্ট থেকে খরচ'}</span>${wchips('w',ws)}</div><div class="f2"><input name="c" placeholder="ক্যাটাগরি" aria-label="ক্যাটাগরি" autocomplete="off" enterkeyhint="next" value="${ef?ex(catFor(ef,T)):''}"><datalist id="cl"></datalist></div>
 <input name="a" type="number" min="1" enterkeyhint="next" step="any" placeholder="টাকা" value="${ef?ef.a:''}" required><input name="d" type="date" aria-label="তারিখ (ঐচ্ছিক)" title="তারিখ (ঐচ্ছিক) — ফাঁকা রাখলে আজকের তারিখ" value="${ef?ef.d:isNow?key(now):mk+'-01'}"><input class="f2" name="n" enterkeyhint="done" placeholder="বিবরণ (ঐচ্ছিক)" value="${ef?ex(ef.n):''}"><button class="f2">${ef?'আপডেট করুন':'যোগ করুন'}</button>`}${ef?'<button type="button" class="g f2" data-a="conv">'+(ef.t=='out'?'আয় হিসেবে বদলান':'ব্যয় হিসেবে বদলান')+'</button><button type="button" class="g f2" data-a="cancel">বাতিল</button>':''}</form></section>
 ${oc}${pcs}${ac}${bc}
 ${gc}
@@ -467,7 +479,7 @@ ${gc}
 <section class="card wide k-ls"><h2><span id="lt">${H('list','এ মাসের তালিকা')}</span><span class="pill" id="cnt"></span></h2><div class="lsc"><div class="seg" id="scb"></div><div id="scr" style="display:contents"></div></div><div class="flt"><input id="q" type="search" placeholder="🔎 খুঁজুন" value="${Q}"><select id="ft"><option value="all">সব</option><option value="in"${F=='in'?' selected':''}>আয়</option><option value="out"${F=='out'?' selected':''}>ব্যয়</option></select><select id="fp"><option value="">সব খাত</option><option value="edu"${FP=='edu'?' selected':''}>🎓 পড়াশোনা</option><option value="job"${FP=='job'?' selected':''}>💼 চাকরি</option></select></div><div id="lst"></div>
 <div class="acts"><button class="g" data-a="csv">⬇️ CSV</button></div></section>
 </div>${sv&&!OE?'<div class="ftl"><button type="button" data-a="openedit">শুরুর হিসাব বদলান</button></div>':''}`;
-list();cu(cashNow());sg();}
+list();cu(cashNow());sg();sgN();}
 function list(){
 const mk=key(V).slice(0,7),q=Q.trim().toLowerCase();
 const mlo=mk+'-01',mhi=key(new Date(V.getFullYear(),V.getMonth()+1,0)),dv=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'');
@@ -497,7 +509,9 @@ if(T=='tf'){const a=+f.get('a'),fee=Math.max(0,+f.get('fee')||0),fr=TF.from,to=T
 const eo=E!=null?S.fin[E]:null,nmv=cname(f.get('c')),it={t:T,c:T=='in'?'oi':'o',a:+f.get('a'),n:f.get('n').trim(),d:f.get('d')||(eo&&eo.d)||((mk0)=>mk0==key(new Date()).slice(0,7)?key(new Date()):mk0+'-01')(key(V).slice(0,7))};if(nmv){if(eo&&!eo.cn&&eo.t==T&&C[eo.c]&&C[eo.c][1]==nmv)it.c=eo.c;else it.cn=nmv;bump(T,nmv,it.a)}if(T=='out'&&PP)it.p=PP;it.w=WM()[WS]&&!WM()[WS].h?WS:(S.wal.find(w=>!w.h)||{id:'cash'}).id;if(eo&&eo.tid)it.tid=eo.tid;if(E!=null&&S.fin[E])S.fin[E]=it;else S.fin.push(it);E=null;dClr();save();render()});
 $.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;SC=b.dataset.sc;if(SC=='c'&&!CF){CF=key(V).slice(0,7)+'-01';CT=key(new Date(V.getFullYear(),V.getMonth()+1,0))}saveUi();list()});
 $.addEventListener('change',e=>{if(e.target.id=='sf'||e.target.id=='st'){if(e.target.id=='sf')CF=e.target.value;else CT=e.target.value;saveUi();list()}});
-$.addEventListener('input',e=>{if(e.target.id=='q'){Q=e.target.value;list()}if(e.target.name=='c')sg()});
+$.addEventListener('input',e=>{if(e.target.id=='q'){Q=e.target.value;list()}if(e.target.name=='c')sg();if(e.target.name=='n')sgN()});
+$.addEventListener('focusin',e=>{if(e.target.name=='c')sg();if(e.target.name=='n')sgN()});
+$.addEventListener('keydown',e=>{const t=e.target;if(e.key=='ArrowDown'&&(t.name=='c'||t.name=='n')){t.name=='c'?sg():sgN();const b=t.parentNode.querySelector('.sgb .sgc');if(b){e.preventDefault();b.focus()}}});
 $.addEventListener('change',e=>{if(e.target.name=='c'&&e.target.form&&e.target.form.dataset.f=='fin'){const am=e.target.form.elements.a,x=getCat(T,cname(e.target.value));if(am&&x&&x.a&&!am.value)am.value=x.a}if(e.target.id=='ft'){F=e.target.value;list()}if(e.target.id=='fp'){FP=e.target.value;list()}});
 $.addEventListener('focusin',e=>{const t=e.target;if(t.name=='a'&&t.form&&t.form.dataset.f=='fin')try{t.select()}catch(x){}});
 $.addEventListener('keydown',e=>{const t=e.target;if(e.key!='Enter'||e.isComposing||!t.form||t.form.dataset.f!='fin')return;const nx={c:'a',a:'n'}[t.name];if(nx&&t.form.elements[nx]){e.preventDefault();t.form.elements[nx].focus()}});
@@ -519,7 +533,7 @@ if(D.unhs!=null){const uid=D.unhs;ask({t:'আয়-ব্যয় থেকে
 if(D.ed!=null){E=+D.ed;T=S.fin[E].t;PP=S.fin[E].p||'';WS=wid(S.fin[E]);render();const nf=document.getElementById('nf');if(nf)nf.scrollIntoView({behavior:'smooth',block:'center'});return}
 if(D.del!=null){const ent=S.fin[+D.del];ask({t:'হিসাবটি মুছবেন?',m:'মুছে ফেললে এটি আর ফেরানো যাবে না।',ok:'হ্যাঁ, মুছুন',danger:1}).then(y=>{if(!y)return;const ix=S.fin.indexOf(ent);if(ix>=0){S.fin.splice(ix,1);E=null;save();render()}});return}
 const a=D.a;
-if(a=='wmenu'){WO=WO?0:1;const c=document.querySelector('.k-wal');if(c){c.classList.toggle('wo',!!WO);const g=c.querySelector('[data-a=wmenu]');if(g)g.setAttribute('aria-expanded',!!WO)}return}
+if(a=='wmenu'){WO=WO?0:1;vPut();const c=document.querySelector('.k-wal');if(c){c.classList.toggle('wo',!!WO);const g=c.querySelector('[data-a=wmenu]');if(g)g.setAttribute('aria-expanded',!!WO)}return}
 if(a=='wedit'){WO=0;WE=1;WV=0;render();return}
 if(a=='wvis'){WO=0;WV=1;WE=0;render();return}
 if(a=='wvclose'){WV=0;return render()}
@@ -562,6 +576,8 @@ const fpOf=f=>f?[f.d,f.a,f.t,f.n||'',f.cn||f.c||'',f.w||''].join('|'):'';
 function fpFind(p,i){if(!p)return null;const n=S.fin.length;if(i!=null&&i>=0&&i<n&&fpOf(S.fin[i])===p)return i;let b=null;for(let k=0;k<n;k++)if(fpOf(S.fin[k])===p&&(b==null||Math.abs(k-(i||0))<Math.abs(b-(i||0))))b=k;return b}
 const vSnap=()=>({m:key(V).slice(0,7),q:Q,f:F,fp:FP,t:T,pp:PP,tf:{from:TF.from,to:TF.to},we:WE,wv:WV,wo:WO,oe:OE,e:E!=null&&S.fin[E]?{i:E,p:fpOf(S.fin[E])}:null});
 const isBase=s=>!!s&&!s.q&&s.f=='all'&&!s.fp&&!s.e&&!s.we&&!s.wv&&!s.wo&&!s.oe&&s.t!='tf';
+const vLayer=s=>[s.e?'e'+s.e.p:'',s.we?'we':'',s.wv?'wv':'',s.wo?'wo':'',s.oe?'oe':'',s.t=='tf'?'tf':''].filter(Boolean).join(',');
+const vClosed=v=>{const c=Object.assign({},v);delete c.y;c.we=0;c.wv=0;c.wo=0;c.oe=0;c.e=null;return c};
 function vApply(v){if(!v||typeof v!=='object')return;
   if(/^\d{4}-\d\d$/.test(v.m||''))V=new Date(+v.m.slice(0,4),+v.m.slice(5,7)-1,1);
   Q=typeof v.q=='string'?v.q:'';F=typeof v.f=='string'&&v.f?v.f:'all';FP=typeof v.fp=='string'?v.fp:'';T=v.t=='in'||v.t=='tf'?v.t:'out';PP=v.pp=='edu'||v.pp=='job'?v.pp:'';
@@ -573,7 +589,7 @@ const vAll=()=>{try{const o=JSON.parse(localStorage.getItem(VK)||'{}');return o&
 function vPut(){const s=vSnap(),y=scrollY;
   try{const a=vAll();a[VP]=Object.assign({y},s);localStorage.setItem(VK,JSON.stringify(a))}catch(e){}
   try{const h=history.state,hv=h&&h.v;
-    if(hv&&isBase(hv)&&!isBase(s)&&!POP){history.pushState({v:s,y,s:1},'');vt=Date.now()}      /* খোলা/এডিট/সার্চ/ফিল্টার = এক ধাপ: Back আগে সেটা বন্ধ করে */
+    if(hv&&!POP&&((isBase(hv)&&!isBase(s))||(vLayer(s)&&vLayer(s)!==vLayer(hv)))){history.pushState({v:s,y,s:1},'');vt=Date.now()}      /* খোলা/এডিট/সার্চ/ফিল্টার = এক ধাপ: Back আগে সেটা বন্ধ করে */
     else if(Date.now()-vt>300){history.replaceState({v:s,y,s:h&&h.s?1:0},'');vt=Date.now()}
     else{clearTimeout(vh);vh=setTimeout(vPut,320)}}catch(e){}}
 const dClr=()=>{try{sessionStorage.removeItem(DKY)}catch(e){}};
@@ -599,7 +615,7 @@ addEventListener('pagehide',vPut);
 
 seedCats();seedWal();autoRun();
 try{history.scrollRestoration='manual'}catch(e){}
-let RES=0;{const hs0=history.state&&history.state.v,nt=navT(),sv=vAll()[VP];const v0=hs0||((nt=='reload'||nt=='back_forward')&&sv?sv:null);if(v0){vApply(v0);RES=1}}
+let RES=0;{const hs0=history.state&&history.state.v,nt=navT(),sv=vAll()[VP];const v0=hs0||sv||null;if(v0){vApply(v0);RES=1;if(!hs0&&vLayer(v0))try{history.replaceState({v:vClosed(v0),y:0,s:0},'')}catch(e){}}}
 render();{const st=history.state,y=st&&st.y!=null?st.y:((vAll()[VP]||{}).y||0);if(RES&&y>0)requestAnimationFrame(()=>scrollTo(0,y))}setInterval(tick,15000);
 </script><script src="pwa.js"></script></body></html>
 

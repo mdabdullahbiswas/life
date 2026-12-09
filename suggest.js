@@ -9,12 +9,20 @@
 if(window.__hsync)return;window.__hsync=1;
 const CK='dl_sync',DK='dl',SK='dl_sg';
 /* শুধু এই ডিভাইসের জিনিস — সিঙ্ক হয় না */
-const LOCAL={notif:1,url:1,lastBak:1,tn:1,tp:1};
-const SKIP={'st/run':1,'st/sel':1,'st/mode':1};
+const LOCAL={notif:1,url:1,lastBak:1,tn:1,tp:1,ui:1,pplOpen:1,itOpen:1,tkOpen:1,edOpen:1}; /* ui/*Open = শুধু ভিউ-অবস্থা, কখনো সিঙ্ক হয় না */
+const SKIP={'st/run':1,'st/sel':1,'st/mode':1,'ts/ed':1}; /* ts/ed = তাসবিহ এডিটের সাময়িক অবস্থা, সিঙ্ক হবে না */
 /* কোন কী শিটের কোন ট্যাবে যাবে (বাকি সব settings-এ) */
 const TABS={tasks:'tasks',done:'tasks',fin:'hisab',goal:'hisab',bud:'hisab',hide:'hisab',pr:'namaz',qaza:'namaz',ts:'namaz',
-  fast:'roza',rf:'roza',rq:'roza',ho:'roza',loc:'roza',fn:'roza',ram:'roza',bags:'bags',st:'study'};
+  fast:'roza',rf:'roza',rq:'roza',ho:'roza',loc:'roza',fn:'roza',ram:'roza',bags:'bags',st:'study',led:'invoice',ppl:'invoice',inv:'invoice',open:'hisab',wal:'hisab',tf:'hisab'};
 const tabOf=k=>TABS[k.split(/[\/#]/)[0]]||'settings';
+/* সারির পরিচয় = বিষয়বস্তুর হ্যাশ + ট্যাব। আগে ভুল ট্যাবে (যেমন settings) গেছে এমন সারি নতুন ট্যাবে আবার যাবে */
+const sig=(k,v)=>hs(v)+'@'+tabOf(k);
+/* পুরনো সিঙ্ক (hs) ও মাঝের সংস্করণ (hs@ট্যাব) — দুই ধরনের সংরক্ষিত হ্যাশই সমান ধরা হয়, তাই ভুয়া 'পেন্ডিং' বা পুরো ডাটা আবার পাঠানো হয় না */
+const hb=s=>{s=String(s);const i=s.indexOf('@');return i<0?s:s.slice(0,i)};
+const same=(s,v)=>s!=null&&hb(s)===hs(v);
+const isLocalK=k=>!!LOCAL[unesc(String(k).split(/[\/#]/)[0])];
+function blank(s){let v;try{v=JSON.parse(s)}catch(e){return false}const z=x=>x==null||x===''||x===0||x===false||(Array.isArray(x)&&x.every(z))||(isObj(x)&&Object.keys(x).every(k=>z(x[k])));return z(v)}
+const nj=x=>{try{return JSON.stringify(JSON.parse(x))}catch(e){return null}};
 
 const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const esc=s=>String(s).replace(/[%\/#~]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'));
@@ -70,56 +78,75 @@ async function call(c,body){
 
 async function run(c){
   const dl=getAll(),rows=flat(dl);
-  let sh=c.sh||{},since=c.since||0,off=c.off||0;
+  let sh=Object.assign({},c.sh||{}),since=c.since||0,off=c.off||0;
   /* ব্রাউজারের ডাটা মুছে গেলে শিটের ডাটা মুছে ফেলা নয় — উল্টো শিট থেকে ফিরিয়ে আনা */
   if(!Object.keys(dl).filter(k=>k!=='sg').length&&Object.keys(sh).length){sh={};since=0}
-  const first=!c.init,T=Date.now()+off,cur={},out=[];
-  /* প্রথম সিঙ্কে (নতুন ডিভাইস) লোকাল সারি 'খুব পুরনো' ধরা হয়, তাই শিটে আগে থেকে থাকা তথ্য জেতে */
-  for(const k in rows){const h=hs(rows[k]);cur[k]=h;if(sh[k]!==h)out.push({k,tab:tabOf(k),v:rows[k],u:first?1:T,d:0})}
-  for(const k in sh)if(!(k in rows))out.push({k,tab:tabOf(k),v:'',u:T,d:1});
+  /* এখন যেগুলো লোকাল-কী (ভিউ-অবস্থা): শিটে ডিলিট না পাঠিয়ে চুপচাপ বাদ */
+  for(const k in sh)if(isLocalK(k))delete sh[k];
+  const first=!c.init,T=Date.now()+off,out=[],dirty={};
+  /* dirty = লোকালে বদলেছে কিন্তু শিট এখনো নিশ্চিত করেনি। প্রথম সিঙ্কে ফাঁকা/ডিফল্ট সারি dirty নয় (শিট জেতে), বাকি সব লোকাল সারি dirty (লোকাল জেতে) */
+  for(const k in rows){
+    if(!same(sh[k],rows[k])){const bl=first&&blank(rows[k]);if(!bl)dirty[k]=1;out.push({k,tab:tabOf(k),v:rows[k],u:bl?1:T,d:0})}
+    else if(sh[k]!==sig(k,rows[k]))sh[k]=sig(k,rows[k])}          /* পুরনো হ্যাশ → নতুন ফরম্যাটে নীরব মাইগ্রেশন, কিছু পাঠানো হয় না */
+  for(const k in sh)if(!(k in rows)){dirty[k]=1;out.push({k,tab:tabOf(k),v:'',u:T,d:1})}
 
-  const pulled=[],N=Math.max(1,Math.ceil(out.length/400));
+  const srv={},N=Math.max(1,Math.ceil(out.length/400));let pn=0;
   for(let i=0;i<N;i++){
     const j=await call(c,{a:'sync',since,dev:c.dev,rows:out.slice(i*400,i*400+400)});
-    if(!j||!j.ok)throw new Error((j&&j.err)||'সার্ভার ত্রুটি');
-    since=j.rev;off=j.now-Date.now();pulled.push(...j.rows)}
+    if(!j||!j.ok)throw new Error((j&&j.err)||'সার্ভার ত্রুটি');   // কোনো চাঙ্ক ব্যর্থ হলে কিছুই 'সিঙ্কড' চিহ্নিত হয় না
+    since=j.rev;off=j.now-Date.now();(j.rows||[]).forEach(r=>{srv[r.k]=r;pn++})}
 
-  /* শিট থেকে আসা বদল লোকালে বসানো */
-  const dl2=getAll(),cur2=flat(dl2),nsh=Object.assign({},sh);let changed=0,chSG=0;
-  out.forEach(r=>{if(r.d)delete nsh[r.k];else nsh[r.k]=cur[r.k]});
-  for(const r of pulled){
-    const nowH=r.k in cur2?hs(cur2[r.k]):null,wasH=r.k in cur?cur[r.k]:null;
-    if(nowH!==wasH)continue;                         // পাঠানোর সময়ে লোকালে আবার বদলেছে → লোকালটা নতুন, পরের রাউন্ডে যাবে
-    const isSG=r.k.slice(0,3)==='sg/';
-    if(r.d){if(nowH!==null){setRow(dl2,r.k,null,1);if(isSG)chSG=1;else changed=1}delete nsh[r.k];continue}
+  /* ফলাফল প্রয়োগ */
+  const dl2=getAll(),cur2=flat(dl2),nsh=Object.assign({},sh),retry={};let changed=0,chSG=0;
+  /* পাঠানো সারি: সার্ভার একই মান (বা কিছুই নয়) ফেরত দিলে নিশ্চিত (ack)। অন্য মান ফেরত দিলে এবং লোকাল dirty হলে — লোকাল থাকে, পেন্ডিং থাকে, পরের রাউন্ডে নতুন টাইমস্ট্যাম্পে আবার যায় */
+  out.forEach(r=>{const s=srv[r.k],cf=!!s&&(r.d?!s.d:(!!s.d||nj(s.v)!==nj(r.v)));
+    if(cf&&dirty[r.k]){retry[r.k]=1;return}
+    if(r.d)delete nsh[r.k];else if(!cf)nsh[r.k]=sig(r.k,r.v)});
+  for(const k in srv){const r=srv[k];
+    if(isLocalK(k)||dirty[k])continue;                 // ভিউ-কী ও পেন্ডিং লোকাল বদল (ডিলিটসহ) কখনো ওভাররাইট হয় না
+    const nowH=k in cur2?hs(cur2[k]):null,wasH=k in rows?hs(rows[k]):null;
+    if(nowH!==wasH)continue;                           // পাঠানোর সময়ে লোকালে আবার বদলেছে → লোকালটা নতুন, পরের রাউন্ডে যাবে
+    const isSG=k.slice(0,3)==='sg/';
+    if(r.d){if(nowH!==null){setRow(dl2,k,null,1);if(isSG)chSG=1;else changed=1}delete nsh[k];continue}
     let val;try{val=JSON.parse(r.v)}catch(e){continue}   // শিটে হাতে ভুল JSON লিখলে সারিটা এড়িয়ে যাবে
     const cv=JSON.stringify(val),h=hs(cv);
-    if(nowH!==h){setRow(dl2,r.k,val,0);if(isSG)chSG=1;else changed=1}
-    nsh[r.k]=h}
+    if(nowH!==h){setRow(dl2,k,val,0);if(isSG)chSG=1;else changed=1}
+    nsh[k]=sig(k,cv)}
   const sg2=isObj(dl2.sg)?dl2.sg:{};delete dl2.sg;
   /* সাজেশন বদলালে পেজ রিলোড লাগে না — শুধু 'dl_sg' নতুন করে লিখি */
   if(chSG){applyingSG=1;try{rawSet.call(localStorage,SK,JSON.stringify(sg2))}finally{applyingSG=0}}
   if(changed){applying=1;try{rawSet.call(localStorage,DK,JSON.stringify(dl2))}finally{applying=0}}
-  const c2=cfg();Object.assign(c2,{sh:nsh,since,off,init:1,dev:c.dev});put(c2);
-  return{ok:true,changed,pushed:out.length,pulled:pulled.length}}
+  const c2=cfg();if(c2.url&&c2.url===c.url){Object.assign(c2,{sh:nsh,since,off,init:1,dev:c.dev});put(c2)}
+  return{ok:true,changed,pushed:out.length,pulled:pn,retry:Object.keys(retry).length}}
 
 const typing=()=>{const a=document.activeElement;return !!a&&(/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)&&a.type!=='checkbox'&&a.type!=='button'||a.isContentEditable)};
+/* শিট থেকে ডাটা এলে: পেজ নিজে 'hsyncdata' ইভেন্টে preventDefault() করলে সে নিজেই জায়গায় রি-রেন্ডার করে (রিলোড নেই); না করলে আগের মতো রিলোড */
+function applied(){let ev=null;try{ev=new CustomEvent('hsyncdata',{cancelable:true});window.dispatchEvent(ev)}catch(e){ev=null}
+  if(ev&&ev.defaultPrevented)return;refresh()}
 function refresh(){
   if(typing()){setTimeout(refresh,4000);return}
   try{const t=+sessionStorage.getItem('hs_r')||0;if(Date.now()-t<8000){setTimeout(refresh,8000);return}sessionStorage.setItem('hs_r',String(Date.now()))}catch(e){}
   location.reload()}
 
+const PID=Math.random().toString(36).slice(2,8);let rN=0;
 async function sync(manual){
   let c=cfg();
   if(!c.url||!c.token)return{ok:false,err:'URL বা টোকেন দেওয়া হয়নি'};
-  if(busy){again=1;return{ok:false,err:'আগের সিঙ্ক চলছে'}}
-  if(!manual&&navigator.onLine===false)return{ok:false,err:'অফলাইন'};
-  busy=1;let res;
-  try{res=await run(c)}catch(e){res={ok:false,err:msg(e)}}
+  if(busy){again=1;return{ok:false,err:'আগের সিঙ্ক চলছে',busy:1}}
+  if(!manual&&navigator.onLine===false)return{ok:false,err:'অফলাইন',off:1};
+  /* একাধিক ট্যাব/পেজ একসাথে সিঙ্ক চালালে sh/since একে অপরকে মুছে দেয় — তাই dl_sync-এ হালকা লক */
+  if(c.run&&c.rid!==PID&&Date.now()-c.run<35000){sched(4000);return{ok:false,err:'আগের সিঙ্ক চলছে',busy:1}}
+  c.run=Date.now();c.rid=PID;put(c);
+  if(cfg().rid!==PID){sched(4000);return{ok:false,err:'আগের সিঙ্ক চলছে',busy:1}}
+  busy=1;fire();let res;
+  try{res=await run(c)}catch(e){res={ok:false,err:msg(e),tr:(e&&e.name==='AbortError')||(e instanceof TypeError)}}
   busy=0;
-  c=cfg();c.lastTry=Date.now();if(res.ok){c.lastOk=c.lastTry;c.err=''}else c.err=res.err;put(c);
+  c=cfg();
+  if(c.url){c.run=0;c.lastTry=Date.now();if(res.ok){c.lastOk=c.lastTry;c.err='';c.tr=0;c.st='ok'}else{c.err=res.err;c.tr=res.tr?1:0;c.st=res.tr?'retry':'error'}put(c)}
   fire();
-  if(res.changed)refresh();
+  if(res.changed)applied();
+  if(res.ok&&res.retry&&rN++<4)sched(2000);else if(res.ok)rN=0;       // সার্ভার অন্য মান ফেরত দিলে লোকালটা নতুন টাইমস্ট্যাম্পে আবার পাঠাই (সীমিত বার)
+  if(!res.ok&&res.tr)sched(30000);                                     // সাময়িক সমস্যা: নিজে থেকে আবার চেষ্টা
   if(again){again=0;sched(800)}
   return res}
 
@@ -137,12 +164,15 @@ function setup(url,token){
   if(token.length<8)return{ok:false,err:'টোকেন অন্তত ৮ অক্ষরের দিন'};
   const c=cfg();
   if(c.url!==url){c.sh={};c.since=0;c.init=0;c.off=0}      // নতুন শিট হলে নতুন করে শুরু
-  c.url=url;c.token=token;c.dev=c.dev||Math.random().toString(36).slice(2,10);c.err='';put(c);fire();return{ok:true}}
+  c.url=url;c.token=token;c.dev=c.dev||Math.random().toString(36).slice(2,10);c.err='';c.tr=0;c.run=0;put(c);fire();return{ok:true}}
 function clear(){const c=cfg();put({dev:c.dev});fire()}
 function status(){
-  const c=cfg();let pending=0;
-  if(c.url){const rows=flat(getAll()),sh=c.sh||{};for(const k in rows)if(sh[k]!==hs(rows[k]))pending++;for(const k in sh)if(!(k in rows))pending++}
-  return{on:!!(c.url&&c.token),url:c.url||'',token:c.token||'',lastOk:c.lastOk||0,err:c.err||'',busy:!!busy,pending}}
+  const c=cfg(),on=!!(c.url&&c.token);let pending=0;
+  if(c.url){const rows=flat(getAll()),sh=c.sh||{};for(const k in rows)if(!same(sh[k],rows[k]))pending++;for(const k in sh)if(!(k in rows)&&!isLocalK(k))pending++}
+  const bz=!!busy||!!(c.run&&Date.now()-c.run<35000),offl=navigator.onLine===false;
+  /* off | ok | syncing | retry | error — URL+টোকেন থাকলে কখনো 'off' নয় */
+  const state=!on?'off':bz?'syncing':offl?'retry':(c.st||(c.err?(c.tr?'retry':'error'):'ok'));
+  return{on,url:c.url||'',token:c.token||'',lastOk:c.lastOk||0,lastTry:c.lastTry||0,err:c.err||'',busy:bz,pending,state}}
 
 window.hayatSync={sync,setup,clear,status,_flat:flat,_setRow:setRow};
 
