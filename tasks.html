@@ -231,6 +231,21 @@ button.wkrow:hover{filter:none;box-shadow:none;background:color-mix(in srgb,var(
 .wkrow span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wkrow span:last-child{flex:none;color:var(--m);font-size:12.5px}
 .wkempty{color:var(--m);font-size:13px;line-height:1.5}
+
+/* সব কাজ: প্রিমিয়াম কমপ্যাক্ট */
+.allc{padding:16px 18px}.allc h2{margin-bottom:8px}
+.atrow{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--b)}
+.atrow:last-child{border-bottom:0;padding-bottom:2px}
+.atic{flex:none;width:40px;height:40px;display:grid;place-items:center;border-radius:13px;font-family:"Noto Serif Bengali",serif;font-size:17px;font-weight:700;color:#1F1608;background:linear-gradient(135deg,var(--a2),var(--a));box-shadow:0 8px 16px -10px var(--sh)}
+.atm{flex:1;min-width:0}
+.atm>b{display:block;font-size:16px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.atmeta{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:4px}
+.atmeta span{padding:2px 9px;border-radius:99px;font-size:12.5px;line-height:1.45;color:var(--m);background:color-mix(in srgb,var(--a) 8%,transparent);border:1px solid color-mix(in srgb,var(--a) 22%,transparent)}
+.atbt{display:flex;flex:none;gap:6px}
+.atbt .x{width:44px;height:44px;border:1px solid var(--b);background:color-mix(in srgb,var(--t) 3%,var(--sf));font-size:16px}
+.atbt .x.ed{color:var(--p)}
+.atempty{padding:10px 2px 4px;color:var(--m);font-size:14px}
+@media(max-width:620px){.allc{padding:14px}.atrow{gap:10px;padding:9px 0}.atic{width:36px;height:36px;border-radius:12px;font-size:15px}.atbt{gap:4px}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -416,7 +431,7 @@ ${et?`<div class="ebn">${ex(et.title)}<button type="button" class="x" data-a="ca
 <select name="rm" aria-label="রিমাইন্ডার">${[['','রিমাইন্ডার নয়'],['0','সময়ে'],['10','১০ মিনিট আগে'],['60','১ ঘণ্টা আগে'],['1440','১ দিন আগে']].map(([v,l])=>`<option value="${v}"${String(fv.rm==null?'':fv.rm)==v?' selected':''}>${l}</option>`).join('')}</select><input name="note" placeholder="নোট" value="${ex(fv.note||'')}" style="flex:2 1 160px"><div class="sbx"><div class="sbh"><div class="m">উপকাজ</div><small>ক্লিক করে বদলান</small></div><div id="sbl" class="sbl">${(fv.subs||[]).map(s=>chip(s.t,s.id)).join('')}</div><div class="sba"><input id="subn" placeholder="উপকাজের নাম" maxlength="120"><button type="button" data-a="subadd" aria-label="উপকাজ যোগ" title="উপকাজ যোগ">＋</button></div></div>
 <button>${et?'আপডেট করুন':'যোগ করুন'}</button>${et?'<button type="button" class="g" data-a="cancel">বাতিল</button>':''}</form></div></section>
 <section class="card wide c3"><div class="fold-h"><h2>বাকি কাজ <span class="pill${od.length?' bad':''}">${bn(od.length)}</span></h2><button type="button" class="fold-tgl" data-a="odtgl" aria-expanded="${ODOPEN?'true':'false'}" aria-controls="od-body"><span>${ODOPEN?'বন্ধ করুন':'দেখুন'}</span><span class="chv">▾</span></button></div><div id="od-body"${ODOPEN?'':' hidden'}>${od.length?odH+(od.length>1?'<div style="margin-top:10px"><button type="button" class="g" data-a="skipall">সব বাদ দিন</button></div>':''):'<div class="m" style="margin-top:10px">কোনো বাকি কাজ নেই</div>'}</div></section>
-<section class="card wide c4"><h2>সব কাজ <span class="pill">${bn(S.tasks.length)} টি</span></h2>${S.tasks.length?S.tasks.map(t=>`<div class="row"><span>${ex(t.title)}<span class="m"> · ${t.time?tf(t.time)+' · ':''}${t.end?dt(t)+' – '+bn(+t.end.slice(8))+' '+MON[+t.end.slice(5,7)-1]+' পর্যন্ত':t.type=='once'?dt(t):lbl(t)+' · শুরু '+dt(t)}${(t.subs||[]).length?' · উপকাজ '+bn(t.subs.length)+' টি':''}${bp(t)}</span></span><span style="display:flex;flex:none"><button class="x ed" data-a="edit" data-i="${t.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="del" data-i="${t.id}" aria-label="মুছুন">✕</button></span></div>`).join(''):'<div class="m">কোনো কাজ নেই</div>'}</section>
+<section class="card wide c4 allc"><h2>সব কাজ <span class="pill">${bn(S.tasks.length)} টি</span></h2>${S.tasks.length?S.tasks.map(t=>{const meta=[t.time?tf(t.time):'',t.end?dt(t)+' – '+bn(+t.end.slice(8))+' '+MON[+t.end.slice(5,7)-1]+' পর্যন্ত':t.type=='once'?dt(t):lbl(t)+' · শুরু '+dt(t),(t.subs||[]).length?'উপকাজ '+bn(t.subs.length)+' টি':'',bp(t).replace(/^ · /,'')].filter(Boolean);return `<div class="atrow"><span class="atic" aria-hidden="true">${ex([...String(t.title||'ক')][0]||'ক')}</span><span class="atm"><b>${ex(t.title)}</b><span class="atmeta">${meta.map(x=>`<span>${ex(x)}</span>`).join('')}</span></span><span class="atbt"><button class="x ed" data-a="edit" data-i="${t.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="del" data-i="${t.id}" aria-label="মুছুন" title="মুছুন">✕</button></span></div>`}).join(''):'<div class="atempty">কোনো কাজ নেই</div>'}</section>
 <section class="card c6"><h2>আগামী ৭ দিন <span class="pill">${bn(week.reduce((n,x)=>n+x.L.length+x.M.length,0))} টি</span></h2>${week.map(({d,L,M},i)=>{const n=L.length+M.length;return `<div class="wk${i==0?' today':''}"><div class="wkd"><b>${bn(d.getDate())}</b><span>${DAY[d.getDay()].slice(0,3)}</span></div><div class="wkm"><div class="wkh"><span>${i==0?'আজ':i==1?'আগামীকাল':DAY[d.getDay()]} · ${bn(d.getDate())} ${MON[d.getMonth()]}</span>${n?`<span class="wkc">${bn(n)} টি</span>`:''}</div>${n?L.map(t=>`<button type="button" class="wkrow" data-a="edit" data-i="${t.id}" title="কাজটি খুলুন"><span>${ex(t.title)}</span><span>${t.time?tf(t.time):''}</span></button>`).join('')+HX.weekRows(M):'<div class="wkempty">ফাঁকা</div>'}</div></div>`}).join('')}</section>
 <section class="card wide c5"><h2>পরিসংখ্যান</h2><div class="st"><div><div class="m">আজ সম্পন্ন</div><b>${bn(pct)}%</b></div><div><div class="m">টানা পূর্ণ দিন</div><b>${bn(streak(now))}</b></div></div></section>
 </div>`;if(sy>0)window.scrollTo(0,sy);$.classList.add('rd');armTkIdle();armOdIdle()}
