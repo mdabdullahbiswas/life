@@ -253,16 +253,12 @@ button.go:hover{box-shadow:0 12px 24px -14px var(--sh)}
 .rc span{letter-spacing:.3px}
 button.opt{padding:6px 15px;font-weight:600}
 button.opt.on{box-shadow:none}
-/* সাপ্তাহিক চার্ট ও হিটম্যাপ */
+/* সাপ্তাহিক চার্ট */
 .wk{height:96px;gap:10px;margin-top:2px}.wk .wb{min-height:3px}.wk .wb.td{box-shadow:0 6px 14px -6px var(--sh)}@media (max-width:560px){.wk{height:84px;gap:6px}}
 .wbw{background:none;border-bottom:1px solid var(--b);border-radius:0}
 .wb{width:44%;max-width:30px;border-radius:6px 6px 0 0;opacity:.5}
 .wb.td{opacity:1;box-shadow:none}
 .wb.ok{background:linear-gradient(180deg,#4fd7a0,#1f9d6b)}
-.hm5{gap:7px}
-.hx{height:30px;border-radius:7px}
-.hx.l4{box-shadow:none}
-.hx.td{outline:1.5px solid var(--t);outline-offset:2px}
 .dy span{padding:6px 14px;font-weight:600}
 .srow.on{box-shadow:inset 2px 0 0 var(--a);background:color-mix(in srgb,var(--a) 10%,transparent)}
 .stk{height:6px}
@@ -310,7 +306,8 @@ button.opt.on{box-shadow:none}
 .exg{display:flex;justify-content:center;padding:6px 0;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--m);background:color-mix(in srgb,var(--a) 5%,transparent);border-bottom:1px solid var(--b)}
 .exg span.ok{color:#1f9d6b}
 :root[data-d="1"] .exg span.ok{color:#4fd7a0}
-.exe0{padding:28px 12px;text-align:center;color:var(--m);font-size:14px}
+.exe0{padding:18px 12px;text-align:center;color:var(--m);font-size:14px}
+.ex{padding:10px 8px 10px 14px;gap:12px}.exd{min-width:44px;padding-right:12px}.exd b{font-size:22px}.exn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.exm{flex-wrap:nowrap;overflow:hidden;margin-top:2px}
 .exp{margin-top:22px}
 .exp .spt{margin:0 0 12px;padding:0;border:0;font-size:12px;letter-spacing:.6px;color:var(--m)}
 .exf{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
@@ -518,17 +515,19 @@ ${wsTot?`<div class="stk">${ids.map((id,j)=>wsAll[j]?`<i style="flex:${wsAll[j]}
 <form class="sjf" data-f="sj"><input name="n" maxlength="30" placeholder="বিষয়ের নাম" required><button>যোগ করুন</button></form></section>`;
 
  const ex=[...D.exams].sort((a,b)=>(a.d+(a.t||''))<(b.d+(b.t||''))?-1:1);
+ const exDone=e=>!!((S.done&&S.done[e.d]||{})['ex'+e.id]); /* কাজ পেজের টিকের সাথে একই done ডেটা */
  const exGap=(p,e)=>{if(!p||p.d<K)return '';const g=Math.round((new Date(e.d+'T00:00')-new Date(p.d+'T00:00'))/864e5)-1;
   return `<div class="exg"><span class="${g>=2?'ok':''}">${g<0?'একই দিনে':g==0?'ছুটি নেই':bn(g)+' দিন ছুটি'}</span></div>`};
  const exRow=e=>{if(EXED!=null&&e.id==EXED)return `<div class="ex ed">${exForm('exe',e)}</div>`;
   const dt=new Date(e.d+'T00:00'),n=Math.round((dt-new Date(K+'T00:00'))/864e5),lb=n<0?'শেষ হয়েছে':n==0?'আজ':n==1?'আগামীকাল':bn(n)+' দিন বাকি',cs=n<0?'':n<=3?'bad':n<=7?'wn':'',tt=fmT(e.t);
-  return `<div class="ex ${n<0?'ps':''}"><div class="exd"><b>${bn(dt.getDate())}</b><small>${MON[dt.getMonth()]}</small></div><div class="exb"><div class="exn">${esc(e.n)}</div><div class="exm"><span class="ct">${WFD[dt.getDay()]}</span>${tt?`<span class="ct">${IC.clk}${tt}</span>`:''}${e.r?`<span class="ct">${IC.door}রুম ${esc(e.r)}</span>`:''}<span class="pill pm ${cs}">${lb}</span></div></div><span class="pill pd ${cs}">${lb}</span><div class="exz"><button class="x ib" data-a="ee" data-i="${e.id}" aria-label="এডিট করুন">${IC.ed}</button><button class="x ib dl" data-a="ed" data-i="${e.id}" aria-label="মুছুন">${IC.del}</button></div></div>`};
- const nxE=ex.find(e=>e.d>=K);
+  return `<div class="ex ${n<0?'ps':''}"><input type="checkbox" class="chk" data-a="exdone" data-i="${e.id}" data-k="${e.d}" aria-label="পরীক্ষা সম্পন্ন" title="সম্পন্ন হলে টিক দিন"><div class="exd"><b>${bn(dt.getDate())}</b><small>${MON[dt.getMonth()]}</small></div><div class="exb"><div class="exn">${esc(e.n)}</div><div class="exm"><span class="ct">${WFD[dt.getDay()]}</span>${tt?`<span class="ct">${IC.clk}${tt}</span>`:''}${e.r?`<span class="ct">${IC.door}রুম ${esc(e.r)}</span>`:''}<span class="pill pm ${cs}">${lb}</span></div></div><span class="pill pd ${cs}">${lb}</span><div class="exz"><button class="x ib" data-a="ee" data-i="${e.id}" aria-label="এডিট করুন">${IC.ed}</button><button class="x ib dl" data-a="ed" data-i="${e.id}" aria-label="মুছুন">${IC.del}</button></div></div>`};
+ const nxE=ex.find(e=>e.d>=K&&!exDone(e));
  const dd=(x,y)=>Math.round((new Date(y+'T00:00')-new Date(x+'T00:00'))/864e5),fd=d=>{const t=new Date(d+'T00:00');return bn(t.getDate())+' '+MON[t.getMonth()]};
  let top='';
  if(nxE){const n=dd(K,nxE.d),dt=new Date(nxE.d+'T00:00'),tt=fmT(nxE.t);
   top=`<div class="exh"><div class="exhn"><b>${n==0?'আজ':bn(n)}</b>${n>0?'<small>দিন বাকি</small>':''}</div><div class="exhb"><div class="exhl">পরবর্তী পরীক্ষা</div><div class="exht">${esc(nxE.n)}</div><div class="exhm"><span>${WFD[dt.getDay()]}, ${fd(nxE.d)}</span>${tt?`<span>${IC.clk}${tt}</span>`:''}${nxE.r?`<span>${IC.door}রুম ${esc(nxE.r)}</span>`:''}</div></div></div>`}
- const exams=`<section class="card exc"><h2>পরীক্ষা</h2>${top}${ex.length?`<div class="exl">${ex.map((e,i)=>exGap(ex[i-1],e)+exRow(e)).join('')}</div>`:'<div class="exl"><div class="exe0">কোনো পরীক্ষা নেই</div></div>'}
+ const exUp=ex.filter(e=>e.id==EXED||(e.d>=K&&!exDone(e)));
+ const exams=`<section class="card exc"><h2>পরীক্ষা ${exUp.length?`<span class="pill">${bn(exUp.length)}টি বাকি</span>`:''}</h2>${top}${exUp.length?`<div class="exl">${exUp.map((e,i)=>exGap(exUp[i-1],e)+exRow(e)).join('')}</div>`:`<div class="exl"><div class="exe0">${ex.length?'সামনে কোনো পরীক্ষা নেই':'কোনো পরীক্ষা নেই'}</div></div>`}
 <div class="exp"><div class="spt">নতুন পরীক্ষা</div>${exForm('ex')}</div></section>`;
 
  /* বই পড়া */
@@ -553,7 +552,7 @@ ${D.bk.length?`<div class="bks">${bkAll.map(bkRow).join('')}</div>`:'<div class=
  const due=D.rt.filter(r=>r.d.includes(dow)).sort((a,b)=>(a.t||'99')<(b.t||'99')?-1:1);
  const rdn=D.rd[K]||{},rdone=due.filter(r=>rdn[r.id]).length,rpct=due.length?rdone/due.length:0;
  const later=D.rt.filter(r=>!r.d.includes(dow));
- const nx=ex.find(e=>e.d>=K),nxn=nx?Math.round((new Date(nx.d+'T00:00')-new Date(K+'T00:00'))/864e5):0;
+ const nx=ex.find(e=>e.d>=K&&!exDone(e)),nxn=nx?Math.round((new Date(nx.d+'T00:00')-new Date(K+'T00:00'))/864e5):0;
  const msg=pct>=100?'আজকের লক্ষ্য পূরণ হয়েছে।':(tdm==0&&!rdone)?'':'লক্ষ্যে পৌঁছাতে আর '+fm(D.goal-tdm)+' বাকি।';
 
  const hero=`<section class="card hero wide"><div><div class="m">${bn(now.getDate())} ${MON[now.getMonth()]} ${bn(now.getFullYear())}</div><div class="hd">${WFD[dow]}</div><div class="hmsg">${msg}</div><div class="hcs">${st?`<span class="pill">${bn(st)} দিনের ধারা</span>`:''}${nx?`<span class="pill ${nxn<=7?'bad':''}">${esc(nx.n)} · ${nxn==0?'আজ':bn(nxn)+' দিন বাকি'}</span>`:''}</div></div><div class="hrs">${mr(pct/100,'var(--a)',bn(pct)+'%','দৈনিক লক্ষ্য')}${mr(rpct,'#1f9d6b',due.length?bn(rdone)+'/'+bn(due.length):'—','রুটিন')}</div></section>`;
@@ -566,13 +565,10 @@ ${due.length?`<div class="bar" style="margin:0 0 6px"><i style="width:${Math.rou
 ${lt}
 <form data-f="rt"><input name="n" maxlength="40" placeholder="রুটিনের নাম" required style="flex:2 1 200px"><select name="s" aria-label="কোন বিষয়">${opts(selId)}</select><input name="m" type="number" min="0" max="600" placeholder="মিনিট" style="flex:0 1 90px"><input name="t" type="time" aria-label="সময়" style="flex:0 1 120px"><div class="dys">${dyc}</div><button>রুটিনে যোগ করুন</button></form></section>`;
 
- const h0=dayAt(dow+28);let act=0;
- const cells=Array.from({length:35},(_,i)=>{const d=new Date(h0.getFullYear(),h0.getMonth(),h0.getDate()+i);if(d>now)return '<i class="hx f"></i>';const m=tot(key(d)),q=m<=0?0:m<D.goal*.34?1:m<D.goal*.67?2:m<D.goal?3:4;if(m>0)act++;return `<i class="hx l${q} ${key(d)==K?'td':''}" title="${bn(d.getDate())} ${MON[d.getMonth()]} · ${fm(m)}"></i>`}).join('');
- const heat=`<section class="card"><h2>৫ সপ্তাহের ধারাবাহিকতা <span class="pill">${bn(act)}/${bn(35)} দিন</span></h2><div class="hm5">${WSD.map(w=>`<span class="hw">${w}</span>`).join('')}${cells}</div><div class="m lgd">কম <i class="hx l1"></i><i class="hx l2"></i><i class="hx l3"></i><i class="hx l4"></i> বেশি</div></section>`;
 
  document.title=L('পড়াশোনা')+' · Hayat';
  $.innerHTML=`<header><div><h1>পড়াশোনা</h1></div></header>
-<div class="grid">${window.MSG?`<div class="okb wide">${window.MSG}</div>`:''}${hero}${routine}${timer}${today}${subs}${exams}${books}${heat}${week}</div>`}
+<div class="grid">${window.MSG?`<div class="okb wide">${window.MSG}</div>`:''}${hero}${routine}${timer}${today}${subs}${exams}${books}${week}</div>`}
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=t.dataset.i;
  if(a=='sub')return;
@@ -590,6 +586,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(a=='ed'){if(!confirm('পরীক্ষাটি মুছে ফেলবেন?'))return;D.exams=D.exams.filter(x=>x.id!=i);if(EXED==i)EXED=null}
  if(a=='ee')EXED=+i;
  if(a=='ec')EXED=null;
+ if(a=='exdone'){const k=t.dataset.k;S.done=S.done||{};S.done[k]=S.done[k]||{};S.done[k]['ex'+i]=t.checked}
  if(a=='rc'){const id=+i,r=D.rt.find(x=>x.id==id);if(r){const k=key(new Date()),dn=D.rd[k]=D.rd[k]||{};if(dn[id]){subMin(k,dn[id].s,dn[id].m);delete dn[id]}else{const sid=D.subj.some(s=>s.id==r.s)?r.s:0;dn[id]={s:sid,m:r.m};addMin(sid,r.m)}}}
  if(a=='rd'){if(!confirm('রুটিনটি মুছে ফেলবেন?'))return;D.rt=D.rt.filter(x=>x.id!=+i)}
  if(a=='bkp'){const b=D.bk.find(x=>x.id==+i);if(b)bkSet(b,b.p+(+t.dataset.n||0),b.t)}

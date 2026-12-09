@@ -88,7 +88,7 @@ function build(dl,now){
     if(th!=null)push('meet1h-'+m.id+'-'+m.date,tm-36e5,tm+30*6e4,'🤝 ১ ঘণ্টা পরে সাক্ষাৎ: '+who,body,'tasks.html#meet');
     push('meet-'+m.id+'-'+m.date,tm,tm+30*6e4,'🤝 সাক্ষাৎ: '+who,body,'tasks.html#meet')});
   /* পরীক্ষা */
-  (((dl.st||{}).exams)||[]).forEach(e=>{const th=hm(e.t);if(th==null||!/^\d{4}-\d{2}-\d{2}$/.test(e.d||''))return;
+  (((dl.st||{}).exams)||[]).forEach(e=>{const th=hm(e.t);if(th==null||!/^\d{4}-\d{2}-\d{2}$/.test(e.d||'')||((dl.done||{})[e.d]||{})['ex'+e.id])return;
     const tm=localInstant(e.d,th);push('exam-'+e.id+'-'+e.d,tm,tm+30*6e4,'🎓 পরীক্ষা শুরু হচ্ছে: '+e.n,'আজ '+e.t+'-এ পরীক্ষা'+(e.r?' · রুম '+e.r:''),'study.html')});
   /* রাতের খরচ-চেক */
   const xt=hm(dl.xt)==null?21:hm(dl.xt);
