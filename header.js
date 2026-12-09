@@ -188,7 +188,7 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
  .nvw{height:70px}.nvw::before{height:70px}.nvw.sc::before{height:60px}.nvw::after{top:68px}.nvw.sc::after{top:58px}
  .nvt{font-size:27px}
  .nvlg{width:40px;height:40px}
- .nvw .nvq{width:44px;height:44px;padding:0;border-radius:50%}.nvw .nvgr{height:44px;padding:0 14px;border-radius:999px}.nvmn{display:none}
+ .nvw .nvq{width:44px;height:44px;padding:0;border-radius:50%}.nvw .nvgr{display:none}.nvmn{display:none}
  .hts{padding:14px 16px 0}
  .hts .tb{display:flex;width:100%}
  .hts .tb a{flex:1;min-width:0;padding:0 10px}
