@@ -554,6 +554,7 @@ main .grid>.card{padding:15px 16px!important;border-radius:20px}
 .t-l .row{padding:7px 0}
 @media(max-width:699px){main{padding:12px 12px 96px}main .grid>.card{padding:14px!important}.hero{padding:16px!important}.prem .mrw{width:80px;height:80px}.pm{gap:14px}}
 @media(max-width:380px){.hw span{padding:4px 9px;font-size:12px}}
+.qz h2{margin-bottom:0}.qz .qzb{margin-top:10px}.qz .qzt{margin-left:auto}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -647,6 +648,7 @@ if(cur>=f-.3&&cur<sr+.3)nm='dawn';else if(cur>=sr+.3&&cur<n-1.5)nm='morning';els
 const day=cur>=sr-.2&&cur<mg+.2;let p;
 if(day)p=(cur-sr)/(mg-sr);else{const c2=cur<sr?cur+24:cur;p=(c2-mg)/(sr+24-mg)}
 p=Math.min(1,Math.max(0,p));return{n:nm,m:!day,x:54+p*34,y:66-Math.sin(Math.PI*p)*46}}
+let QZO=0,QZT;function qzArm(){clearTimeout(QZT);if(QZO)QZT=setTimeout(()=>{if(typing()){qzArm();return}QZO=0;render()},180000)}
 function masonry(){document.querySelectorAll('.grid>.card').forEach(c=>{const h=c.getBoundingClientRect().height;c.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+12)/4))})}
 let mzT;addEventListener('resize',()=>{clearTimeout(mzT);mzT=setTimeout(masonry,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>masonry());
 function render(){const now=new Date(),K=key(now),c=calc(now),cur=now.getHours()+now.getMinutes()/60,night=c.fajr+24-c.maghrib,pd=S.pr[K]||{};
@@ -706,7 +708,7 @@ if(its.length)aqd.push({k,n,d,its})}
 const qdone=Object.values(S.pr).reduce((a,o)=>a+(o&&typeof o=='object'?[0,1,2,3,4].filter(i=>o['q'+i]&&o['f'+i]).length:0),0);
 const aqt=aqd.reduce((a,x)=>a+x.its.length,0);
 const dlb=x=>x.n==0?'আজ':x.n==1?'গতকাল':bn(x.d.getDate())+' '+MON[x.d.getMonth()]+(x.d.getFullYear()!=now.getFullYear()?' '+bn(x.d.getFullYear()):'');
-const autoQ=`<section class="card t-q qz"><h2>বাকি ওয়াক্ত (কাযা) <span class="pill ${aqt?'bad':''}">${bn(aqt)}</span></h2>${aqt?`<div class="ql">${aqd.map(x=>`<div class="qr"><div class="qd">${dlb(x)}</div><div class="qc">${x.its.map(i=>`<button class="g opt" data-a="qd" style="${pk(i)}" data-k="${x.k}" data-i="${i}" aria-label="${i==1&&x.d.getDay()==5?'জুম্মা':QW[i]} কাযা আদায় হয়েছে">${i==1&&x.d.getDay()==5?'জুম্মা':QW[i]}</button>`).join('')}</div></div>`).join('')}</div>`:'<div class="qe">✓ কোনো কাযা নেই — মাশাআল্লাহ</div>'}<p class="qn">কাযা আদায় করে ওয়াক্তের নামে ট্যাপ করুন।</p><div class="qf"><div class="qs"><span>কাযা আদায় হয়েছে (মোট)</span><b>${bn(qdone)}</b></div><label class="qs"><span>গণনা শুরু</span><input type="date" id="qs" value="${S.qs}" max="${K}" aria-label="কাযা গণনা শুরুর তারিখ"></label></div></section>`;
+const autoQ=`<section class="card t-q qz"><h2>বাকি ওয়াক্ত (কাযা) <span class="pill ${aqt?'bad':''}">${bn(aqt)}</span><button class="g opt qzt" data-a="qz" aria-expanded="${QZO?'true':'false'}">${QZO?'লুকান':'দেখুন'}</button></h2>${QZO?`<div class="qzb">${aqt?`<div class="ql">${aqd.map(x=>`<div class="qr"><div class="qd">${dlb(x)}</div><div class="qc">${x.its.map(i=>`<button class="g opt" data-a="qd" style="${pk(i)}" data-k="${x.k}" data-i="${i}" aria-label="${i==1&&x.d.getDay()==5?'জুম্মা':QW[i]} কাযা আদায় হয়েছে">${i==1&&x.d.getDay()==5?'জুম্মা':QW[i]}</button>`).join('')}</div></div>`).join('')}</div>`:'<div class="qe">✓ কোনো কাযা নেই — মাশাআল্লাহ</div>'}<p class="qn">কাযা আদায় করে ওয়াক্তের নামে ট্যাপ করুন।</p><div class="qf"><div class="qs"><span>কাযা আদায় হয়েছে (মোট)</span><b>${bn(qdone)}</b></div><label class="qs"><span>গণনা শুরু</span><input type="date" id="qs" value="${S.qs}" max="${K}" aria-label="কাযা গণনা শুরুর তারিখ"></label></div></div>`:''}</section>`;
 const week=`<section class="card wide t-w"><h2>এ সপ্তাহের ফরজ <span class="pill">${bn(wsum)}/${bn(35)}</span></h2><div class="wk">${wk.map((x,i)=>`<div class="wc" title="${bn(x.n)}/${bn(5)}"><div class="wv">${x.n?bn(x.n):''}</div><div class="wbw"><i class="wb ${x.n==5?'ok':''} ${i==6?'td':''}" style="height:${x.n/5*100}%"></i></div><div class="wd ${i==6?'on':''}">${i==6?'আজ':WSD[x.d.getDay()]}</div></div>`).join('')}</div><div class="m" style="margin-top:10px;display:flex;gap:6px;align-items:center"><i class="lg"></i>সব ওয়াক্ত আদায় হয়েছে</div></section>`;
 const L=S.loc,np=window.Notification?Notification.permission:'x',D0=[c.fajr,c.noon+.05,c.asr,c.maghrib,c.isha];
 const lrow=i=>`<div class="lcr" style="${pk(i)}"><div class="lch"><b>${FW[i][0]}</b><button class="g opt" data-a="lr" data-i="${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>মুছুন</button></div><div class="lcg"><label><span>ওয়াক্ত শুরু</span><input type="time" data-lc="st" data-n="${i}" value="${L.st[i]}"><em>অটো: ${T(D0[i])}</em></label><label><span>জামাত / একামত</span><input type="time" data-lc="jm" data-n="${i}" value="${L.jm[i]}"><em>${L.jm[i]?'':'খালি = নেই'}</em></label><label><span>কত মিনিট আগে জানাবে</span><input type="number" inputmode="numeric" min="0" max="180" data-lc="rm" data-n="${i}" value="${L.rm[i]}"><em>০ = রিমাইন্ডার বন্ধ</em></label></div>${i==1?`<label class="jf"><span>জুম্মার জামাত (শুক্রবার)</span><input type="time" data-lc="jum" value="${L.jum}"></label>`:''}</div>`;
@@ -722,11 +724,11 @@ $.addEventListener('change',e=>{const t=e.target,k=t.dataset.lc;if(!k)return;con
  else if(k=='rm')L.rm[i]=mn(t.value);
  else if(k=='dm')L.dm=mn(t.value);
  L.lf={};save();render();chk()});
-$.addEventListener('change',e=>{if(e.target.id=='qs'){const v=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=key(new Date())){S.qs=v;save();render()}return}const i=e.target.dataset.i;if(!i)return;const K=key(new Date());(S.pr[K]=S.pr[K]||{})[i]=e.target.checked;save();render()});
+$.addEventListener('change',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if(e.target.id=='qs'){const v=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&v<=key(new Date())){S.qs=v;save();render()}return}const i=e.target.dataset.i;if(!i)return;const K=key(new Date());(S.pr[K]=S.pr[K]||{})[i]=e.target.checked;save();render()});
 $.addEventListener('input',e=>{const t=e.target,id=t.id;if(id=='qrj')KQ.j=t.value;else if(id=='qrp')KQ.p=t.value;else if(id=='qrn')KQ.n=t.value;else if(id=='qrd')KQ.d=t.value;else return;if(KQ.bad){KQ.bad='';t.style.borderColor=''}});
 $.addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing)return;const id=e.target.id;if(id=='qrj'||id=='qrp'||id=='qrn'||id=='qrd'){e.preventDefault();kqAct(id=='qrj'?'kj':'ks');save();render()}});
 let lastR='';render();setInterval(()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();if(m!==lastR&&!typing()){lastR=m;render()}},5000);
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=+t.dataset.i,K=key(new Date()),ts=S.ts;
+document.addEventListener('click',e=>{if(QZO&&e.target.closest('.qz'))qzArm();const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=+t.dataset.i,K=key(new Date()),ts=S.ts;
  if(a[0]=='t'&&a.length==2&&'ta tz te td tx'.includes(a)){const gn=document.getElementById('tn'),gc=document.getElementById('tc'),gd=document.getElementById('td');if(gn)TD.n=gn.value;if(gc)TD.c=gc.value;if(gd&&gd.value)TD.d=gd.value;
   if(a=='tz'){TD.n=t.dataset.n}
   if(a=='ta'){const nm=(TD.n||'').trim(),c=Math.round(+TD.c),d=/^\d{4}-\d{2}-\d{2}$/.test(TD.d||'')&&TD.d<=K?TD.d:K;if(!nm||!(c>0)){const f=document.getElementById(nm?'tc':'tn');if(f){f.focus();f.style.borderColor='#D9606B'}return}
@@ -740,7 +742,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t
  if(a=='lt')fire('টেস্ট রিমাইন্ডার','রিমাইন্ডার এভাবেই আপনাকে জানাবে');
  if(a=='lr'){S.loc.st[i]='';S.loc.jm[i]='';if(i==1)S.loc.jum='';S.loc.lf={}}
  if(a=='la'){S.loc.rm=[0,1,2,3,4].map(()=>S.loc.dm);S.loc.lf={}}
- if(a=='qd'){const k=t.dataset.k;const o=S.pr[k]=S.pr[k]||{};o['f'+i]=true;o['q'+i]=true}
+ if(a=='qz'){QZO=QZO?0:1;qzArm()}
+ if(a=='qd'){qzArm();const k=t.dataset.k;const o=S.pr[k]=S.pr[k]||{};o['f'+i]=true;o['q'+i]=true}
  save();render()});
 setInterval(()=>{const els=document.querySelectorAll('#app [data-cd]');for(const el of els){const ms=+el.dataset.cd-Date.now();if(ms<=0){lastR='';render();return}el.textContent=cdf(ms)}},1000);
 
