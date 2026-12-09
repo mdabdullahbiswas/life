@@ -102,7 +102,7 @@ summary{cursor:pointer;font-weight:600;font-size:15px}
 .qz .big{min-width:70px;text-align:center}
 .qz button{width:44px;height:44px;padding:0;font-size:22px;border-radius:50%}
 .act{display:flex;gap:8px;flex-wrap:wrap}
-</style></head><body><script src="header.js"></script><main id="app"></main>
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media(max-width:767px),(pointer:coarse){body::before,.ring .dc{animation:none!important}}</style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const EN=window.LANG==='en',LC=EN?'en-US':'bn-BD',TT=window.L||(x=>x);
 const bn=n=>EN?String(n):String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
