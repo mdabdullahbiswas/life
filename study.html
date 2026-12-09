@@ -254,7 +254,7 @@ button.go:hover{box-shadow:0 12px 24px -14px var(--sh)}
 button.opt{padding:6px 15px;font-weight:600}
 button.opt.on{box-shadow:none}
 /* সাপ্তাহিক চার্ট ও হিটম্যাপ */
-.wk{height:164px;gap:10px}
+.wk{height:96px;gap:10px;margin-top:2px}.wk .wb{min-height:3px}.wk .wb.td{box-shadow:0 6px 14px -6px var(--sh)}@media (max-width:560px){.wk{height:84px;gap:6px}}
 .wbw{background:none;border-bottom:1px solid var(--b);border-radius:0}
 .wb{width:44%;max-width:30px;border-radius:6px 6px 0 0;opacity:.5}
 .wb.td{opacity:1;box-shadow:none}
@@ -491,7 +491,7 @@ ${r?'':`<div class="chs"><button class="opt ${!isB?'on':''}" data-a="md" data-i=
 
  const week=`<section class="card wide"><h2>সাপ্তাহিক পড়া <span class="pill">${fm(wsum)}</span></h2>
 <div class="wk">${wk.map((x,i)=>`<div class="wc" title="${fm(x.m)}"><div class="wv">${x.m?bn(x.m):''}</div><div class="wbw"><i class="wb ${x.m>=D.goal?'ok':''} ${i==6?'td':''}" style="height:${x.m?Math.max(4,x.m/wmax*100):0}%"></i></div><div class="wd ${i==6?'on':''}">${i==6?'আজ':WSD[x.d.getDay()]}</div></div>`).join('')}</div>
-<div class="m" style="margin-top:10px;display:flex;gap:16px;flex-wrap:wrap"><span>গড় ${fm(avg)}</span><span style="display:inline-flex;align-items:center;gap:6px"><i class="lg"></i>লক্ষ্য পূরণ</span></div></section>`;
+<div class="m" style="margin-top:8px;display:flex;gap:16px;flex-wrap:wrap"><span>গড় ${fm(avg)}</span><span style="display:inline-flex;align-items:center;gap:6px"><i class="lg"></i>লক্ষ্য পূরণ</span></div></section>`;
 
  const wsAll=ids.map(id=>wt(id)),wsTot=wsAll.reduce((a,b)=>a+b,0);
  const subs=`<section class="card"><h2>বিষয়সমূহ</h2>
@@ -554,7 +554,7 @@ ${lt}
 
  document.title=L('পড়াশোনা')+' · Hayat';
  $.innerHTML=`<header><div><h1>পড়াশোনা</h1></div></header>
-<div class="grid">${window.MSG?`<div class="okb wide">${window.MSG}</div>`:''}${hero}${routine}${timer}${today}${subs}${week}${exams}${books}${heat}</div>`}
+<div class="grid">${window.MSG?`<div class="okb wide">${window.MSG}</div>`:''}${hero}${routine}${timer}${today}${subs}${exams}${books}${heat}${week}</div>`}
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=t.dataset.i;
  if(a=='sub')return;
