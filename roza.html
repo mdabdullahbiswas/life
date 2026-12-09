@@ -176,7 +176,7 @@ let cal='';for(let i=0;i<lead;i++)cal+='<b class="e"></b>';
 for(let i=1;i<=dim;i++){const d=new Date(vy,mo,i,12),k=key(d),c=fi(d),cs=c.f?'rf':'fast',fu=d>now&&k!==K;
 cal+=`<b data-a="tg" data-k="${k}" data-s="${cs}" class="${S[cs][k]?(c.f?'rm':'on'):''} ${c.sp?'sp':''} ${c.x?'ban':''} ${fu?'fu':''} ${k==K?'td':''}">${bn(i)}<small>${bn(c.h.d)}</small></b>`}
 const dn=h.m==9?h.d:0;
-$.innerHTML=`<header><h1>🌙 রোজা</h1><div class="sub">রোজার সঙ্গী · নফল ট্র্যাকার, সময় ও দোয়া</div></header>
+$.innerHTML=`<header><h1>🌙 রোজা</h1></header>
 <div class="grid">
 <section class="card hero wide"><div>
 <div class="m">${now.toLocaleDateString(LC,{weekday:'long',day:'numeric',month:'long'})}</div>

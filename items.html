@@ -147,9 +147,9 @@ return `<section class="card wide c1"><h2>মেয়াদের দিকে 
 <input name="shop" placeholder="দোকানের নাম (ঐচ্ছিক)" value="${ex(fv.shop||'')}" maxlength="80" style="flex:1 1 160px"><input name="price" type="number" min="0" step="any" placeholder="দাম ৳ (ঐচ্ছিক)" value="${ex(fv.price||'')}" style="flex:1 1 130px"><input name="web" placeholder="ওয়েবসাইট (ঐচ্ছিক)" value="${ex(fv.web||'')}" maxlength="200" style="flex:1 1 180px">
 <input name="note" placeholder="নোট (ঐচ্ছিক)" value="${ex(fv.note)}" maxlength="120" style="flex:1 1 100%">
 <button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="icancel">বাতিল</button>':''}</form></div></section>
-<section class="card wide"><h2>সব জিনিস <span class="pill">${bn(all.length)} টি</span></h2>${all.length?`<div class="chips">${['',...CATS].map(c=>`<button class="g${c==CAT?' on':''}" data-a="cat" data-c="${c}">${c||'সব'}</button>`).join('')}</div>`:''}${shown.length?`<div class="ig">${shown.map(card).join('')}</div>`:'<div class="m">এখনো কিছু যোগ করা হয়নি — কোন জিনিস কবে থেকে ব্যবহার করছেন আর মেয়াদ কবে শেষ, যোগ করে রাখুন।</div>'}</section>`}
+<section class="card wide"><h2>সব জিনিস <span class="pill">${bn(all.length)} টি</span></h2>${all.length?`<div class="chips">${['',...CATS].map(c=>`<button class="g${c==CAT?' on':''}" data-a="cat" data-c="${c}">${c||'সব'}</button>`).join('')}</div>`:''}${shown.length?`<div class="ig">${shown.map(card).join('')}</div>`:'<div class="m">কোনো জিনিস নেই।</div>'}</section>`}
 function render(){const sy=window.scrollY,K=key(new Date());root.dataset.t=S.theme||0;root.dataset.d=S.dark||0;
-$.innerHTML=`<header><h1>জিনিস</h1><div class="sub">কোন জিনিস কত দিন চলছে, মেয়াদ কত বাকি</div></header><div class="grid">${itH(K)}</div>`;if(sy>0)window.scrollTo(0,sy)}
+$.innerHTML=`<header><h1>জিনিস</h1></header><div class="grid">${itH(K)}</div>`;if(sy>0)window.scrollTo(0,sy)}
 const go=id=>{const f=document.getElementById(id);if(f){f.scrollIntoView({behavior:'smooth',block:'center'});const n=f.elements[0];if(n)n.focus({preventScroll:true})}};
 $.addEventListener('click',e=>{const bt=e.target.closest('[data-a]');if(!bt||bt.type=='checkbox')return;const a=bt.dataset.a,i=bt.dataset.i,K=key(new Date());
 if(a=='ittgl'){PO=PO?0:1;if(!PO)dClr();render();return}

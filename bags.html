@@ -130,7 +130,7 @@ inp=`<div class="opt"><input type="text" name="pl" placeholder="জেলা/উ
 let body='';
 if(!b.la)body=`<div class="m" style="${M}">গন্তব্যের নাম দিলে সেখানকার আবহাওয়া দেখে দরকারি জিনিসের পরামর্শ দেওয়া হবে।</div>`;
 else if(!w||w.l)body=`<div class="m" style="${M}">লোড হচ্ছে…</div>`;
-else if(w.e)body=`<div class="m" style="${M}">আবহাওয়া আনা যায়নি। ইন্টারনেট সংযোগ দেখুন।</div><div class="act"><button class="g pl" data-a="wr">আবার চেষ্টা</button></div>`;
+else if(w.e)body=`<div class="m" style="${M}">আবহাওয়া পাওয়া যায়নি।</div><div class="act"><button class="g pl" data-a="wr">আবার চেষ্টা</button></div>`;
 else{const D=w.d,t=b.dt?dd(b):-1;
 if(t>15)body=`<div class="m" style="${M}">তারিখটি ১৬ দিনের পূর্বাভাসের বাইরে — কাছাকাছি এলে পরামর্শ আসবে।</div>`;
 else{const idx=t>=0?t:1,n=t>=0?(b.dy||1):1,R=a=>(D[a]||[]).slice(idx,idx+n).filter(v=>v!=null),
@@ -173,7 +173,7 @@ wa:i=>{const b=bag();i.split('|').forEach(n=>{if(!b.it.some(x=>x.n===n))b.it.pus
 pc:()=>{const b=bag();b.pl='';b.la=null;b.lo=null;delete WXB[b.id]},
 wr:()=>{delete WXB[bag().id]},
 pl:()=>{const q=($.querySelector('input[name=pl]').value||'').trim();if(!q)return false;
-fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=bn&name='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{const r=d&&d.results&&d.results[0];if(!r){alert('জায়গাটি খুঁজে পাওয়া যায়নি');return}const b=bag();if(!b)return;b.pl=r.name+(r.admin1?', '+r.admin1:'');b.la=r.latitude;b.lo=r.longitude;delete WXB[b.id];save();render()}).catch(()=>alert('আবহাওয়া আনা যায়নি। ইন্টারনেট সংযোগ দেখুন।'));return false},
+fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=bn&name='+encodeURIComponent(q)).then(r=>r.json()).then(d=>{const r=d&&d.results&&d.results[0];if(!r){alert('জায়গাটি খুঁজে পাওয়া যায়নি');return}const b=bag();if(!b)return;b.pl=r.name+(r.admin1?', '+r.admin1:'');b.la=r.latitude;b.lo=r.longitude;delete WXB[b.id];save();render()}).catch(()=>alert('আবহাওয়া পাওয়া যায়নি।'));return false},
 rt:()=>{const g=S.bags.find(b=>b.id==='g');if(!g)return false;let d=S.bags.find(b=>b.id==='d');if(!d){d={id:'d',ic:'🏙️',n:'ঢাকা ফেরার ব্যাগ',c:'#A87A1E',dy:0,o:{},it:[]};S.bags.push(d)}
 const src=g.it.some(x=>x.k)?g.it.filter(x=>x.k):g.it,nm=new Set(src.map(x=>x.n)),old=new Map(d.it.filter(x=>x.t==='rt').map(x=>[x.n,x.k]));
 d.it=[...src.map(x=>({n:x.n,q:x.q,k:old.get(x.n)||0,s:x.s,d:0,t:'rt'})),...d.it.filter(x=>x.t!=='rt'&&!nm.has(x.n))];cur='d';flt=0;an=1;scrollTo(0,0)},

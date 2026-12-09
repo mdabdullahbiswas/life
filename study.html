@@ -536,7 +536,7 @@ ${D.bk.length?`<div class="bks">${bkAll.map(bkRow).join('')}</div>`:'<div class=
  const rdn=D.rd[K]||{},rdone=due.filter(r=>rdn[r.id]).length,rpct=due.length?rdone/due.length:0;
  const later=D.rt.filter(r=>!r.d.includes(dow));
  const nx=ex.find(e=>e.d>=K),nxn=nx?Math.round((new Date(nx.d+'T00:00')-new Date(K+'T00:00'))/864e5):0;
- const msg=pct>=100?'আজকের লক্ষ্য পূরণ হয়েছে।':(tdm==0&&!rdone)?'আজকের প্রথম সেশন শুরু করুন।':'লক্ষ্যে পৌঁছাতে আর '+fm(D.goal-tdm)+' বাকি।';
+ const msg=pct>=100?'আজকের লক্ষ্য পূরণ হয়েছে।':(tdm==0&&!rdone)?'':'লক্ষ্যে পৌঁছাতে আর '+fm(D.goal-tdm)+' বাকি।';
 
  const hero=`<section class="card hero wide"><div><div class="m">${bn(now.getDate())} ${MON[now.getMonth()]} ${bn(now.getFullYear())}</div><div class="hd">${WFD[dow]}</div><div class="hmsg">${msg}</div><div class="hcs">${st?`<span class="pill">${bn(st)} দিনের ধারা</span>`:''}${nx?`<span class="pill ${nxn<=7?'bad':''}">${esc(nx.n)} · ${nxn==0?'আজ':bn(nxn)+' দিন বাকি'}</span>`:''}</div></div><div class="hrs">${mr(pct/100,'var(--a)',bn(pct)+'%','দৈনিক লক্ষ্য')}${mr(rpct,'#1f9d6b',due.length?bn(rdone)+'/'+bn(due.length):'—','রুটিন')}</div></section>`;
 
@@ -544,7 +544,7 @@ ${D.bk.length?`<div class="bks">${bkAll.map(bkRow).join('')}</div>`:'<div class=
  const lt=later.length?`<div class="spt">অন্যান্য দিনের রুটিন</div>`+later.map(r=>`<div class="row" style="opacity:.7"><div style="min-width:0"><b style="overflow-wrap:anywhere">${esc(r.n)}</b><div class="m">${dsum(r.d)}${r.t?' · '+bn(r.t):''}${r.m?' · '+fm(r.m):''}</div></div><button class="x" data-a="rd" data-i="${r.id}" aria-label="মুছুন">✕</button></div>`).join(''):'';
  const dyc=WSD.map((w,j)=>`<label class="dy"><input type="checkbox" name="d" value="${j}" checked><span>${w}</span></label>`).join('');
  const routine=`<section class="card wide"><h2>দৈনিক রুটিন ${due.length?`<span class="pill">${bn(rdone)}/${bn(due.length)} সম্পন্ন</span>`:''}</h2>
-${due.length?`<div class="bar" style="margin:0 0 6px"><i style="width:${Math.round(rpct*100)}%;background:linear-gradient(90deg,#4fd7a0,#1f9d6b)"></i></div>${rows}`:`<div class="m">${D.rt.length?'আজকের জন্য কোনো রুটিন নেই।':'প্রতিদিনের পড়া ঠিক করুন। টিক দিলে সময় যোগ হবে।'}</div>`}
+${due.length?`<div class="bar" style="margin:0 0 6px"><i style="width:${Math.round(rpct*100)}%;background:linear-gradient(90deg,#4fd7a0,#1f9d6b)"></i></div>${rows}`:`<div class="m">${D.rt.length?'আজকের জন্য কোনো রুটিন নেই।':''}</div>`}
 ${lt}
 <form data-f="rt"><input name="n" maxlength="40" placeholder="রুটিনের নাম" required style="flex:2 1 200px"><select name="s" aria-label="কোন বিষয়">${opts(selId)}</select><input name="m" type="number" min="0" max="600" placeholder="মিনিট" style="flex:0 1 90px"><input name="t" type="time" aria-label="সময়" style="flex:0 1 120px"><div class="dys">${dyc}</div><button>রুটিনে যোগ করুন</button></form></section>`;
 
