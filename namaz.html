@@ -622,6 +622,21 @@ main .grid>.card .sr>*{min-width:0}
  .qrn .qstats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  .tsx .tfm{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
 }
+/* hero + ফরজ এক কার্ডে */
+.grid>.card.merged{display:block!important}
+.card.merged .orb{top:60px;opacity:.45}
+.merged .hrow{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1;min-width:0}
+.merged .hfaraz{position:relative;z-index:1;margin-top:16px;padding-top:15px}
+.merged .hfaraz::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--pk) 45%,transparent) 18%,color-mix(in srgb,var(--pk2) 45%,transparent) 82%,transparent)}
+.merged .hfaraz>h2{margin:0 0 10px}
+.merged .ftiles{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}
+@media(min-width:700px){
+ .merged .ftiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+ .merged .ftiles>.sr{flex-direction:column;align-items:flex-start!important;justify-content:center;gap:5px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--pk) 26%,transparent);border-radius:14px;background:color-mix(in srgb,var(--c) 72%,transparent)}
+ .merged .ftiles>.sr.on{background:linear-gradient(135deg,color-mix(in srgb,var(--pk) 20%,transparent),color-mix(in srgb,var(--pk2) 8%,transparent))}
+ .merged .ftiles .ft{margin-left:0;text-align:left}
+}
+@media(max-width:480px){.card.merged .orb{top:50px}.merged .hrow{gap:10px}.merged .hfaraz{margin-top:13px;padding-top:12px}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -749,10 +764,9 @@ const frow=(x,i)=>{const{w,r,past}=x,dn=!!pd['f'+i],j=effJ(i,now);return `<div c
 const ni=FW.findIndex(w=>w[0]==nxt.n),ci=curW?FW.findIndex(w=>w[0]==curW.w[0]):ni;
 const endTs=curW?bt+Math.round(curW.r.end*36e5):0;
 const hst=curW?curW.w[0]+' চলছে':'পরবর্তী · '+nxt.n,hcd=curW?endTs:nxt.t,hlab=curW?'ওয়াক্ত শেষ হতে বাকি':'শুরু হতে বাকি';
-const hero=`<section class="card hero wide" style="${pk(ci)}"><i class="stars" aria-hidden="true"></i><i class="orb${sky.m?' mn':''}" style="--ox:${sky.x.toFixed(1)};--oy:${sky.y.toFixed(1)}" aria-hidden="true"></i><div class="hl"><div class="m hdate">${bn(now.getDate())} ${MON[now.getMonth()]}${hj?' · '+hj.replace(',','').split(' ').slice(0,3).join(' '):''}</div><div class="hd">${WFD[now.getDay()]}<span class="hpill">${hst}</span>${stk?`<span class="hpill stk">🔥 ${bn(stk)} দিন</span>`:''}</div></div><div class="hn"><b id="nx" data-cd="${hcd}">${cdf(hcd-now.getTime())}</b><span class="m">${hlab}</span></div></section>`;
+const hero=`<section class="card hero wide t-f merged" style="${pk(ci)}"><i class="stars" aria-hidden="true"></i><i class="orb${sky.m?' mn':''}" style="--ox:${sky.x.toFixed(1)};--oy:${sky.y.toFixed(1)}" aria-hidden="true"></i><div class="hrow"><div class="hl"><div class="m hdate">${bn(now.getDate())} ${MON[now.getMonth()]}${hj?' · '+hj.replace(',','').split(' ').slice(0,3).join(' '):''}</div><div class="hd">${WFD[now.getDay()]}<span class="hpill">${hst}</span>${stk?`<span class="hpill stk">🔥 ${bn(stk)} দিন</span>`:''}</div></div><div class="hn"><b id="nx" data-cd="${hcd}">${cdf(hcd-now.getTime())}</b><span class="m">${hlab}</span></div></div><div class="hfaraz"><h2>ফরজ নামাজ <span class="pill">${bn(fd)}/${bn(5)}</span></h2><div class="ftiles">${fs.map(frow).join('')}</div></div></section>`;
 const pTot=5+nf.length,pDone=fd+nd,pPct=Math.round(pDone/pTot*100);
 const prem=`<section class="card wide prem"><h2>আজকের অগ্রগতি <span class="pill">${bn(pPct)}%</span></h2><div class="pm"><div class="pmr">${mr(fd/5,'var(--a)',bn(fd)+'/'+bn(5),'ফরজ')}${mr(nd/nf.length,'#1f9d6b',bn(nd)+'/'+bn(nf.length),'নফল')}</div><div class="pms"><div class="pmt"><span>মোট আমল</span><b>${bn(pDone)}<small>/${bn(pTot)}</small></b></div><div class="pmb"><i style="width:${pPct}%"></i></div><div class="pmc">${FW.map((w,i)=>`<span class="pc ${pd['f'+i]?'on':''}" style="${pk(i)}">${w[0]}</span>`).join('')}</div>${stk?`<div class="pmk">🔥 ${bn(stk)} দিন টানা সব ওয়াক্ত</div>`:''}</div></div></section>`;
-const fard=`<section class="card t-f"><h2>ফরজ নামাজ <span class="pill">${bn(fd)}/${bn(5)}</span></h2>${fs.map(frow).join('')}</section>`;
 const ts=S.ts,eh=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),
 ZL=['সুবহানাল্লাহ','আলহামদুলিল্লাহ','আল্লাহু আকবার','ইস্তিগফার','দরূদ শরীফ','লা ইলাহা ইল্লাল্লাহ'],
 tlog=ts.log.filter(x=>x.d>=key(new Date(now.getFullYear(),now.getMonth(),now.getDate()-6))).sort((x,y)=>y.d<x.d?-1:y.d>x.d?1:y.id-x.id),
@@ -782,7 +796,7 @@ const lrow=i=>`<div class="lcr" style="${pk(i)}"><div class="lch"><b>${FW[i][0]}
 const jsum=[0,1,2,3,4].filter(i=>effJ(i,now)!=null).map(i=>`${FW[i][0]} ${T(effJ(i,now))}`).join(' · ');
 const loc=`<section class="card wide t-l"><h2>স্থানীয় সময় ও রিমাইন্ডার <span class="pill ${L.on?'':'bad'}">${L.on?'চালু':'বন্ধ'}</span></h2><div class="row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="chk" data-lc="on" ${L.on?'checked':''}>নামাজের রিমাইন্ডার চালু করুন</label><button class="g opt" data-a="lo">${L.open?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>লুকান':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>সেটিংস'}</button></div>${L.open?`<div class="row"><span class="m">নোটিফিকেশন অনুমতি: ${np=='granted'?'অনুমতি দেওয়া আছে ✓':np=='denied'?'বন্ধ আছে (ব্রাউজারের সেটিংসে গিয়ে চালু করুন)':np=='x'?'এই ব্রাউজারে নেই':'এখনও অনুমতি দেওয়া হয়নি'}</span><span class="lcs">${np=='default'?'<button class="g opt" data-a="ln">অনুমতি দিন</button>':''}<button class="g opt" data-a="lt">টেস্ট</button></span></div>${[0,1,2,3,4].map(lrow).join('')}<div class="row"><span class="m">সব ওয়াক্তে একই মিনিট</span><span class="lcs"><input type="number" inputmode="numeric" min="0" max="180" data-lc="dm" value="${L.dm}"><button class="g opt" data-a="la">সবগুলোতে বসান</button></span></div><div class="m" style="margin-top:8px">আপনার এলাকার মসজিদের সময় দিলে ওয়াক্ত শুরুর সময় ও তার হিসাব সেই অনুযায়ী মিলে যাবে; খালি রাখলে স্বয়ংক্রিয় সময়ই থাকবে। জামাতের সময় দিলে রিমাইন্ডার জামাতের আগে আসবে, না দিলে ওয়াক্ত শুরুর আগে। নামাজে টিক দিলে সেই ওয়াক্তের রিমাইন্ডার আর আসবে না। অ্যাপ খোলা থাকলে ঠিক সময়েই রিমাইন্ডার পাবেন। অ্যাপ বন্ধ থাকলে Android Chrome-এ ইনস্টল করা অ্যাপ ব্যাকগ্রাউন্ডে সময় দেখে নেওয়ার চেষ্টা করে — তাই সময় কিছুটা আগে-পিছে হতে পারে।</div>`:`<div class="m">${jsum?'জামাত: '+jsum:'নিজের এলাকার ওয়াক্ত ও জামাতের সময় যোগ করতে "সেটিংস" খুলুন'}</div>`}</section>`;
 $.innerHTML=`<header><div><h1>🕌 নামাজ</h1></div></header>
-<div class="grid">${hero}${fard}<section class="card t-n"><h2>নফল নামাজের সময় <span class="pill">${bn(nd)}/${bn(nf.length)}</span></h2>${nf.map((x,i)=>row(x,i)).join('')}${xsec}${extra}</section>${qrCard}
+<div class="grid">${hero}<section class="card t-n"><h2>নফল নামাজের সময় <span class="pill">${bn(nd)}/${bn(nf.length)}</span></h2>${nf.map((x,i)=>row(x,i)).join('')}${xsec}${extra}</section>${qrCard}
 <section class="card t-x fx"><h2>নিষিদ্ধ সময় <span class="pill">${bn(WS.filter(([w])=>w[3]=='f').length)}টি</span></h2>${WS.filter(([w])=>w[3]=='f').map(x=>row(x)).join('')}</section>${tasbih}${autoQ}${loc}${week}</div>`;requestAnimationFrame(masonry)}
 $.addEventListener('change',e=>{const t=e.target,k=t.dataset.lc;if(!k)return;const L=S.loc,i=+t.dataset.n,mn=v=>Math.max(0,Math.min(180,parseInt(v)||0));
  if(k=='on'){L.on=t.checked?1:0;if(L.on&&window.Notification&&Notification.permission=='default')try{Notification.requestPermission().then(()=>render())}catch(x){}}
