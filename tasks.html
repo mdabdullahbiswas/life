@@ -248,6 +248,25 @@ button.wkrow:hover{filter:none;box-shadow:none;background:color-mix(in srgb,var(
 .atrng{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}.atrng button{min-height:40px;padding:7px 13px;border:1px solid var(--b);border-radius:99px;background:color-mix(in srgb,var(--t) 3%,var(--sf));font-size:13.5px;font-weight:600;cursor:pointer}.atrng button.on{color:#1F1608;background:linear-gradient(135deg,var(--a2),var(--a));border-color:transparent;box-shadow:0 8px 16px -10px var(--sh)}
 .atcust{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}.atcust input{min-height:40px;flex:1 1 128px;min-width:0;padding:7px 10px;border:1px solid var(--b);border-radius:12px;background:var(--sf)}.atcust span{color:var(--m);font-size:13px}
 @media(max-width:620px){.allc{padding:14px}.atrow{gap:10px;padding:9px 0}.atic{width:36px;height:36px;border-radius:12px;font-size:15px}.atbt{gap:4px}.atrng button{flex:1 1 auto;padding-inline:9px}}
+
+/* সাক্ষাৎ: প্রিমিয়াম কমপ্যাক্ট */
+.c1,.c2,.c4,.c5{padding:16px 18px}.c1 h2,.c2 h2,.c4 h2,.c5 h2{margin-bottom:8px}
+.hn{font-size:clamp(22px,4vw,29px)}.av.lg{width:52px;height:52px;font-size:22px}.hid{gap:12px}
+.cdn{min-width:72px;padding:7px 12px;border-radius:14px}.cdn b{font-size:23px}
+.nt{margin-top:10px;padding:8px 12px}.cols{gap:8px;margin-top:12px}.col{padding:10px 12px;border-radius:13px}
+.it{padding:4px 0;font-size:14.5px}.qa{min-height:44px;margin-top:6px}.hb{gap:8px;margin-top:12px}.hb button{min-height:44px}
+#mf{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin-top:10px}#mf>*{min-width:0}
+#mf [name=name]{grid-column:span 5}#mf [name=date]{grid-column:span 3}#mf [name=time]{grid-column:span 2}#mf [name=place]{grid-column:span 2}
+#mf .qk{grid-column:1/-1}#mf #cr{grid-column:1/-1}#mf #cr:empty{display:none}
+#mf .fc{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#mf .fc label{font-size:13px;font-weight:700;color:var(--p)}#mf textarea{min-height:64px;padding:9px 11px;resize:vertical}
+#mf .tbx{grid-column:1/-1}#mf input{padding-top:10px;padding-bottom:10px}
+#mf>button:not([type=button]){grid-column:span 9;min-height:48px;border-radius:14px;background:linear-gradient(135deg,var(--a2),var(--a));color:#1F1608;font-size:16px}
+#mf>button:not([type=button]):last-child{grid-column:1/-1}#mf>button[data-a=mcancel]{grid-column:span 3;min-height:48px;border-radius:14px}
+button.qc{min-height:40px;padding:6px 13px}
+.mt{gap:11px;padding:9px 0}.dtile{width:48px;padding:5px 0;border-radius:12px}.dtile b{font-size:19px}.mt+.res{margin-left:59px}
+.pr{gap:11px;padding:10px 0}.av{width:38px;height:38px}
+@media(max-width:700px){#mf [name=name]{grid-column:1/-1}#mf [name=date]{grid-column:span 6}#mf [name=time]{grid-column:span 6}#mf [name=place]{grid-column:1/-1}#mf .fc{grid-template-columns:1fr}#mf textarea{min-height:54px}.c1,.c2,.c4,.c5{padding:14px}.cols{grid-template-columns:1fr}}
 </style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -357,10 +376,9 @@ return `<section class="card wide c1">${hh}</section>
 <section class="card wide c2" id="mc"><h2>${em?'সাক্ষাৎ এডিট':'নতুন সাক্ষাৎ'}</h2>${em?`<div class="ebn">${ex(fv.name)}<button type="button" class="x" data-a="mcancel" style="margin-left:auto">✕</button></div>`:''}
 <form id="mf"><input name="name" id="pn" list="pl" placeholder="কার সাথে দেখা" value="${ex(fv.name)}" required autocomplete="off" style="flex:2 1 180px"><datalist id="pl">${S.people.map(p=>`<option value="${ex(p.name)}">`).join('')}</datalist><input type="date" name="date" value="${fv.date}" required aria-label="তারিখ" style="flex:1 1 140px"><input type="time" name="time" value="${fv.time||''}" aria-label="সময়" style="flex:1 1 120px"><input name="place" placeholder="কোথায়" value="${ex(fv.place)}" maxlength="80">${(()=>{const pp=S.people.slice(-6).reverse();return `<div class="qk">${pp.map(p=>`<button type="button" class="qc" data-a="mpick" data-n="${ex(p.name)}">${ex(p.name)}</button>`).join('')}${pp.length?'<i class="qs"></i>':''}${[['আজ',0],['আগামীকাল',1],['৭ দিন পরে',7]].map(([l,d])=>`<button type="button" class="qc" data-a="mdate" data-d="${d}">${l}</button>`).join('')}</div>`})()}
 <div id="cr">${em?'':crH(fv.name)}</div>
-<div class="fl">প্রতি লাইনে একটি</div>
 <div class="fc">${[['say','যা বলব','ভাইয়ার চাকরির খবর জিজ্ঞেস করা'],['do','যা করব','কাজের কথা মিটিয়ে নেওয়া'],['take','যা নিব / দেব','বইটা ফেরত দেওয়া']].map(([c,l,ph])=>`<div><label>${l}</label><textarea name="${c}" id="t_${c}" placeholder="${ph}">${ex((fv[c]||[]).map(x=>x.t).join('\n'))}</textarea></div>`).join('')}</div>
-<div class="tbx" style="flex:1 1 100%"><div class="fl" style="margin-bottom:6px">মনে রাখার কথা</div><input name="note" placeholder="যেমন: চা পছন্দ করেন, মেয়ের পরীক্ষা সামনে" value="${ex(fp?fp.note:'')}" maxlength="200" style="width:100%"></div>
-${em?`<div style="flex:1 1 100%"><div class="fl" style="margin-bottom:6px">ফলাফল</div><textarea name="res" style="min-height:70px">${ex(fv.res)}</textarea></div>`:''}
+<div class="tbx" style="flex:1 1 100%"><input name="note" placeholder="মনে রাখার কথা" aria-label="মনে রাখার কথা" value="${ex(fp?fp.note:'')}" maxlength="200" style="width:100%"></div>
+${em?`<div style="flex:1 1 100%"><textarea name="res" placeholder="ফলাফল" aria-label="ফলাফল" style="min-height:70px">${ex(fv.res)}</textarea></div>`:''}
 <button>${em?'আপডেট করুন':'যোগ করুন'}</button>${em?'<button type="button" class="g" data-a="mcancel">বাতিল</button>':''}</form></section>
 <section class="card wide c4"><h2>সব সাক্ষাৎ <span class="pill">${bn(all.length)} টি</span></h2>${all.length?all.map(m=>{const[k,n]=mc(m);return `<div class="mt${m.fin?' fin':''}"><div class="dtile"><b>${bn(+m.date.slice(8))}</b><span>${MON[+m.date.slice(5,7)-1]}</span></div><div class="mi"><b>${ex(PP(m.pid).name)}</b><div class="m">${[m.fin?'✓ সম্পন্ন':DAY[new Date(m.date+'T00:00').getDay()],m.time?tf(m.time):'',m.place?ex(m.place):''].filter(Boolean).join(' · ')}</div>${n?`<div class="bar mini" title="প্রস্তুতি ${bn(k)}/${bn(n)}"><i style="width:${Math.round(k/n*100)}%"></i></div>`:''}</div><span class="bt"><button class="x ok" data-a="mfin" data-i="${m.id}" aria-label="${m.fin?'আবার চালু':'সম্পন্ন'}" title="${m.fin?'আবার চালু':'সম্পন্ন'}">${m.fin?'↺':'✓'}</button><button class="x ed" data-a="medit" data-i="${m.id}" aria-label="এডিট" title="এডিট">✎</button><button class="x" data-a="mdel" data-i="${m.id}" aria-label="মুছুন" title="মুছুন">✕</button></span></div>${m.res?`<div class="res">${ex(m.res)}</div>`:''}`}).join(''):'<div class="m">কোনো সাক্ষাৎ নেই</div>'}</section>
 <section class="card wide c5"><h2>পরিচিত মানুষ <span class="pill">${bn(S.people.length)} জন</span></h2>${ppl.length?ppl.map(({p,n,last})=>`<div class="pr"><div class="av">${ex([...p.name][0]||'?')}</div><div><b>${ex(p.name)}</b><div class="m">সাক্ষাৎ ${bn(n)} বার${last?' · শেষ দেখা '+dl(last):''}</div>${p.note?`<div class="pn">${ex(p.note)}</div>`:''}</div><button class="g" data-a="mmeetp" data-i="${p.id}" style="padding:6px 14px">+ সাক্ষাৎ</button></div>`).join(''):'<div class="m">কেউ নেই</div>'}</section>`}
