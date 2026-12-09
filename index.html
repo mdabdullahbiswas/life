@@ -400,7 +400,7 @@ function wxCardHTML(){const wx=window.WX,r=n=>bn(Math.round(+n||0));
 <div style="flex:1 1 280px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;text-align:center">${d.time.slice(0,5).map((t,i)=>`<div class="fc"><div class="m" style="font-size:11px">${i?WSD[new Date(t+'T00:00').getDay()]:'আজ'}</div><div style="font-size:16px">${wxi(d.weather_code[i])[0]}</div><div style="font-size:11px;font-weight:600">${r(d.temperature_2m_max[i])}°<span class="m">/${r(d.temperature_2m_min[i])}°</span></div></div>`).join('')}</div></div>`)}
 function navR(){}
 function render(){render1();navR()}
-document.addEventListener('click',e=>{const bt=e.target.closest('button,input,b');if(bt)e={target:bt};const a=e.target.dataset.a,i=e.target.dataset.i,K=key(new Date());if(!a)return;
+document.addEventListener('click',e=>{const bt=e.target.closest('[data-a]')||e.target.closest('button,input,b');if(bt)e={target:bt};const a=e.target.dataset.a,i=e.target.dataset.i,K=key(new Date());if(!a)return;
 if(a=='hm'){scrollTo({top:0,behavior:'smooth'});return}
 if(a=='st'){location.href='settings.html';return}
 if(a=='tk'){location.href='tasks.html';return}
