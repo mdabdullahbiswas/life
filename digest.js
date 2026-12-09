@@ -23,8 +23,8 @@ function mirror(){
     const o=load(),now=new Date(),y=new Date(now);y.setDate(y.getDate()-1);
     const K=H.key(now),Y=H.key(y),dn=o.done||{},sk=o.skip||{},done={},skip={};
     if(dn[K])done[K]=dn[K];if(dn[Y])done[Y]=dn[Y];if(sk[Y])skip[Y]=sk[Y];
-    const tasks=(Array.isArray(o.tasks)?o.tasks:[]).map(t=>({id:t.id,title:t.title,time:t.time,type:t.type,n:t.n,start:t.start}));
-    dbPut('dg',{notif:!!o.notif,lang:o.lang==='en'?'en':'bn',dg:o.dg||{},tasks,done,skip,at:Date.now()});
+    const tasks=(Array.isArray(o.tasks)?o.tasks:[]).map(t=>({id:t.id,title:t.title,time:t.time,type:t.type,n:t.n,start:t.start,end:t.end,wd:t.wd,mw:t.mw}));
+    dbPut('dg',{notif:!!o.notif,lang:o.lang==='en'?'en':'bn',dg:o.dg||{},tasks,done,skip,exc:o.exc||{},at:Date.now()});
   }catch(e){}}
 let mt=0;const mirrorSoon=()=>{clearTimeout(mt);mt=setTimeout(mirror,800)};
 

@@ -3,11 +3,18 @@
 (function(g){
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const mins=s=>+s.slice(0,2)*60+ +s.slice(3,5);
-function due(t,d){
+function due(t,d,exc){
   if(!t||!t.start)return 0;
-  const s=new Date(t.start+'T00:00'),k=Math.round((new Date(key(d)+'T00:00')-s)/864e5);if(k<0)return 0;
-  const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
-  return t.type=='once'?k==0:t.type=='daily'||(t.type=='every'&&k%t.n==0)||(t.type=='weekly'&&k%7==0)||(t.type=='monthly'&&Math.min(s.getDate(),dim)==d.getDate())||(t.type=='mevery'&&(t.n||1)>0&&(((d.getFullYear()-s.getFullYear())*12+d.getMonth()-s.getMonth())%(t.n||1)==0)&&Math.min(s.getDate(),dim)==d.getDate())||(t.type=='yearly'&&s.getDate()==d.getDate()&&s.getMonth()==d.getMonth())}
+  const s=new Date(t.start+'T00:00'),K=key(d),k=Math.round((new Date(K+'T00:00')-s)/864e5);if(k<0)return 0;
+  const exm=(exc||{})[t.id]||{};if(Object.values(exm).includes(K))return 1;if(exm[K])return 0;
+  if(t.end&&K>t.end)return 0;
+  const dim=new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),wd=t.wd==null?s.getDay():t.wd;
+  return t.type=='once'?(t.end?true:k==0):t.type=='daily'||(t.type=='every'&&(t.n||1)>0&&k%(t.n||1)==0)||(t.type=='weekly'&&k%7==0)||
+   (t.type=='wday'&&d.getDay()==wd)||(t.type=='wday2'&&d.getDay()==wd&&((k-((wd-s.getDay()+7)%7))%14==0))||
+   (t.type=='monthly'&&Math.min(s.getDate(),dim)==d.getDate())||
+   (t.type=='mevery'&&(t.n||1)>0&&((d.getFullYear()-s.getFullYear())*12+d.getMonth()-s.getMonth())%(t.n||1)==0&&Math.min(s.getDate(),dim)==d.getDate())||
+   (t.type=='yearly'&&s.getDate()==d.getDate()&&s.getMonth()==d.getMonth())||
+   (t.type=='mwday'&&d.getDay()==wd&&((t.mw||1)==-1?d.getDate()+7>dim:Math.ceil(d.getDate()/7)==(t.mw||1)))?1:0}
 /* o.dg = {on, am, pm}: am = প্রথম সময় (আজ কী কী করতে হবে), pm = দ্বিতীয় সময় (আজ এখনো কী বাকি) */
 function cfg(o){const c=(o&&o.dg)||{};return{on:c.on!==0,am:/^\d\d:\d\d$/.test(c.am)?c.am:'07:00',pm:/^\d\d:\d\d$/.test(c.pm)?c.pm:'22:00'}}
 
@@ -35,11 +42,11 @@ function build(kind,o,now){
     const L=ts.slice().sort(byTime).slice(0,max).map(t=>(mark&&isDone(now,t)?'✓ ':'• ')+(t.time?tm(t.time)+' ':'')+t.title);
     if(ts.length>max)L.push(LN?'+ '+(ts.length-max)+' more':'+ আরও '+bn(ts.length-max)+' টি');
     return L.join('\n')};
-  const td=tasks.filter(t=>due(t,now)),pend=td.filter(t=>!isDone(now,t)),n=td.length;
+  const td=tasks.filter(t=>due(t,now,o.exc)),pend=td.filter(t=>!isDone(now,t)),n=td.length;
 
   if(kind==='am'){
     const y=new Date(now);y.setDate(y.getDate()-1);
-    const miss=tasks.filter(t=>due(t,y)&&!isDone(y,t)&&!(sk[key(y)]||{})[t.id]);
+    const miss=tasks.filter(t=>due(t,y,o.exc)&&!isDone(y,t)&&!(sk[key(y)]||{})[t.id]);
     let body=n?lines(td,6,true):(LN?'No tasks scheduled today. Have a great day!':'আজ কোনো নির্ধারিত কাজ নেই। দিনটি শুভ হোক!');
     if(miss.length)body+=LN?'\n⚠ '+miss.length+' task'+(miss.length>1?'s':'')+' left from yesterday':'\n⚠ গতকাল '+bn(miss.length)+' টি কাজ বাকি ছিল';
     return{t:n?(LN?'📋 '+n+' task'+(n>1?'s':'')+' to do today':'📋 আজ '+bn(n)+' টি কাজ করতে হবে'):(LN?'🌅 Good morning':'🌅 সুপ্রভাত'),b:body,url:'tasks.html'}}

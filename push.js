@@ -56,5 +56,5 @@ function refresh(){
   getTok().then(t=>{if(t&&(t!==s.token||Date.now()-(s.at||0)>6*864e5))return call({a:'fcm',fcm:t}).then(()=>setSt({token:t,at:Date.now()}))}).catch(()=>{})}
 setTimeout(refresh,6000);
 
-window.hayatPush={enable,disable,test,on:()=>!!st().token};
+window.hayatPush={enable,disable,test,configured:()=>!/PASTE/.test(CONFIG.apiKey+CONFIG.vapidKey+CONFIG.projectId),on:()=>!!st().token&&window.Notification&&Notification.permission==='granted'};
 })();

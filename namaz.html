@@ -714,14 +714,14 @@ setInterval(()=>{const els=document.querySelectorAll('#app [data-cd]');for(const
 
 /* রিমাইন্ডার ইঞ্জিন */
 const lt=document.createElement('div');lt.id='lt';lt.addEventListener('click',()=>lt.classList.remove('on'));document.body.appendChild(lt);
-function fire(t,b,tag){t=L(t);b=L(b);lt.textContent='🔔 '+t+' · '+b;lt.classList.add('on');clearTimeout(fire.h);fire.h=setTimeout(()=>lt.classList.remove('on'),30000);
+function fire(t,b,tag,toastOnly){t=L(t);b=L(b);lt.textContent='🔔 '+t+' · '+b;lt.classList.add('on');clearTimeout(fire.h);fire.h=setTimeout(()=>lt.classList.remove('on'),30000);
  try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(x){}
- try{if(window.Notification&&Notification.permission=='granted'){const o={body:b,icon:'icon-192.png',badge:'badge-96.png',tag:tag||'namaz-rem',renotify:!String(tag||'').startsWith('nr-'),data:{url:'namaz.html'}};
+ try{if(!toastOnly&&window.Notification&&Notification.permission=='granted'){const o={body:b,icon:'icon-192.png',badge:'badge-96.png',tag:tag||'namaz-rem',renotify:!String(tag||'').startsWith('nr-'),data:{url:'namaz.html'}};
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(r=>{try{r?r.showNotification(t,o):new Notification(t,o)}catch(x){}}).catch(()=>{});else new Notification(t,o)}}catch(x){}}
 function chk(){const L=S.loc;if(!L.on)return;const now=new Date(),K=key(now),c=calc(now),E=effS(c),pd=S.pr[K]||{},n=now.getTime(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),nm=['ফজর',now.getDay()==5?'জুম্মা':'যোহর','আসর','মাগরিব','এশা'];
  for(const k in L.lf)if(k.slice(0,10)!=K)delete L.lf[k];
  for(let i=0;i<5;i++){const r=+L.rm[i];if(!(r>0)||pd['f'+i])continue;const j=effJ(i,now),tg=j!=null?j:E[i],tm=mid+Math.round(tg*60)*6e4,f=tm-r*6e4;
-  if(n>=f&&n<tm&&!L.lf[K+i]&&!FIRED[K+'-'+i]){L.lf[K+i]=1;save();const m=Math.max(1,Math.round((tm-n)/6e4));fire(nm[i]+(j!=null?' · জামাত':' · ওয়াক্ত'),bn(m)+' মিনিট পরে ('+T(tg)+')','nr-'+K+'-'+i);markFired(K+'-'+i)}}}
+  if(n>=f&&n<tm&&!L.lf[K+i]&&!FIRED[K+'-'+i]){L.lf[K+i]=1;save();const m=Math.max(1,Math.round((tm-n)/6e4));fire(nm[i]+(j!=null?' · জামাত':' · ওয়াক্ত'),bn(m)+' মিনিট পরে ('+T(tg)+')','nr-'+K+'-'+i,true);markFired(K+'-'+i)}}}
 
 /* অ্যাপ বন্ধ থাকলেও: সময়সূচি IndexedDB-তে রাখা হয়, service worker (sw.js) সেখান থেকে নোটিফিকেশন দেখায় */
 const idb=()=>new Promise((res,rej)=>{const q=indexedDB.open('hayat-n',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
@@ -729,7 +729,7 @@ const idbSet=(k,v)=>idb().then(d=>new Promise((res,rej)=>{const t=d.transaction(
 const idbGet=k=>idb().then(d=>new Promise(res=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}));
 async function markFired(id){FIRED[id]=Date.now();try{const f=(await idbGet('fired'))||{};f[id]=Date.now();await idbSet('fired',f)}catch(e){}}
 let lastSched='',FIRED={};
-async function syncSched(){try{if(!window.indexedDB)return;try{FIRED=(await idbGet('fired'))||{}}catch(e){}const L=S.loc,items=[],now=new Date(),n=now.getTime();
+async function syncSched(){try{if(window.HayatNotifyEngine){window.HayatNotifyEngine.refresh();return}}catch(e){}try{if(!window.indexedDB)return;try{FIRED=(await idbGet('fired'))||{}}catch(e){}const L=S.loc,items=[],now=new Date(),n=now.getTime();
  if(L.on)for(let dI=0;dI<3;dI++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+dI),K=key(d),c=calc(d),E=effS(c),pd=S.pr[K]||{},mid=d.getTime(),nm=['ফজর',d.getDay()==5?'জুম্মা':'যোহর','আসর','মাগরিব','এশা'];
   for(let i=0;i<5;i++){const r=+L.rm[i];if(!(r>0)||pd['f'+i])continue;const j=effJ(i,d),tg=j!=null?j:E[i],tm=mid+Math.round(tg*60)*6e4;if(tm<=n)continue;items.push({id:K+'-'+i,f:tm-r*6e4,tm,t:nm[i]+(j!=null?' · জামাত':' · ওয়াক্ত'),tg:T(tg)})}}
  const js=JSON.stringify(items);

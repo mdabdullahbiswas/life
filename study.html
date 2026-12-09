@@ -604,8 +604,10 @@ document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest(
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-sg]');if(!t)return;const f=t.closest('.fl'),inp=f&&f.querySelector('input');if(!inp)return;
  if(t.dataset.sg=='p'){inp.value=t.dataset.v;f.querySelector('.sgs').classList.remove('on')}
  else{D.exn=D.exn.filter(n=>n!==t.dataset.v);delete D.exc[t.dataset.v];save();sgShow(inp)}});
-let LK=key(new Date());
-setInterval(()=>{
+let LK=key(new Date()),tmT=0;
+const armTimer=()=>{clearTimeout(tmT);const r=D.run;if(r&&r.end)tmT=setTimeout(()=>{if(D.run&&D.run.end&&D.run.end<=Date.now())done()},Math.max(0,r.end-Date.now())+50)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const r=D.run;if(r&&r.end&&r.end<=Date.now())done();else armTimer()}});
+setInterval(()=>{armTimer();
  if(key(new Date())!==LK){LK=key(new Date());render();return}
  const r=D.run;if(!r||!r.end)return;const rem=r.end-Date.now();
  if(rem<=0){done();return}

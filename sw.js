@@ -1,9 +1,9 @@
 /* Hayat — Service Worker
    অ্যাপের নিজের পেজ/স্ক্রিপ্ট: ক্যাশে থাকলে সাথে সাথে দেখায়, পেছনে নেটওয়ার্ক থেকে হালনাগাদ করে — তাই ধীর নেটেও সাথে সাথে খোলে।
    ফন্ট ইত্যাদি বাইরের ফাইল আগের মতো ক্যাশ-আগে। VER বাড়ালে পুরনো ক্যাশ নিজে মুছে যায়। */
-const VER='hayat-v30';
+const VER='hayat-v31';
 const NET_WAIT=800;
-const PRE=['./','index.html','tasks.html','namaz.html','roza.html','study.html','hisab.html','invoice.html','bags.html','items.html','settings.html','contacts.html','lang.js','trip.js','sync.js','header.js','suggest.js','pwa.js','digest.js','digest-core.js','dialog.js','push.js','manifest.json','offline.html',
+const PRE=['./','index.html','tasks.html','namaz.html','roza.html','study.html','hisab.html','invoice.html','bags.html','items.html','settings.html','contacts.html','lang.js','trip.js','sync.js','header.js','suggest.js','pwa.js','notify.js','digest.js','digest-core.js','dialog.js','push.js','manifest.json','offline.html',
   'icon-192.png','icon-512.png','icon-maskable-512.png','badge-96.png'];
 
 /* নামাজের রিমাইন্ডার: namaz.html সময়সূচি IndexedDB ('hayat-n') এ লেখে, এখানে সময় হলে নোটিফিকেশন দেখানো হয় */
@@ -37,16 +37,31 @@ async function dynSched(){
   return items;
 }
 async function checkSched(){
-  let it=(await dbGet('sched'))||[];try{const dyn=await dynSched();const ids=new Set(it.map(x=>x.id));dyn.forEach(x=>{if(!ids.has(x.id))it.push(x)})}catch(e){}const fr=(await dbGet('fired'))||{},n=Date.now();let ch=false;
-  for(const x of it){
-    if(n>=x.f&&n<x.tm+30*6e4&&!fr[x.id]){
-      fr[x.id]=n;ch=true;
-      const m=Math.max(1,Math.round((x.tm-n)/6e4));
-      await self.registration.showNotification('🔔 '+x.t,{body:n<x.tm?bnum(m)+' মিনিট পরে ('+x.tg+')':'সময় হয়ে গেছে ('+x.tg+')',icon:'icon-512.png',badge:'badge-96.png',tag:'nr-'+x.id,renotify:false,vibrate:[200,100,200],data:{url:'namaz.html'}});
+  if(!self.Notification||Notification.permission!=='granted')return;
+  const n=Date.now();let ch=false;
+  /* একক ইঞ্জিনের সময়সূচি (notify.js IDB 'nsched'-এ লেখে) */
+  const gen=(await dbGet('nsched'))||[],nf=(await dbGet('nfired'))||{};
+  for(const x of gen){
+    if(n>=x.f&&n<=x.until&&!nf[x.id]){
+      try{await self.registration.showNotification(x.title,{body:x.body,icon:'icon-512.png',badge:'badge-96.png',tag:x.tag,renotify:false,vibrate:[200,100,200],data:{url:x.url}});
+        nf[x.id]=n;ch=true}catch(e){}
     }
   }
-  for(const k in fr)if(n-fr[k]>2*864e5){delete fr[k];ch=true}
-  if(ch)await dbPut('fired',fr);
+  for(const k in nf)if(n-nf[k]>60*864e5){delete nf[k];ch=true}
+  if(ch)await dbPut('nfired',nf);
+  /* পুরোনো নামাজ-সময়সূচি fallback: nsched না থাকলে dyn হিসাব */
+  if(gen.length)return;
+  let it=(await dbGet('sched'))||[];try{const dyn=await dynSched();const ids=new Set(it.map(x=>x.id));dyn.forEach(x=>{if(!ids.has(x.id))it.push(x)})}catch(e){}
+  const fr=(await dbGet('fired'))||{};let ch2=false;
+  for(const x of it){
+    if(n>=x.f&&n<x.tm+30*6e4&&!fr[x.id]){
+      const m=Math.max(1,Math.round((x.tm-n)/6e4));
+      try{await self.registration.showNotification('🔔 '+x.t,{body:n<x.tm?bnum(m)+' মিনিট পরে ('+x.tg+')':'সময় হয়ে গেছে ('+x.tg+')',icon:'icon-512.png',badge:'badge-96.png',tag:'nr-'+x.id,renotify:false,vibrate:[200,100,200],data:{url:'namaz.html'}});
+        fr[x.id]=n;ch2=true}catch(e){}
+    }
+  }
+  for(const k in fr)if(n-fr[k]>2*864e5){delete fr[k];ch2=true}
+  if(ch2)await dbPut('fired',fr);
 }
 /* দৈনিক সামারি: digest.js কাজের তালিকা IndexedDB-তে ('dg') কপি করে রাখে; পেজ বন্ধ থাকলেও এখানে সময় হলে দেখানো হয় */
 let HDG=null;try{importScripts('digest-core.js');HDG=self.HDG}catch(e){}
@@ -57,7 +72,7 @@ async function checkDigest(){
     const now=new Date(),K=HDG.key(now),sent=(await dbGet('dgsent'))||{},ks=HDG.plan(m,now,sent);
     for(const k of ks){
       const x=HDG.build(k,m,now);
-      if(x)await self.registration.showNotification(x.t,{body:x.b,icon:'icon-512.png',badge:'badge-96.png',tag:'hayat-digest-'+k,data:{url:x.url}});
+      if(x){try{await self.registration.showNotification(x.t,{body:x.b,icon:'icon-512.png',badge:'badge-96.png',tag:'hayat-digest-'+k,data:{url:x.url}})}catch(e){continue}}
       sent[k]=HDG.stamp(k,m,now)}
     if(ks.length)await dbPut('dgsent',sent);
   }catch(e){}}
@@ -81,7 +96,7 @@ self.addEventListener('install',e=>{
 });
 
 self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(()=>{try{if(self.registration.periodicSync)return self.registration.periodicSync.register('namaz-rem',{minInterval:15*60*1000})}catch(e){}}));
+  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()).then(()=>{try{if(self.registration.periodicSync)return Promise.all([self.registration.periodicSync.register('namaz-rem',{minInterval:15*60*1000}).catch(()=>{}),self.registration.periodicSync.register('hayat-digest',{minInterval:36e5}).catch(()=>{})])}catch(e){}}));
 });
 
 self.addEventListener('fetch',e=>{
@@ -139,7 +154,7 @@ self.addEventListener('fetch',e=>{
 self.addEventListener('push',e=>{
   let d={};try{d=e.data?e.data.json():{}}catch(x){try{d={title:e.data.text()}}catch(y){}}
   const p=Object.assign({},d.notification||{},d.data||{});
-  e.waitUntil(self.registration.showNotification(p.title||'Hayat',{body:p.body||'',icon:'icon-512.png',badge:'badge-96.png',tag:p.tag||'hayat-push',data:{url:p.url||'tasks.html'}}));
+  e.waitUntil(self.registration.showNotification(p.title||'Hayat',{body:p.body||'',icon:'icon-512.png',badge:'badge-96.png',tag:p.tag||'hayat-push',vibrate:[200,100,200],data:{url:/^[a-z]+\.html$/.test(p.url||'')?p.url:'tasks.html'}}));
 });
 
 /* নোটিফিকেশনে ট্যাপ করলে অ্যাপ খুলবে */

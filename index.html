@@ -432,11 +432,7 @@ if(!e('cdh'))return;e('cdh').textContent=p(Math.floor(q/3600));e('cdm').textCont
 let last='',lastR='',lastRC=0;const rc=()=>{if(Date.now()-lastRC>5000){lastRC=Date.now();render()}};
 setInterval(()=>{const n=new Date(),hm=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');
 if(hm!==lastR&&!typing()){lastR=hm;render()}
-if(!S.notif||hm==last||!window.Notification||Notification.permission!='granted')return;last=hm;
-const c=calc(n),tm=[c.fajr,c.noon+.02,c.asr,c.maghrib,c.isha];
-tm.forEach((x,i)=>{if(Math.floor(x)==n.getHours()&&Math.round((x%1)*60)==n.getMinutes())hayatNotify(P[i]+' নামাজের সময় হয়েছে')});
-if(hij(n).m==9||S.rm)[[c.fajr-.17,'সেহরি শেষ হতে ১০ মিনিট বাকি'],[c.maghrib,'ইফতারের সময় হয়েছে']].forEach(([x,m])=>{if(Math.floor(x)==n.getHours()&&Math.round((x%1)*60)==n.getMinutes())hayatNotify(m)});
-S.tasks.filter(t=>t.time==hm&&due(t,n)).forEach(t=>hayatNotify('কাজের সময়: '+t.title))},15000);
+},15000); /* নোটিফিকেশন একক ইঞ্জিনে (notify.js) */
 setInterval(()=>loadWX(),6e5);
 loadWX();
 render();
@@ -450,8 +446,7 @@ el.innerHTML='<div class="xb"><div class="xt"><span class="xi">💸</span><span>
 el.querySelector('.xt span:nth-child(2)').textContent=TX;el.querySelector('.xs').onclick=()=>panel(1);el.querySelector('.y').textContent=YS;el.querySelector('.n').textContent=NO;
 el.querySelector('.y').onclick=()=>{hide();location.href='hisab.html'};el.querySelector('.n').onclick=hide;
 document.body.appendChild(el);void el.offsetWidth;el.classList.add('on');
-try{if(window.Notification&&Notification.permission=='granted'){const o={body:TX,icon:'icon-192.png',tag:'hayat-xp'},go=n=>{n.onclick=()=>{try{window.focus()}catch(e){}location.href='hisab.html'}};
-if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(r=>r.showNotification('MyHayat',o)).catch(()=>{try{go(new Notification('MyHayat',o))}catch(e){}});else go(new Notification('MyHayat',o))}}catch(e){}}
+/* সিস্টেম নোটিফিকেশন notify.js পাঠায়; এখানে শুধু পেজের পপআপ */}
 const tm=()=>{const m=/^(\d{1,2}):(\d{2})$/.exec(S.xt||'');return m&&+m[1]<24&&+m[2]<60?+m[1]*60+ +m[2]:1260};
 const lab=()=>{const m=tm(),h=Math.floor(m/60),mi=String(m%60).padStart(2,'0');if(EN)return (h%12||12)+':'+mi+(h<12?' AM':' PM');return bn((h%12||12)+':'+mi)+' '+(h<5?'রাত':h<12?'সকাল':h<16?'দুপুর':h<18?'বিকাল':h<20?'সন্ধ্যা':'রাত')};
 let chip=null,pn=null;
