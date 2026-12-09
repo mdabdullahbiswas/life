@@ -63,8 +63,8 @@ function build(dl,now){
     const ram=hijri(K).m==9||!!dl.rm||(+rz.on===1);
     if(ram&&notif&&!(+rz.on===1&&pushTok)){
       const sh=+rz.on===1?(rz.sh==null?30:+rz.sh):10;
-      if(sh>0)push('sehri-'+K,dhakaInstant(K,c.fajr)-sh*6e4,dhakaInstant(K,c.fajr)+10*6e4,'🌙 সেহরি শেষ হতে '+bn(sh)+' মিনিট বাকি','সেহরি শেষ '+T(c.fajr),'roza.html');
-      if(!(+rz.on===1&&+rz.ift===0))push('iftar-'+K,dhakaInstant(K,c.maghrib),dhakaInstant(K,c.maghrib)+30*6e4,'🌅 ইফতারের সময় হয়েছে',T(c.maghrib),'roza.html');
+      if(sh>0)push('sehri-'+K,dhakaInstant(K,E[0])-sh*6e4,dhakaInstant(K,E[0])+10*6e4,'🌙 সেহরি শেষ হতে '+bn(sh)+' মিনিট বাকি','সেহরি শেষ '+T(E[0]),'roza.html');
+      if(!(+rz.on===1&&+rz.ift===0))push('iftar-'+K,dhakaInstant(K,E[3]),dhakaInstant(K,E[3])+30*6e4,'🌅 ইফতারের সময় হয়েছে',T(E[3]),'roza.html');
     }
   }
   if(!notif)return out.sort((a,b)=>a.f-b.f);

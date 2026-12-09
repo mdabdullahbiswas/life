@@ -146,11 +146,14 @@ return{best,cur:c,tot:nk.length,rf:Object.keys(S.rf).length,mo:nk.filter(k=>k.st
 
 /* সেহরি-ইফতারের সময় (Aladhan, ঢাকা ডিফল্ট; অবস্থান আপডেট করা যায়) */
 let T=null,vm=0;
-async function times(){const K=key(new Date());let c=null;try{c=JSON.parse(localStorage.getItem('rz_t')||'null')}catch(e){}
-if(c&&c.k===K)return c;
-try{const l=S.loc&&S.loc.lat?S.loc:{lat:23.8103,lng:90.4125},[y,m,d]=K.split('-');
-const r=await fetch('https://api.aladhan.com/v1/timings/'+d+'-'+m+'-'+y+'?latitude='+l.lat+'&longitude='+l.lng+'&method=1'),j=await r.json(),t=j.data.timings;
-const o={k:K,f:t.Fajr.slice(0,5),m:t.Maghrib.slice(0,5)};localStorage.setItem('rz_t',JSON.stringify(o));return o}catch(e){return c}}
+const hm2=v=>/^\d{1,2}:\d{2}$/.test(v||'')?v:null;
+function localTimes(K){const l=S.loc&&S.loc.lat?S.loc:{lat:23.8103,lng:90.4125},d=new Date(K+'T12:00:00'),r=Math.PI/180,lat=l.lat*r,N=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),B=360/365*(N-81)*r,E=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),dec=23.45*Math.sin(B)*r,noon=12+6-l.lng/15-E/60,ha=a=>Math.acos(Math.max(-1,Math.min(1,(Math.sin(a*r)-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)))))/r/15,fmt=h=>{const m=Math.round(((h%24)+24)%24*60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const st=(S.loc&&S.loc.st)||[];return{k:K,loc:l.lat+','+l.lng,f:hm2(st[0])||fmt(noon-ha(-18)),m:hm2(st[3])||fmt(noon+ha(-.833))}}
+async function times(){const K=key(new Date()),l=S.loc&&S.loc.lat?S.loc:{lat:23.8103,lng:90.4125},lk=l.lat+','+l.lng;let c=null;try{c=JSON.parse(localStorage.getItem('rz_t')||'null')}catch(e){}
+if(c&&c.k===K&&c.loc===lk)return c;
+try{const[y,m,d]=K.split('-');
+const r=await fetch('https://api.aladhan.com/v1/timings/'+d+'-'+m+'-'+y+'?latitude='+l.lat+'&longitude='+l.lng+'&method=1'),j=await r.json(),t=j.data.timings,st=(S.loc&&S.loc.st)||[];
+const o={k:K,loc:lk,f:hm2(st[0])||t.Fajr.slice(0,5),m:hm2(st[3])||t.Maghrib.slice(0,5)};localStorage.setItem('rz_t',JSON.stringify(o));return o}catch(e){return localTimes(K)}}
 const h12=s=>{const h=+s.slice(0,2);return bn(((h%12)||12)+':'+s.slice(3,5))};
 function tick(){const e=document.getElementById('cdv');if(!e)return;const L=document.getElementById('cdl'),tm=document.getElementById('tm');
 if(!T){e.textContent='--:--';L.textContent='সময় লোড হয়নি';tm.innerHTML='<button class="g" data-a="rt" style="padding:5px 12px">আবার চেষ্টা করুন</button>';return}

@@ -386,8 +386,8 @@ button.opt svg{width:13px;height:13px;flex:none;stroke:currentColor;fill:none;st
 .tsx .tem{margin-top:14px;padding:18px;text-align:center;border-radius:15px;border:1px dashed color-mix(in srgb,var(--k) 45%,transparent);color:var(--m);font-size:13px}
 
 /* ── প্রিমিয়াম ফিনিশ: কার্ড উচ্চতা ও কাযা কার্ড ── */
-/* মেসনরি লেআউট: কার্ড নিজের উচ্চতা নেয়, ফাঁকা জায়গা থাকে না */
-.grid{align-items:start;grid-auto-flow:row dense;grid-auto-rows:1px;row-gap:0;column-gap:14px}
+/* কার্ড নিজের উচ্চতা নেয়; সারি স্বাভাবিক উচ্চতার (আগের 1px সারিতে কার্ড একটার ওপর আরেকটা উঠে যেত) */
+.grid{align-items:start;gap:14px}
 .grid>.card{margin-bottom:0}
 .card.fx .sr{padding:11px 12px;border-radius:12px;transition:background .25s}
 .card.fx .sr:hover{background:color-mix(in srgb,var(--a) 8%,transparent)}
