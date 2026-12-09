@@ -283,6 +283,32 @@ h2::before{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);backgr
 @media(max-width:767px){#xp{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}}
 #xn .xt .xs{flex:none;width:auto;min-width:0;margin-left:auto;padding:4px 7px;border-radius:10px;font-size:15px;line-height:1}
 /* Prayer card: premium, compact, no cut-off (CSS only; times/functions unchanged) */ .grid>.card.cd{padding:14px 14px 12px;border-radius:24px;border:1px solid color-mix(in srgb,var(--pc,var(--a)) 42%,transparent);background:linear-gradient(150deg,color-mix(in srgb,var(--pc2,var(--a2)) 20%,transparent),transparent 46%),linear-gradient(180deg,color-mix(in srgb,var(--c) 96%,#fff),var(--c));box-shadow:0 20px 44px -20px var(--sh),inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden;min-width:0} .card.cd h2{margin:0 0 9px;font-size:15.5px;line-height:1.35;flex-wrap:wrap} .cdw{gap:12px;min-width:0;max-width:100%} .cdw>.ring{width:112px;height:112px;flex:0 0 auto;filter:drop-shadow(0 10px 18px color-mix(in srgb,var(--pc,var(--a)) 28%,transparent))} .cdw>.tl{flex:1 1 150px;min-width:0;max-width:100%} .tl .row{gap:8px;padding:6px 0;min-width:0} .tl .row>*{min-width:0;overflow-wrap:anywhere} .rcb{gap:2px;padding:8px;text-align:center} .rcb b{font-size:21px;line-height:1.2;white-space:normal;overflow-wrap:anywhere} .rcb .m{font-size:11.5px;line-height:1.35} .cds{gap:5px;margin-top:10px;max-width:100%} .cdc{padding:4px 9px;font-size:11.5px;line-height:1.35;max-width:100%;white-space:normal;text-align:center} .card.cd .warn{margin-top:9px;padding:8px 10px;border-radius:14px;line-height:1.45;overflow-wrap:anywhere} .card.cd>.m{margin-top:8px!important;font-size:11.5px;line-height:1.4} @media(max-width:699px){.grid>.card.cd{padding:13px 12px 11px}.cdw{gap:10px}.cdw>.ring{width:104px;height:104px}.cdw>.tl{flex-basis:140px}.rcb b{font-size:19px}} @media(max-width:360px){.cdw{justify-content:center}.cdw>.tl{flex-basis:100%}.tl .row{justify-content:space-between}} .tiles{gap:5px;max-width:100%;flex-wrap:wrap;justify-content:center}.tl{min-width:50px;padding:7px 5px 6px;border-radius:14px}.tl b{font-size:23px;line-height:1.15}.cl{font-size:20px}.rc{gap:2px;padding:6px}.rcb b{font-size:20px;line-height:1.2}@media(max-width:699px){.grid{grid-template-columns:minmax(0,1fr)}.tl{min-width:46px}.tl b{font-size:21px}}@media(max-width:380px){#app>header>*{min-width:0}#app>header{column-gap:6px}}
+
+/* এখন চলছে: পুরো প্রস্থ, এক সারিতে ভারসাম্য, নিচে ফাঁকা নয় */
+.grid>.card.cd{grid-column:1/-1}
+.card.cd .cds{flex-wrap:nowrap}
+.card.cd .cdc{flex:1 1 0;justify-content:center;white-space:nowrap}
+@media(min-width:700px){
+ .grid>.card.cd{display:grid;grid-template-columns:150px minmax(250px,1fr) minmax(270px,1.05fr);column-gap:26px;align-items:center;text-align:left;padding:16px 26px 18px}
+ .card.cd h2{grid-column:1/-1;justify-content:flex-start;margin:0 0 4px}
+ .card.cd .cdw{display:contents}
+ .card.cd .cdw>.ring{grid-column:1;grid-row:2/4;width:130px;height:130px;justify-self:center}
+ .card.cd .tiles{grid-column:2;grid-row:2;justify-content:center;flex-wrap:nowrap}
+ .card.cd .tl{min-width:74px;padding:9px 6px 7px}
+ .card.cd .tl b{font-size:34px}
+ .card.cd>.m{grid-column:2;grid-row:3;text-align:center;margin-top:6px!important}
+ .card.cd .cds{grid-column:3;grid-row:2/4;margin:0;align-content:center}
+ .card.cd .cdc{padding:7px 4px;font-size:12.5px}
+ .card.cd .warn{grid-column:1/-1}
+}
+@media(max-width:699px){
+ .card.cd .cdw{flex-wrap:nowrap;justify-content:space-evenly}
+ .card.cd .cdw>.ring{width:98px;height:98px}
+ .card.cd .tl{min-width:47px}
+ .card.cd .cdc{padding:5px 2px;font-size:11px;gap:4px}
+ .card.cd .cdc::before{width:6px;height:6px}
+}
+@media(max-width:350px){.card.cd .cdw>.ring{width:88px;height:88px}.card.cd .tl{min-width:42px}.card.cd .tl b{font-size:19px}.card.cd .cdc{font-size:10.5px}}
 @media(max-width:767px),(pointer:coarse){.ring .dc,.bpill::before,.bl em{animation:none!important}#xn .xb{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}}</style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
@@ -367,7 +393,7 @@ window.CD_F=actF?Date.now()+actF[1].left*3600e3:0;
 const wrow=([w,r])=>`<div class="sr ${r.on?'on '+w[3]:''}"><span>${w[0]}</span><span>${r.on?'চলছে · '+dur(r.left)+' বাকি':'শুরু '+T(r.a)+' · '+dur(r.in)+' পর'}</span></div>`;
 const fq=actF?Math.max(0,Math.floor((window.CD_F-Date.now())/1000)):0;
 const spHTML=(actF?`<div class="warn">⚠ ${actF[0][0]} — এখন নামাজ পড়া নিষিদ্ধ<b id="cdf">${bn(String(Math.floor(fq/60)).padStart(2,'0'))}:${bn(String(fq%60).padStart(2,'0'))}</b>বাকি</div>`:'');
-const cdCard=`<section class="card cd" style="${pcs(kk)}"><h2>${cw>=0?'এখন চলছে':'পরবর্তী নামাজ'}</h2><div class="cdw"><div class="ring"><svg viewBox="0 0 140 140"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pc2)"/><stop offset="1" style="stop-color:var(--pc)"/></linearGradient></defs><circle class="dc" cx="70" cy="70" r="65"/><circle class="tr" cx="70" cy="70" r="56"/><circle class="pg" id="cdr" cx="70" cy="70" r="56" stroke-dasharray="${CIR}" stroke-dashoffset="${CIR*prog}"/></svg><div class="rc"><b>${P[kk]}</b><span>${cw>=0?T(en)+' পর্যন্ত':T(tm[nxt])+' থেকে'}</span></div></div>
+const cdCard=`<section class="card cd wide" style="${pcs(kk)}"><h2>${cw>=0?'এখন চলছে':'পরবর্তী নামাজ'}</h2><div class="cdw"><div class="ring"><svg viewBox="0 0 140 140"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pc2)"/><stop offset="1" style="stop-color:var(--pc)"/></linearGradient></defs><circle class="dc" cx="70" cy="70" r="65"/><circle class="tr" cx="70" cy="70" r="56"/><circle class="pg" id="cdr" cx="70" cy="70" r="56" stroke-dasharray="${CIR}" stroke-dashoffset="${CIR*prog}"/></svg><div class="rc"><b>${P[kk]}</b><span>${cw>=0?T(en)+' পর্যন্ত':T(tm[nxt])+' থেকে'}</span></div></div>
 <div class="tiles"><div class="tl"><b id="cdh">${p2(Math.floor(sc/3600))}</b><small>ঘণ্টা</small></div><span class="cl">:</span><div class="tl"><b id="cdm">${p2(Math.floor(sc%3600/60))}</b><small>মিনিট</small></div><span class="cl">:</span><div class="tl"><b id="cds">${p2(sc%60)}</b><small>সেকেন্ড</small></div></div></div><div class="m" style="margin-top:2px">${cw>=0?P[cw]+' ওয়াক্ত শেষ হতে বাকি':P[nxt]+' শুরু হতে বাকি · এখন ফরজ নামাজের ওয়াক্ত নেই'}</div>
 <div class="cds">${P.map((p,i)=>`<span class="cdc ${i==kk?'on':(cw>=0?i<cw:(ni<0||i<ni))?'past':''}" style="${pcs(i)}">${p}</span>`).join('')}</div>${spHTML}</section>`;
 const rozaCard=(h.m!=9&&!fi[1]&&fi[0].startsWith('নফল রোজার দিন')&&!S.fast[K]&&!S.fn[K])?`<section class="card"><h2>রোজা</h2><span class="pill">${fi[0]}</span><div class="row"><span>সেহরির শেষ সময়</span><b>${T(c.fajr)}</b></div><div class="row"><span>ইফতার</span><b>${T(c.maghrib)}</b></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button data-a="fk">✓ রেখেছি</button><button class="g" data-a="fx">রাখিনি</button><button class="g lk" data-a="rz">রোজা ট্র্যাকার<span class="ar">→</span></button></div></section>`:'';
