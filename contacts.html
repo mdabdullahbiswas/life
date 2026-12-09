@@ -2,7 +2,7 @@
 <html lang="bn"><head><meta charset="utf-8">
 <script>try{window.LANG=JSON.parse(localStorage.getItem('dl')||'{}').lang==='en'?'en':'bn'}catch(e){window.LANG='bn'}if(!window.L)window.L=function(s){return s};if(window.LANG==='en')document.write('<script src="lang.js"><\/script>')</script><script src="dialog.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>মানুষের তথ্য · Hayat</title>
+<title>ব্যক্তিগত তথ্যভান্ডার · Hayat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -23,6 +23,9 @@ main{max-width:780px;margin:0 auto;padding:18px 16px 110px}h1{font-family:"Noto 
 .logo{display:inline-flex;align-items:center;gap:6px;font-weight:700}.logo i{font-style:normal;color:#fff;border-radius:7px;padding:2px 8px;font-size:12px}.cp{flex:0 0 auto;border:1px solid var(--b);background:none;color:var(--p);border-radius:999px;padding:3px 11px;font:700 12px "Hind Siliguri",sans-serif;cursor:pointer}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.acts a,.acts button{padding:8px 14px;border-radius:999px;border:1px solid var(--b);background:none;color:var(--p);font:700 13.5px "Hind Siliguri",sans-serif;text-decoration:none;cursor:pointer}
 .empty{text-align:center;color:var(--m);padding:44px 16px}
+.priv{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:12px 0;padding:12px 14px;border-radius:18px;background:var(--c);border:1px solid var(--b)}
+.priv p{margin:0;color:var(--m);font-size:14px;font-weight:600}.priv button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;cursor:pointer;font:700 14px "Hind Siliguri",sans-serif;color:var(--on);background:linear-gradient(110deg,var(--a),var(--a2) 45%,#FFF0A8 55%,var(--a2))}
+@media(max-width:430px){.priv{align-items:stretch;flex-direction:column}.priv button{width:100%}}
 form h3{margin:18px 0 8px;color:var(--p);font-size:16px}form .f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 form input,form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--b);background:var(--c);color:var(--t);font:600 15px "Hind Siliguri",sans-serif;outline:0}
 form textarea{grid-column:1/-1;min-height:80px}.full{grid-column:1/-1}
@@ -44,13 +47,14 @@ const SEC=[
 ];
 const EDU=[['psc','PSC'],['jsc','JSC'],['ssc','SSC'],['hsc','HSC'],['degree','স্নাতক']];
 const EF=[['year','পাসের বছর'],['board','বোর্ড / বিশ্ববিদ্যালয় (বাংলা)'],['boardEn','Board / University (English)'],['roll','রোল'],['reg','রেজিস্ট্রেশন'],['gpa','ফলাফল (GPA)'],['inst','প্রতিষ্ঠান / বিভাগ (বাংলা)'],['instEn','Institute / Department (English)'],['eiin','EIIN'],['group','বিভাগ (বাংলা)'],['groupEn','Group (English)'],['session','শিক্ষাবর্ষ'],['sessionEn','Session']];
-let Q='',E=null,OPEN={},PO=0;const LOGO={bkash:['bKash','#E2136E'],nagad:['Nagad','#F6921E'],rocket:['Rocket','#8C3494'],upay:['Upay','#00A651']};const lab=(k,l)=>LOGO[k]?'<span class="logo"><i style="background:'+LOGO[k][1]+'">'+LOGO[k][0]+'</i></span>':l;
+let Q='',E=null,OPEN={},PO=0,SHOW=0;const LOGO={bkash:['bKash','#E2136E'],nagad:['Nagad','#F6921E'],rocket:['Rocket','#8C3494'],upay:['Upay','#00A651']};const lab=(k,l)=>LOGO[k]?'<span class="logo"><i style="background:'+LOGO[k][1]+'">'+LOGO[k][0]+'</i></span>':l;
 function eduOf(x,k){return (x.edu&&x.edu[k])||{}}
 function verified(x){return EDU.some(([k])=>eduOf(x,k).verified)}
 function render(){
  const list=S.pplInfo.filter(x=>!Q||JSON.stringify(x).toLowerCase().includes(Q.toLowerCase())).sort((a,b)=>String(a.name).localeCompare(String(b.name),'bn'));
  const ef=E!=null?S.pplInfo.find(x=>x.id==E):null;
- let h='<h1>মানুষের তথ্য</h1><div class="search"><span>🔍</span><input id="q" placeholder="নাম, নম্বর বা তথ্য খুঁজুন…" value="'+ex(Q)+'"></div>';
+ let h='<h1>ব্যক্তিগত তথ্যভান্ডার</h1><div class="search"><span>🔍</span><input id="q" placeholder="নাম, নম্বর বা তথ্য খুঁজুন…" value="'+ex(Q)+'"></div>';
+ h+='<div class="priv"><p>'+(Q?'খোঁজার ফলাফল দেখানো হচ্ছে':SHOW?'সবার তথ্য দেখানো হচ্ছে':'তথ্য লুকানো আছে')+'</p><button id="showAll" type="button">'+(SHOW?'লুকান':'সব তথ্য দেখুন')+'</button></div>';
  h+='<button class="add" id="toggle">'+(PO||ef?'বন্ধ করুন':'＋ নতুন মানুষ যোগ করুন')+'</button>';
  if(PO||ef){
   h+='<div class="card"><form id="f">';
@@ -60,8 +64,9 @@ function render(){
   h+='<h3>অন্যান্য নোট</h3><div class="f"><textarea name="note" placeholder="আর যা তথ্য আছে…">'+ex(ef?ef.note:'')+'</textarea></div>';
   h+='<button class="add">'+(ef?'আপডেট করুন':'সেভ করুন')+'</button></form></div>';
  }
- if(!list.length)h+='<div class="empty">কারো তথ্য নেই।</div>';
- list.forEach(x=>{
+ const vis=SHOW||!!Q.trim();
+ if(vis&&!list.length)h+='<div class="empty">'+(Q?'কিছু পাওয়া যায়নি।':'কারো তথ্য নেই।')+'</div>';
+ if(vis)list.forEach(x=>{
   const open=OPEN[x.id];
   h+='<div class="card"><div class="row"><div class="av">'+ex(Array.from(x.name||'?')[0])+'</div><div style="flex:1;min-width:0"><div class="nm">'+ex(x.name)+(verified(x)?'<span class="badge">✓ যাচাই করা</span>':'')+'</div><div class="sub">'+ex(x.nameEn||'')+(x.phone?' · '+ex(x.phone):'')+'</div></div><button class="cp" data-open="'+x.id+'">'+(open?'বন্ধ':'সব তথ্য')+'</button></div>';
   if(open){
@@ -81,6 +86,7 @@ function render(){
  });
  $.innerHTML=h;
  const q=document.getElementById('q');q.addEventListener('input',()=>{Q=q.value;const p=q.selectionStart;render();const n=document.getElementById('q');n.focus();n.setSelectionRange(p,p)});
+ document.getElementById('showAll').onclick=()=>{SHOW=SHOW?0:1;if(!SHOW)OPEN={};render()};
  document.getElementById('toggle').onclick=()=>{PO=PO?0:1;E=null;if(!PO)dClr();render()};
  const f=document.getElementById('f');
  if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),v={edu:{}};
@@ -137,6 +143,6 @@ addEventListener('pagehide',vPut);
 {let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(vPut,250)},{passive:true})}
 
 try{history.scrollRestoration='manual'}catch(e){}
-let RES=0;{const hs0=history.state&&history.state.v,nt=navT(),sv=vAll()[VP];const v0=hs0||sv||null;if(v0){vApply(v0);RES=1;if(!hs0&&vLayer(v0))try{history.replaceState({v:vClosed(v0),y:0,s:0},'')}catch(e){}}}
+let RES=0;{const hs0=history.state&&history.state.v,nt=navT(),sv=vAll()[VP];const v0=hs0||sv||null;if(v0){vApply(v0);RES=1;Q='';OPEN={};E=null;PO=0;SHOW=0;if(!hs0&&vLayer(v0))try{history.replaceState({v:vClosed(v0),y:0,s:0},'')}catch(e){}}}
 render();{const st=history.state,y=st&&st.y!=null?st.y:((vAll()[VP]||{}).y||0);if(RES&&y>0)requestAnimationFrame(()=>scrollTo(0,y))}
 </script><script src="pwa.js"></script></body></html>

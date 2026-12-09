@@ -15,7 +15,7 @@ const NAME='Hayat',LOGO='H',MAXFAV=4,KEY='hdr_fav';
 const P={
 index:['index.html','হোম','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],
 tasks:['tasks.html','কাজ','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'],
-contacts:['contacts.html','মানুষের তথ্য','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M16 11h5M18.5 8.5v5"/>'],
+contacts:['contacts.html','ব্যক্তিগত তথ্যভান্ডার','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M16 11h5M18.5 8.5v5"/>'],
 people:['tasks.html#meet','সাক্ষাৎ','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.7.2 4.5 2.2 4.5 5"/>'],
 namaz:['namaz.html','ইবাদত','<path d="M5 21v-7a7 7 0 0 1 14 0v7"/><path d="M12 3v4"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/>'],
 roza:['roza.html','রোজা','<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'],
@@ -27,19 +27,20 @@ bags:['bags.html','ব্যাগ','<path d="M6 8h12l1 12H5z"/><path d="M9 8V6a
 items:['items.html','জিনিস','<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>'],
 pc:['tasks.html#pc','কম্পিউটারের কাজ','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'],
 settings:['settings.html','সেটিং','<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>']};
-/* বিভাগ — সেটিং আলাদা ⚙ আইকন */
-const GROUPS=[['আজ',['index','tasks','contacts']],['ইবাদত',['namaz']],['অর্থ ও জিনিস',['fin','items']],['শেখা',['study']]];
+/* প্রধান মেনুতে তথ্যভান্ডার/সেটিং নেই — দুটোই "আরো"-র ভেতরে */
+const GROUPS=[['আজ',['index','tasks']],['ইবাদত',['namaz']],['অর্থ ও জিনিস',['fin','items']],['শেখা',['study']]];
+const MOREG=['আরো',['contacts','settings']];
 const DEF=['index','tasks','namaz','fin'];
 /* people (সাক্ষাৎ) ও pc এখন কাজ পেজের ট্যাব — মেনুতে নয়, শুধু সার্চে */
 /* hisab ও invoice (খাতা) এখন 'অর্থ' পেজের ট্যাব, bags (ব্যাগ) 'জিনিস' পেজের ট্যাব, roza (রোজা) 'ইবাদত' পেজের ট্যাব — মেনুতে একটি করে, সার্চে সবগুলোই */
 const AL={hisab:'fin',invoice:'fin',bags:'items',roza:'namaz'};
-const ORDER=Object.keys(P).filter(k=>k!=='people'&&k!=='pc'&&!AL[k]);
-const SRCH=ORDER.concat(['people','pc','hisab','invoice','bags','roza']);
+const ORDER=Object.keys(P).filter(k=>k!=='people'&&k!=='pc'&&k!=='contacts'&&k!=='settings'&&!AL[k]);
+const SRCH=ORDER.concat(['contacts','settings','people','pc','hisab','invoice','bags','roza']);
 /* ট্যাব-সেট: যে পেজগুলো একসাথে একটি মেনু-আইটেমের ভেতরে ট্যাব হয়ে থাকে। নতুন একত্রীকরণ হলে এখানে যোগ করুন */
 const TABSETS={fin:[['hisab.html','হিসাব'],['invoice.html','খাতা']],items:[['items.html','মেয়াদ ও ব্যবহার'],['bags.html','ব্যাগ']],namaz:[['namaz.html','নামাজ'],['roza.html','রোজা']]};
 /* সার্চে English শব্দেও খোঁজা যাবে */
-const KW={index:'home',tasks:'tasks todo',contacts:'people contacts data info মানুষ তথ্য',people:'meet meeting people persons',pc:'computer pc tasks',namaz:'namaz salah prayer নামাজ',roza:'roza fasting ramadan',study:'study learn read',fin:'money finance accounts ledger',hisab:'accounts money finance',invoice:'ledger transactions khata',bags:'bags',items:'items things জিনিস মেয়াদ',settings:'settings'};
-const GKW={'আজ':'today','ইবাদত':'worship','অর্থ ও জিনিস':'money things','শেখা':'learning','সেটিং':'settings'};
+const KW={index:'home',tasks:'tasks todo',contacts:'people contacts data info vault মানুষ তথ্য তথ্যভান্ডার পরিচিতি',people:'meet meeting people persons',pc:'computer pc tasks',namaz:'namaz salah prayer নামাজ',roza:'roza fasting ramadan',study:'study learn read',fin:'money finance accounts ledger',hisab:'accounts money finance',invoice:'ledger transactions khata',bags:'bags',items:'items things জিনিস মেয়াদ',settings:'settings'};
+const GKW={'আজ':'today','ইবাদত':'worship','অর্থ ও জিনিস':'money things','শেখা':'learning','আরো':'more','সেটিং':'settings'};
 const SEARCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 const GEAR=P.settings[2];
 const MORE='<circle cx="6" cy="6" r="1.6"/><circle cx="12" cy="6" r="1.6"/><circle cx="18" cy="6" r="1.6"/><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/><circle cx="6" cy="18" r="1.6"/><circle cx="12" cy="18" r="1.6"/><circle cx="18" cy="18" r="1.6"/>';
@@ -115,6 +116,12 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
 .nvw .nvgr.on,.nvw .nvgr.on:hover{color:var(--non);background:linear-gradient(180deg,#FFD66B,#FFB627);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -6px rgba(255,160,20,.6)}
 .nvw .nvgr.on::before{opacity:0}
 .nvgr.on .hdr-ico{color:var(--non)}
+.nva{position:relative}.nvw .nvgr{width:auto;padding:0 16px;gap:7px;font:600 14px "Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;color:var(--nt)}
+.nvmn{position:absolute;top:calc(100% + 10px);right:0;z-index:60;min-width:248px;padding:8px;border-radius:20px;background:linear-gradient(180deg,#1B1138,#0D0820);border:1px solid rgba(255,214,107,.35);box-shadow:inset 0 1px 0 var(--nhi),0 24px 44px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .22s var(--ne),transform .3s var(--nsp),visibility 0s .3s}
+.nvmn.op{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.nvmn a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:14px;text-decoration:none;color:var(--nt);font:600 15px "Hind Siliguri","Noto Sans Bengali",Inter,system-ui,sans-serif;white-space:nowrap}
+.nvmn a:hover{background:rgba(255,214,107,.14)}.nvmn a.on{color:var(--non);background:linear-gradient(180deg,#FFD66B,#FFB627)}
+.nvmn .hdr-ico{color:var(--na2)}.nvmn a.on .hdr-ico{color:var(--non)}
 .nvq kbd,.hq kbd{font:600 11px Inter,system-ui,sans-serif;padding:3px 8px;border-radius:8px;color:var(--na2);border:1px solid rgba(255,214,107,.35);background:rgba(255,214,107,.1);box-shadow:inset 0 -1px 0 rgba(255,214,107,.2)}
 .nvw a:focus-visible,.nvw button:focus-visible,.hbb a:focus-visible,.hbb button:focus-visible,.hsh a:focus-visible,.hsh button:focus-visible,.hts a:focus-visible,.hq .ls a:focus-visible{outline:2px solid var(--na2);outline-offset:2px;box-shadow:0 0 0 5px rgba(255,182,39,.28)}
 .nvw .nvl:focus-visible{outline-offset:-2px}
@@ -181,7 +188,7 @@ body::after{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-
  .nvw{height:70px}.nvw::before{height:70px}.nvw.sc::before{height:60px}.nvw::after{top:68px}.nvw.sc::after{top:58px}
  .nvt{font-size:27px}
  .nvlg{width:40px;height:40px}
- .nvw .nvq,.nvw .nvgr{width:44px;height:44px;padding:0;border-radius:50%}
+ .nvw .nvq{width:44px;height:44px;padding:0;border-radius:50%}.nvw .nvgr{height:44px;padding:0 14px;border-radius:999px}.nvmn{display:none}
  .hts{padding:14px 16px 0}
  .hts .tb{display:flex;width:100%}
  .hts .tb a{flex:1;min-width:0;padding:0 10px}
@@ -216,9 +223,9 @@ const raw=norm(location.pathname),cur=AL[raw]||raw;
 const ico=d=>'<svg class="hdr-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+d+'</svg>';
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 /* প্রিয় পেজ পড়া — (আগে `const a` কে আবার মান দেওয়ায় সেভ করা প্রিয় তালিকা কখনো লোড হতো না; এখন ঠিক করা) */
-const getFav=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)){const a=s.map(k=>AL[k]||k);const f=ORDER.filter(k=>k!=='settings'&&a.indexOf(k)>-1).slice(0,MAXFAV);if(f.length)return f}}catch(e){}return DEF.slice()};
+const getFav=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(s)){const a=s.map(k=>AL[k]||k);const f=ORDER.filter(k=>a.indexOf(k)>-1).slice(0,MAXFAV);DEF.forEach(k=>{if(f.length<MAXFAV&&f.indexOf(k)<0)f.push(k)});if(f.length)return f}}catch(e){}return DEF.slice()};
 const setFav=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
-const groupOf=id=>(GROUPS.find(g=>g[1].indexOf(AL[id]||id)>-1)||[id==='people'||id==='pc'?'আজ':'সেটিং'])[0];
+const groupOf=id=>(GROUPS.concat([MOREG]).find(g=>g[1].indexOf(AL[id]||id)>-1)||[id==='people'||id==='pc'?'আজ':'আরো'])[0];
 const aOn=id=>id===cur?' aria-current="page"':'';
 function build(){
  if(document.getElementById('hdr-css'))return;
@@ -231,7 +238,8 @@ function build(){
  const head='<div class="nvw"><div class="nvin"><nav class="nv" aria-label="প্রধান মেনু"><a class="nvb" href="index.html" aria-label="'+NAME+'"><span class="nvlg">'+MARK+'</span><span class="nvtx"><span class="nvt">'+NAME+'</span><span class="nvdt">'+dateTxt()+'</span></span></a>'
   +'<div class="nvls">'+flatHtml+'</div>'
   +'<div class="nva">'
-  +'<a class="nvgr'+(cur==='settings'?' on':'')+'" href="settings.html" aria-label="সেটিং"'+aOn('settings')+'>'+ico(GEAR)+'</a></div></nav></div></div>';
+  +'<button type="button" class="nvgr'+((cur==='contacts'||cur==='settings')?' on':'')+'" aria-haspopup="menu" aria-expanded="false">'+ico(MORE)+'<span>আরো</span>'+ico(CHEV)+'</button>'
+  +'<div class="nvmn" role="menu" aria-label="আরো">'+MOREG[1].map(id=>'<a role="menuitem" class="'+(id===cur?'on':'')+'" href="'+P[id][0]+'"'+aOn(id)+'>'+ico(P[id][2])+'<span>'+P[id][1]+'</span></a>').join('')+'</div></div></nav></div></div>';
  document.body.insertAdjacentHTML('afterbegin',head);
  const TS=TABSETS[cur];
  if(TS)document.querySelector('.nvw').insertAdjacentHTML('afterend','<div class="hts"><nav class="tb" aria-label="'+P[cur][1]+'">'+TS.map(t=>'<a href="'+t[0]+'"'+(norm(t[0])===raw?' class="on" aria-current="page"':'')+'>'+t[1]+'</a>').join('')+'</nav></div>');
@@ -256,10 +264,14 @@ function build(){
  const drawBar=()=>{
   const f=getFav();
   bar.style.setProperty('--n',f.length+1);
-  const moreOn=!!P[cur]&&cur!=='settings'&&f.indexOf(cur)<0;
+  const moreOn=!!P[cur]&&f.indexOf(cur)<0;
   bar.innerHTML=f.map(id=>'<a class="hbi'+(id===cur?' on':'')+'" href="'+P[id][0]+'"'+aOn(id)+'><i>'+ico(P[id][2])+'</i><span>'+P[id][1]+'</span></a>').join('')
    +'<button type="button" class="hbi'+(moreOn?' on':'')+'" aria-haspopup="dialog"><i>'+ico(MORE)+'</i><span>আরো</span></button>'};
  bar.addEventListener('click',e=>{if(e.target.closest('button.hbi'))openSh()});
+ const mb=$('.nvgr',w),mn=$('.nvmn',w);
+ const closeMn=()=>{if(mn){mn.classList.remove('op');mb.setAttribute('aria-expanded','false')}};
+ if(mb)mb.addEventListener('click',e=>{e.stopPropagation();if(innerWidth<=767){openSh();return}const op=mn.classList.toggle('op');mb.setAttribute('aria-expanded',op?'true':'false')});
+ document.addEventListener('click',e=>{if(mn&&mn.classList.contains('op')&&!e.target.closest('.nva'))closeMn()});
  /* ===== আরো শিট + প্রিয় বাছাই ===== */
  let edit=false;
  const drawSh=()=>{
@@ -267,7 +279,7 @@ function build(){
   sh.classList.toggle('em',edit);
   $('.eb',sh).textContent=edit?'ঠিক আছে':'প্রিয় বদলান';
   $('.ht',sh).textContent=edit?'নিচের বারের জন্য সর্বোচ্চ '+bn(MAXFAV)+'টি বাছুন ('+bn(f.length)+'/'+bn(MAXFAV)+')':'';
-  $('.bd',sh).innerHTML=GROUPS.map(([g,ids])=>'<div class="gl">'+g+'</div><div class="gd">'
+  $('.bd',sh).innerHTML=GROUPS.concat([MOREG]).map(([g,ids])=>'<div class="gl">'+g+'</div><div class="gd">'
    +ids.map(id=>'<a class="tl'+(id===cur?' on':'')+(f.indexOf(id)>-1?' fv':'')+'" href="'+P[id][0]+'" data-id="'+id+'"'+aOn(id)+'>'+ico(P[id][2])+'<span>'+P[id][1]+'</span></a>').join('')+'</div>').join('')};
  const openSh=()=>{edit=false;drawSh();sh.classList.add('op')};
  const closeSh=()=>{sh.classList.remove('op');edit=false};
@@ -275,7 +287,7 @@ function build(){
   if(e.target.closest('.sc')){closeSh();return}
   if(e.target.closest('.eb')){edit=!edit;drawSh();return}
   const t=e.target.closest('.tl');
-  if(t&&edit){
+  if(t&&edit&&MOREG[1].indexOf(t.getAttribute('data-id'))<0){
    e.preventDefault();
    const id=t.getAttribute('data-id');let f=getFav();
    if(f.indexOf(id)>-1){if(f.length>1)f=f.filter(x=>x!==id)}
@@ -302,7 +314,8 @@ function build(){
  addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K')){e.preventDefault();hq.classList.contains('op')?closeQ():openQ();return}
   if(e.key==='Escape'){
-   if(hq.classList.contains('op'))closeQ();
+   if(mn&&mn.classList.contains('op'))closeMn();
+   else if(hq.classList.contains('op'))closeQ();
    else if(sh.classList.contains('op'))closeSh();
    else closeG(null)}});
  addEventListener('pageshow',()=>{closeSh();hq.classList.remove('op');setDate()});
