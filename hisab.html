@@ -351,7 +351,14 @@ const rd=()=>{let c={};try{c=JSON.parse(localStorage.getItem('dl')||'{}')}catch(
 const save=()=>{try{const c=rd();OWN.forEach(k=>{c[k]=S[k]});localStorage.setItem('dl',JSON.stringify(c))}catch(e){}};
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 /* তারিখ যেকোনো ফরম্যাটে থাকলেও (সিঙ্ক/শিট থেকে আসা ISO-datetime, 2026-12-9, 12/9/2026, বাংলা অঙ্ক) YYYY-MM-DD বানিয়ে মেলানো — নইলে হিসাব থাকলেও তালিকায় দেখাত না। মূল ডেটা বদলায় না */
-const nd=d=>{if(typeof d!=='string')return'';const t=d.replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).trim();let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})T.*(Z|[+-]\d{2}:?\d{2})$/);if(m){const x=new Date(t);if(!isNaN(x))return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(x)}m=t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0');m=t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/);if(m){let a=+m[1],b=+m[2];if(a>12&&b<=12){const z=a;a=b;b=z}return m[3]+'-'+String(a).padStart(2,'0')+'-'+String(b).padStart(2,'0')}return''};
+const nd=d=>{const fmt=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka',year:'numeric',month:'2-digit',day:'2-digit'}).format(x);
+const ok=(y,m,dd)=>{y=+y;m=+m;dd=+dd;if(m<1||m>12||dd<1||dd>31)return'';const x=new Date(Date.UTC(y,m-1,dd));return x.getUTCFullYear()==y&&x.getUTCMonth()==m-1&&x.getUTCDate()==dd?y+'-'+String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0'):''};
+if(typeof d==='number'&&isFinite(d)&&d>0){const x=new Date(d>1e11?d:d*1000);return isNaN(x)?'':fmt(x)}
+if(d==null)return'';const t=String(d).replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).trim();if(!t)return'';
+let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})[T ].*(Z|[+-]\d{2}:?\d{2})$/);if(m){const x=new Date(t.replace(' ','T'));if(!isNaN(x))return fmt(x)}
+m=t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return ok(m[1],m[2],m[3]);
+m=t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d{2})(?=$|[T ])/);if(m){let dd=+m[1],mm=+m[2],y=+m[3];if(y<100)y+=2000;if(mm>12&&dd<=12){const z=dd;dd=mm;mm=z}return ok(y,mm,dd)}
+if(/[A-Za-z]{3,}/.test(t)){const x=new Date(t);if(!isNaN(x))return fmt(x)}return''};
 const MON=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const C={food:['🍽️','খাবার','#E0A63A','out'],trans:['🚌','যাতায়াত','#4C8BD6','out'],bill:['💡','বিল','#9B6BD6','out'],shop:['🛍️','কেনাকাটা','#D6609B','out'],health:['💊','স্বাস্থ্য','#2FB38A','out'],fun:['🎬','বিনোদন','#E0743A','out'],edu:['📚','শিক্ষা','#3AA7C9','out'],don:['💝','দান','#C9732E','out'],pvt:['📖','প্রাইভেট / কোচিং','#5B7FD6','out'],trn:['🎯','ট্রেনিং','#B07A3A','out'],cl:['👕','পোশাক','#C46B8F','out'],apply:['📝','আবেদন ফি','#2E9E9E','out'],o:['📦','অন্যান্য','#8C8576','out'],sal:['💼','বেতন','#1f9d6b','in'],biz:['📈','ব্যবসা','#2FB38A','in'],gift:['🎁','উপহার','#C9A23A','in'],oi:['💰','অন্য আয়','#6FB36F','in'],kd:['🤝','খাতা · দিলাম','#7C8FD9','out',1],kr:['🤲','খাতা · পেলাম','#4FB3A6','in',1]};
 const ck=f=>C[f.c]?f.c:(f.t=='in'?'oi':'o');
@@ -504,13 +511,13 @@ ${gc}
 </div>${sv&&!OE?'<div class="ftl"><button type="button" data-a="openedit">শুরুর হিসাব বদলান</button></div>':''}`;
 list();cu(cashNow());sg();sgN();}
 function list(){
-const mk=key(V).slice(0,7),q=Q.trim().toLowerCase();
+const mk=key(V).slice(0,7),cur=key(new Date()).slice(0,7),q=Q.trim().toLowerCase();
 const mlo=mk+'-01',mhi=key(new Date(V.getFullYear(),V.getMonth()+1,0)),dv=x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'');
 let lo=mlo,hi=mhi,sw=0;
 if(SC=='a'){lo='0000-00-00';hi='9999-99-99'}
 else if(SC=='c'){lo=dv(CF)?CF:mlo;hi=dv(CT)?CT:mhi;if(lo>hi){const z=lo;lo=hi;hi=z;sw=1}}
 const inR=d=>d>=lo&&d<=hi,yr=d=>SC!='m'?' '+bn(d.slice(0,4)):'';
-document.getElementById('lt').innerHTML=H('list',SC=='a'?'সব হিসাবের তালিকা':SC=='c'?'কাস্টম তালিকা':'এ মাসের তালিকা');
+document.getElementById('lt').innerHTML=H('list',SC=='a'?'সব হিসাবের তালিকা':SC=='c'?'কাস্টম তালিকা':mk==cur?'এ মাসের তালিকা':MON[V.getMonth()]+' '+bn(V.getFullYear())+'-এর তালিকা');
 document.getElementById('scb').innerHTML=[['m','এ মাস'],['a','সব হিসাব'],['c','কাস্টম']].map(x=>`<button type="button" class="${SC==x[0]?'on':''}" data-sc="${x[0]}">${x[1]}</button>`).join('');
 
 const sr=document.getElementById('scr');
@@ -518,7 +525,7 @@ if(SC=='c'){if(!sr.firstChild||!sr.querySelector('#sf')){sr.innerHTML=`<div clas
 const tfl=S.tf.map((t,i)=>({...t,tf:1,i,d:nd(t.d)})).filter(t=>inR(t.d)&&F=='all'&&!FP&&(!q||(t.n||'').toLowerCase().includes(q)||(wnm(t.from)+' '+wnm(t.to)).toLowerCase().includes(q)));
 const l=S.fin.map((f,i)=>({...f,i,d:nd(f.d)})).concat(virt()).filter(f=>inR(f.d)&&(F=='all'||f.t==F)&&(!FP||f.p==FP)&&(!q||(f.n||'').toLowerCase().includes(q)||cat(f).n.toLowerCase().includes(q)||L(cat(f).n).toLowerCase().includes(q))).concat(tfl).sort((a,b)=>b.d.localeCompare(a.d)||b.i-a.i);
 document.getElementById('cnt').textContent=bn(l.length)+' টি';
-document.getElementById('lst').innerHTML=l.length?l.map(f=>{if(f.tf)return tfRow(f);const c=cat(f);return`<div class="row"><div class="ei" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}">${ex(ini(c.n))}</div><div class="rt"><div>${ex(f.n)||ex(c.n)}</div><div class="m">${ex(c.n)} · ${bn(f.d.slice(8))} ${MON[+f.d.slice(5,7)-1]}${yr(f.d)} · ${ex(wnm(wid(f)))}${f.p&&PU[f.p]?' · '+PU[f.p][0]+' '+PU[f.p][2]:''}</div></div><b class="nm" style="color:var(--${f.t=='in'?'ok':'er'})">${f.t=='in'?'+':'−'} ${fm(f.a)}</b>${f.v?`<button class="x ed" data-lk="${ex(f.p)}" aria-label="খাতায় দেখুন" title="খাতায় দেখুন">📒</button><button class="x" data-unhs="${ex(f.lid)}" aria-label="হিসাব থেকে সরান" title="হিসাব থেকে সরান">✕</button>`:`<button class="x ed" data-ed="${f.i}" aria-label="এডিট">✎</button><button class="x" data-del="${f.i}" aria-label="মুছুন">✕</button>`}</div>`}).join(''):(()=>{const tot=S.fin.length+S.tf.length+virt().length;return tot?'<div class="empty lse">এখানে কোনো হিসাব নেই <button type="button" class="g" data-a="showall">সব হিসাব দেখুন ('+bn(tot)+'টি)</button></div>':'<div class="empty lse">কোনো হিসাব নেই</div>'})();}
+document.getElementById('lst').innerHTML=l.length?l.map(f=>{if(f.tf)return tfRow(f);const c=cat(f);return`<div class="row"><div class="ei" style="background:color-mix(in srgb,${c.col} 16%,transparent);color:${c.col}">${ex(ini(c.n))}</div><div class="rt"><div>${ex(f.n)||ex(c.n)}</div><div class="m">${ex(c.n)} · ${bn(f.d.slice(8))} ${MON[+f.d.slice(5,7)-1]}${yr(f.d)} · ${ex(wnm(wid(f)))}${f.p&&PU[f.p]?' · '+PU[f.p][0]+' '+PU[f.p][2]:''}</div></div><b class="nm" style="color:var(--${f.t=='in'?'ok':'er'})">${f.t=='in'?'+':'−'} ${fm(f.a)}</b>${f.v?`<button class="x ed" data-lk="${ex(f.p)}" aria-label="খাতায় দেখুন" title="খাতায় দেখুন">📒</button><button class="x" data-unhs="${ex(f.lid)}" aria-label="হিসাব থেকে সরান" title="হিসাব থেকে সরান">✕</button>`:`<button class="x ed" data-ed="${f.i}" aria-label="এডিট">✎</button><button class="x" data-del="${f.i}" aria-label="মুছুন">✕</button>`}</div>`}).join(''):(()=>{const tot=S.fin.length+S.tf.length+virt().length;if(!tot)return'<div class="empty lse">কোনো হিসাব নেই</div>';const cn=S.fin.concat(virt()).filter(f=>nd(f.d).startsWith(cur)).length+S.tf.filter(t=>nd(t.d).startsWith(cur)).length;const tb=SC=='m'&&mk!=cur&&cn?'<button type="button" class="g" data-a="thismonth">এই মাসের হিসাব দেখুন ('+bn(cn)+'টি)</button> ':'';return'<div class="empty lse">এখানে কোনো হিসাব নেই '+tb+'<button type="button" class="g" data-a="showall">সব হিসাব দেখুন ('+bn(tot)+'টি)</button></div>'})();}
 function cu(v){const e=document.getElementById('cu');if(!e||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const t0=performance.now();(function s(t){const p=Math.min(1,(t-t0)/800),k=1-Math.pow(1-p,3);e.textContent=fmn(v*k);if(p<1)requestAnimationFrame(s)})(t0)}
 function dl(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
@@ -530,7 +537,7 @@ if(T=='tf'){const a=+f.get('a'),fee=Math.max(0,+f.get('fee')||0),fr=TF.from,to=T
  const go=()=>{const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);S.tf.push({id,from:fr,to,a,fee,d,n:nt});if(fee>0)S.fin.push({t:'out',c:'o',cn:'ট্রান্সফার চার্জ',a:fee,n:'',d,w:fr,tid:id});dClr();save();render()};
  if(a+fee>wb(fr))ask({t:'ব্যালান্স কম পড়ছে',m:wnm(fr)+'-এ এখন যা আছে তার চেয়ে বেশি সরাচ্ছেন। তবুও সরাবেন?',ok:'হ্যাঁ, সরান'}).then(y=>{if(y)go()});else go();return}
 const eo=E!=null?S.fin[E]:null,nmv=cname(f.get('c')),it={t:T,c:T=='in'?'oi':'o',a:+f.get('a'),n:f.get('n').trim(),d:f.get('d')||(eo&&eo.d)||((mk0)=>mk0==key(new Date()).slice(0,7)?key(new Date()):mk0+'-01')(key(V).slice(0,7))};if(nmv){if(eo&&!eo.cn&&eo.t==T&&C[eo.c]&&C[eo.c][1]==nmv)it.c=eo.c;else it.cn=nmv;bump(T,nmv,it.a)}if(T=='out'&&PP)it.p=PP;it.w=WM()[WS]&&!WM()[WS].h?WS:(S.wal.find(w=>!w.h)||{id:'cash'}).id;if(eo&&eo.tid)it.tid=eo.tid;if(E!=null&&S.fin[E])S.fin[E]=it;else S.fin.push(it);E=null;dClr();save();render()});
-$.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;SC=b.dataset.sc;if(SC=='c'&&!CF){CF=key(V).slice(0,7)+'-01';CT=key(new Date(V.getFullYear(),V.getMonth()+1,0))}saveUi();list()});
+$.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)return;SC=b.dataset.sc;if(SC=='m'){V=new Date();V.setDate(1);saveUi();return render()}if(SC=='c'&&!CF){CF=key(V).slice(0,7)+'-01';CT=key(new Date(V.getFullYear(),V.getMonth()+1,0))}saveUi();list()});
 $.addEventListener('change',e=>{if(e.target.id=='sf'||e.target.id=='st'){if(e.target.id=='sf')CF=e.target.value;else CT=e.target.value;saveUi();list()}});
 $.addEventListener('input',e=>{if(e.target.id=='q'){Q=e.target.value;list()}if(e.target.name=='c')sg();if(e.target.name=='n')sgN()});
 $.addEventListener('focusin',e=>{if(e.target.name=='c')sg();if(e.target.name=='n')sgN()});
@@ -556,7 +563,7 @@ if(D.unhs!=null){const uid=D.unhs;ask({t:'আয়-ব্যয় থেকে
 if(D.ed!=null){E=+D.ed;T=S.fin[E].t;PP=S.fin[E].p||'';WS=wid(S.fin[E]);render();const nf=document.getElementById('nf');if(nf)nf.scrollIntoView({behavior:'smooth',block:'center'});return}
 if(D.del!=null){const ent=S.fin[+D.del];ask({t:'হিসাবটি মুছবেন?',m:'মুছে ফেললে এটি আর ফেরানো যাবে না।',ok:'হ্যাঁ, মুছুন',danger:1}).then(y=>{if(!y)return;const ix=S.fin.indexOf(ent);if(ix>=0){S.fin.splice(ix,1);E=null;save();render()}});return}
 const a=D.a;
-if(a=='showall'){SC='a';Q='';F='all';FP='';saveUi();vPut();return render()}
+if(a=='showall'){SC='a';Q='';F='all';FP='';saveUi();vPut();return render()} if(a=='thismonth'){SC='m';V=new Date();V.setDate(1);Q='';F='all';FP='';saveUi();vPut();return render()}
 if(a=='wmenu'){WO=WO?0:1;vPut();const c=document.querySelector('.k-wal');if(c){c.classList.toggle('wo',!!WO);const g=c.querySelector('[data-a=wmenu]');if(g)g.setAttribute('aria-expanded',!!WO)}return}
 if(a=='wedit'){WO=0;WE=1;WV=0;render();return}
 if(a=='wvis'){WO=0;WV=1;WE=0;render();return}
