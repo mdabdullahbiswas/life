@@ -30,7 +30,7 @@ form h3{margin:18px 0 8px;color:var(--p);font-size:16px}form .f{display:grid;gri
 form input,form textarea{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--b);background:var(--c);color:var(--t);font:600 15px "Hind Siliguri",sans-serif;outline:0}
 form textarea{grid-column:1/-1;min-height:80px}.full{grid-column:1/-1}
 @media(max-width:560px){form .f{grid-template-columns:1fr}.kv .k{flex-basis:38%}}
-@media(min-width:1024px){main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}main>h1,main>.search,main>.add,main>.priv,main>.empty,main>.card:has(form),main>.card:has(.sec){grid-column:1/-1}main>.card{margin:0}main>.add{margin:0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style></head><body><script src="header.js"></script><main id="app"></main>
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style></head><body><script src="header.js"></script><main id="app"></main>
 <script>
 const $=document.getElementById('app');
 let S={pplInfo:[],pplOpen:0};try{Object.assign(S,JSON.parse(localStorage.getItem('dl')||'{}'))}catch(e){}
