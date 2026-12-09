@@ -555,6 +555,7 @@ main .grid>.card{padding:15px 16px!important;border-radius:20px}
 @media(max-width:699px){main{padding:12px 12px 96px}main .grid>.card{padding:14px!important}.hero{padding:16px!important}.prem .mrw{width:80px;height:80px}.pm{gap:14px}}
 @media(max-width:380px){.hw span{padding:4px 9px;font-size:12px}}
 .qz h2{margin-bottom:0}.qz .qzb{margin-top:10px}.qz .qzt{margin-left:auto}
+.fx h2{margin-bottom:0}.fx .fxb{margin-top:10px}.fx .fxt{margin-left:auto}
 .spt.xh button{margin-left:auto}
 .qrn .qhero{display:flex;align-items:center;gap:14px}
 .qrn .qring{position:relative;width:104px;height:104px;flex:none}
@@ -664,7 +665,7 @@ if(cur>=f-.3&&cur<sr+.3)nm='dawn';else if(cur>=sr+.3&&cur<n-1.5)nm='morning';els
 const day=cur>=sr-.2&&cur<mg+.2;let p;
 if(day)p=(cur-sr)/(mg-sr);else{const c2=cur<sr?cur+24:cur;p=(c2-mg)/(sr+24-mg)}
 p=Math.min(1,Math.max(0,p));return{n:nm,m:!day,x:54+p*34,y:66-Math.sin(Math.PI*p)*46}}
-let QZO=0,QZT,XNO=0,XNT;function xnArm(){clearTimeout(XNT);if(XNO)XNT=setTimeout(()=>{if(typing()){xnArm();return}XNO=0;render()},180000)}function qzArm(){clearTimeout(QZT);if(QZO)QZT=setTimeout(()=>{if(typing()){qzArm();return}QZO=0;render()},180000)}
+let QZO=0,QZT,XNO=0,XNT,FZO=0,FZT;function fzArm(){clearTimeout(FZT);if(FZO)FZT=setTimeout(()=>{if(typing()){fzArm();return}FZO=0;render()},180000)}function xnArm(){clearTimeout(XNT);if(XNO)XNT=setTimeout(()=>{if(typing()){xnArm();return}XNO=0;render()},180000)}function qzArm(){clearTimeout(QZT);if(QZO)QZT=setTimeout(()=>{if(typing()){qzArm();return}QZO=0;render()},180000)}
 function masonry(){document.querySelectorAll('.grid>.card').forEach(c=>{const h=c.getBoundingClientRect().height;c.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+12)/4))})}
 let mzT;addEventListener('resize',()=>{clearTimeout(mzT);mzT=setTimeout(masonry,120)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>masonry());
 function render(){const now=new Date(),K=key(now),c=calc(now),cur=now.getHours()+now.getMinutes()/60,night=c.fajr+24-c.maghrib,pd=S.pr[K]||{};
@@ -732,7 +733,7 @@ const jsum=[0,1,2,3,4].filter(i=>effJ(i,now)!=null).map(i=>`${FW[i][0]} ${T(effJ
 const loc=`<section class="card wide t-l"><h2>স্থানীয় সময় ও রিমাইন্ডার <span class="pill ${L.on?'':'bad'}">${L.on?'চালু':'বন্ধ'}</span></h2><div class="row"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" class="chk" data-lc="on" ${L.on?'checked':''}>নামাজের রিমাইন্ডার চালু করুন</label><button class="g opt" data-a="lo">${L.open?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>লুকান':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>সেটিংস'}</button></div>${L.open?`<div class="row"><span class="m">নোটিফিকেশন অনুমতি: ${np=='granted'?'অনুমতি দেওয়া আছে ✓':np=='denied'?'বন্ধ আছে (ব্রাউজারের সেটিংসে গিয়ে চালু করুন)':np=='x'?'এই ব্রাউজারে নেই':'এখনও অনুমতি দেওয়া হয়নি'}</span><span class="lcs">${np=='default'?'<button class="g opt" data-a="ln">অনুমতি দিন</button>':''}<button class="g opt" data-a="lt">টেস্ট</button></span></div>${[0,1,2,3,4].map(lrow).join('')}<div class="row"><span class="m">সব ওয়াক্তে একই মিনিট</span><span class="lcs"><input type="number" inputmode="numeric" min="0" max="180" data-lc="dm" value="${L.dm}"><button class="g opt" data-a="la">সবগুলোতে বসান</button></span></div><div class="m" style="margin-top:8px">আপনার এলাকার মসজিদের সময় দিলে ওয়াক্ত শুরুর সময় ও তার হিসাব সেই অনুযায়ী মিলে যাবে; খালি রাখলে স্বয়ংক্রিয় সময়ই থাকবে। জামাতের সময় দিলে রিমাইন্ডার জামাতের আগে আসবে, না দিলে ওয়াক্ত শুরুর আগে। নামাজে টিক দিলে সেই ওয়াক্তের রিমাইন্ডার আর আসবে না। অ্যাপ খোলা থাকলে ঠিক সময়েই রিমাইন্ডার পাবেন। অ্যাপ বন্ধ থাকলে Android Chrome-এ ইনস্টল করা অ্যাপ ব্যাকগ্রাউন্ডে সময় দেখে নেওয়ার চেষ্টা করে — তাই সময় কিছুটা আগে-পিছে হতে পারে।</div>`:`<div class="m">${jsum?'জামাত: '+jsum:'নিজের এলাকার ওয়াক্ত ও জামাতের সময় যোগ করতে "সেটিংস" খুলুন'}</div>`}</section>`;
 $.innerHTML=`<header><div><h1>🕌 নামাজ</h1></div></header>
 <div class="grid">${hero}${fard}<section class="card t-n"><h2>নফল নামাজের সময় <span class="pill">${bn(nd)}/${bn(nf.length)}</span></h2>${nf.map((x,i)=>row(x,i)).join('')}${xsec}${extra}</section>${qrCard}
-<section class="card t-x fx"><h2>নিষিদ্ধ সময়</h2>${WS.filter(([w])=>w[3]=='f').map(x=>row(x)).join('')}<div class="nt">ঢাকার সময় অনুযায়ী (আনুমানিক)</div></section>${tasbih}${autoQ}${loc}${prem}${week}</div>`;requestAnimationFrame(masonry)}
+<section class="card t-x fx"><h2>নিষিদ্ধ সময় <span class="pill">${bn(WS.filter(([w])=>w[3]=='f').length)}টি</span><button class="g opt fxt" data-a="fz" aria-expanded="${FZO?'true':'false'}">${FZO?'লুকান':'দেখুন'}</button></h2>${FZO?`<div class="fxb">${WS.filter(([w])=>w[3]=='f').map(x=>row(x)).join('')}<div class="nt">ঢাকার সময় অনুযায়ী (আনুমানিক)</div></div>`:''}</section>${tasbih}${autoQ}${loc}${prem}${week}</div>`;requestAnimationFrame(masonry)}
 $.addEventListener('change',e=>{const t=e.target,k=t.dataset.lc;if(!k)return;const L=S.loc,i=+t.dataset.n,mn=v=>Math.max(0,Math.min(180,parseInt(v)||0));
  if(k=='on'){L.on=t.checked?1:0;if(L.on&&window.Notification&&Notification.permission=='default')try{Notification.requestPermission().then(()=>render())}catch(x){}}
  else if(k=='st'||k=='jm')L[k][i]=t.value;
@@ -744,7 +745,7 @@ $.addEventListener('change',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if(e.tar
 $.addEventListener('input',e=>{const t=e.target,id=t.id;if(id=='qrj')KQ.j=t.value;else if(id=='qrp')KQ.p=t.value;else if(id=='qrn')KQ.n=t.value;else if(id=='qrd')KQ.d=t.value;else return;if(KQ.bad){KQ.bad='';t.style.borderColor=''}});
 $.addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing)return;const id=e.target.id;if(id=='qrj'||id=='qrp'||id=='qrn'||id=='qrd'){e.preventDefault();kqAct(id=='qrj'?'kj':'ks');save();render()}});
 let lastR='';render();setInterval(()=>{const n=new Date(),m=n.getHours()*60+n.getMinutes();if(m!==lastR&&!typing()){lastR=m;render()}},5000);
-document.addEventListener('click',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if(XNO&&e.target.closest('.t-n'))xnArm();const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=+t.dataset.i,K=key(new Date()),ts=S.ts;
+document.addEventListener('click',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if(XNO&&e.target.closest('.t-n'))xnArm();if(FZO&&e.target.closest('.fx'))fzArm();const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,i=+t.dataset.i,K=key(new Date()),ts=S.ts;
  if(a[0]=='t'&&a.length==2&&'ta tz te td tx'.includes(a)){const gn=document.getElementById('tn'),gc=document.getElementById('tc'),gd=document.getElementById('td');if(gn)TD.n=gn.value;if(gc)TD.c=gc.value;if(gd&&gd.value)TD.d=gd.value;
   if(a=='tz'){TD.n=t.dataset.n}
   if(a=='ta'){const nm=(TD.n||'').trim(),c=Math.round(+TD.c),d=/^\d{4}-\d{2}-\d{2}$/.test(TD.d||'')&&TD.d<=K?TD.d:K;if(!nm||!(c>0)){const f=document.getElementById(nm?'tc':'tn');if(f){f.focus();f.style.borderColor='#D9606B'}return}
@@ -760,6 +761,7 @@ document.addEventListener('click',e=>{if(QZO&&e.target.closest('.qz'))qzArm();if
  if(a=='la'){S.loc.rm=[0,1,2,3,4].map(()=>S.loc.dm);S.loc.lf={}}
  if(a=='xn'){XNO=XNO?0:1;xnArm()}
  if(a=='qz'){QZO=QZO?0:1;qzArm()}
+ if(a=='fz'){FZO=FZO?0:1;fzArm()}
  if(a=='qd'){qzArm();const k=t.dataset.k;const o=S.pr[k]=S.pr[k]||{};o['f'+i]=true;o['q'+i]=true}
  save();render()});
 setInterval(()=>{const els=document.querySelectorAll('#app [data-cd]');for(const el of els){const ms=+el.dataset.cd-Date.now();if(ms<=0){lastR='';render();return}el.textContent=cdf(ms)}},1000);
