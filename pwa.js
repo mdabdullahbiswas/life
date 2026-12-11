@@ -20,7 +20,7 @@ if(!document.querySelector('link[rel="manifest"]'))add('link',{rel:'manifest',hr
 if(!document.querySelector('meta[name="theme-color"]'))add('meta',{name:'theme-color',content:'#B8892B'});
 add('meta',{name:'mobile-web-app-capable',content:'yes'});
 add('meta',{name:'apple-mobile-web-app-capable',content:'yes'});
-add('meta',{name:'apple-mobile-web-app-title',content:'Hayat'});
+add('meta',{name:'apple-mobile-web-app-title',content:'MyHayat'});
 add('meta',{name:'apple-mobile-web-app-status-bar-style',content:'black-translucent'});
 add('link',{rel:'apple-touch-icon',href:'icon-512.png'});
 add('link',{rel:'icon',type:'image/png',href:'icon-512.png'});

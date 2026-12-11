@@ -10,7 +10,7 @@
    সব পেজ, প্রিয় বদলান, পেজের নাম লিখুন…, কিছু পাওয়া যায়নি। */
 (function(){
 if(window.__hdr)return;window.__hdr=1;
-const NAME='Hayat',LOGO='H',MAXFAV=4,KEY='hdr_fav';
+const NAME='MyHayat',LOGO='H',MAXFAV=4,KEY='hdr_fav';
 /* id: [ফাইল, নাম, আইকনের পাথ] */
 const P={
 index:['index.html','হোম','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],

@@ -1,7 +1,7 @@
 /* Hayat — Service Worker
    অ্যাপের নিজের পেজ/স্ক্রিপ্ট: ক্যাশে থাকলে সাথে সাথে দেখায়, পেছনে নেটওয়ার্ক থেকে হালনাগাদ করে — তাই ধীর নেটেও সাথে সাথে খোলে।
    ফন্ট ইত্যাদি বাইরের ফাইল আগের মতো ক্যাশ-আগে। VER বাড়ালে পুরনো ক্যাশ নিজে মুছে যায়। */
-const VER='hayat-v70';
+const VER='myhayat-v71';
 const NET_WAIT=800;
 const PRE=['./','index.html','tasks.html','namaz.html','roza.html','study.html','hisab.html','invoice.html','bags.html','items.html','settings.html','contacts.html','lang.js','trip.js','sync.js','header.js','suggest.js','pwa.js','notify.js','digest.js','digest-core.js','dialog.js','push.js','manifest.json','offline.html',
   'icon-192.png','icon-512.png','icon-maskable-512.png','badge-96.png'];
@@ -40,7 +40,7 @@ async function checkSched(){
   if(!self.Notification||Notification.permission!=='granted')return;
   const n=Date.now();let ch=false;
   /* একক ইঞ্জিনের সময়সূচি (notify.js IDB 'nsched'-এ লেখে) */
-  const gen=(await dbGet('nsched'))||[],nf=(await dbGet('nfired'))||{};
+  let gen=(await dbGet('nsched'))||[];gen=gen.filter(x=>x.until>n);await dbPut('nsched',gen);const nf=(await dbGet('nfired'))||{};
   for(const x of gen){
     if(n>=x.f&&n<=x.until&&!nf[x.id]){
       try{await self.registration.showNotification(x.title,{body:x.body,icon:'icon-512.png',badge:'badge-96.png',tag:x.tag,renotify:false,vibrate:[200,100,200],data:{url:x.url}});
@@ -154,7 +154,7 @@ self.addEventListener('fetch',e=>{
 self.addEventListener('push',e=>{
   let d={};try{d=e.data?e.data.json():{}}catch(x){try{d={title:e.data.text()}}catch(y){}}
   const p=Object.assign({},d.notification||{},d.data||{});
-  e.waitUntil(self.registration.showNotification(p.title||'Hayat',{body:p.body||'',icon:'icon-512.png',badge:'badge-96.png',tag:p.tag||'hayat-push',vibrate:[200,100,200],data:{url:/^[a-z]+\.html$/.test(p.url||'')?p.url:'tasks.html'}}));
+  e.waitUntil(self.registration.showNotification(p.title||'MyHayat',{body:p.body||'',icon:'icon-512.png',badge:'badge-96.png',tag:p.tag||'hayat-push',vibrate:[200,100,200],data:{url:/^[a-z]+\.html(#[a-z-]+)?$/.test(p.url||'')?p.url:'tasks.html'}}));
 });
 
 /* নোটিফিকেশনে ট্যাপ করলে অ্যাপ খুলবে */

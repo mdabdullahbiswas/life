@@ -1,4 +1,4 @@
-/* Hayat — দৈনিক সামারি (পেজের অংশ)।
+/* MyHayat — দৈনিক সামারি (পেজের অংশ)।
    দুটি সময় ঠিক করা যায় (কাজের পেজ বা সেটিং থেকে):
    ১ম সময়ে → "আজ এই এই কাজ করতে হবে", ২য় সময়ে → "আজ এখনো এই এই কাজ বাকি"।
    আগের সমস্যা: প্রতি ১ মিনিটে পোল করা হতো (ব্যাকগ্রাউন্ডে ব্রাউজার এটা থামিয়ে দেয়), আর নোটিফিকেশন দেখানো ব্যর্থ হলেও "পাঠানো হয়েছে" ধরে নেওয়া হতো।
@@ -66,9 +66,9 @@ function schedule(){
   clearTimeout(tm);
   try{
     const c=H.cfg(load());if(!c.on)return;
-    const now=new Date(),cur=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();let best=null;
-    ['am','pm'].forEach(k=>{const at=H.mins(c[k])*60;if(at>cur&&(best===null||at<best))best=at});
-    if(best!==null)tm=setTimeout(()=>{run();schedule()},Math.min((best-cur)*1000+400,2147000000));
+    const now=new Date();let best=null;
+    ['am','pm'].forEach(k=>{const m=H.mins(c[k]);if(!(m>=0&&m<1440))return;const at=new Date(now.getFullYear(),now.getMonth(),now.getDate(),0,m).getTime();const cand=at>now.getTime()?at:at+864e5;if(best===null||cand<best)best=cand});
+    if(best!==null)tm=setTimeout(()=>{refreshIdb().then(()=>{run();schedule()})},Math.min(best-now.getTime()+30,2147000000));
   }catch(e){}}
 
 /* পেজ বন্ধ থাকলেও ব্রাউজার মাঝে মাঝে service worker জাগালে সামারি পাঠাতে পারবে (Chrome/Edge-এ ইনস্টল করা অ্যাপে) */
@@ -87,7 +87,7 @@ window.addEventListener('hdg',()=>{mirror();refreshIdb().then(()=>{run();schedul
 
 run.v=2;window.hayatDigest=run;
 refreshIdb().then(()=>{mirror();run();schedule();reg()});
-setInterval(()=>{run()},20000);
+setInterval(()=>{refreshIdb().then(()=>run())},20000);
 const wake=()=>{if(document.hidden)return;refreshIdb().then(()=>{run();schedule()})};
 document.addEventListener('visibilitychange',wake);
 addEventListener('focus',wake);addEventListener('pageshow',wake);addEventListener('online',wake);

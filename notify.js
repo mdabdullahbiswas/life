@@ -46,7 +46,7 @@ function build(dl,now){
   now=now||new Date();const out=[],n=now.getTime(),HOR=45;
   const push=(id,f,until,title,body,url)=>{if(f&&until>=n-864e5)out.push({id:id+'@'+f,f,until,title,body,url,tag:'hn-'+id})};
   const notif=!!dl.notif,L=dl.loc||{},dg=dl.dg||{},rz=dl.rz||{};
-  let pushTok=false;try{pushTok=!!JSON.parse(localStorage.getItem('dl_fcm')||'{}').token}catch(e){}
+  let pushTok=false;try{const pf=JSON.parse(localStorage.getItem('dl_fcm')||'{}');pushTok=!!pf.token&&Notification.permission==='granted'&&Date.now()-(pf.at||0)<7*864e5}catch(e){}
   /* নামাজ + রোজা (ঢাকার তারিখ ধরে) */
   const d0=dhakaToday(now);
   for(let i=-1;i<HOR;i++){
@@ -113,7 +113,7 @@ const dbPut=(k,v)=>DB().then(d=>new Promise(res=>{const t=d.transaction('kv','re
 let fired={};try{fired=JSON.parse(localStorage.getItem('dl_nfired')||'{}')||{}}catch(e){}
 const saveFired=()=>{const n=Date.now();for(const k in fired)if(n-fired[k]>60*864e5)delete fired[k];
   try{localStorage.setItem('dl_nfired',JSON.stringify(fired))}catch(e){}dbPut('nfired',fired)};
-let events=[],timer=0,lastTz='',refreshing=false;
+let events=[],timer=0,lastTz='',refreshing=false,refreshQueued=false;
 async function show(ev){
   if(!window.Notification||Notification.permission!=='granted')return false;
   const o={body:ev.body,icon:'icon-512.png',badge:'badge-96.png',tag:ev.tag,renotify:false,vibrate:[200,100,200],data:{url:ev.url}};
@@ -121,6 +121,7 @@ async function show(ev){
     if(r){await r.showNotification(ev.title,o);return true}}catch(e){}
   try{new Notification(ev.title,o);return true}catch(e){return false}}
 async function tick(){
+  const idbF=await dbGet('nfired');if(idbF)Object.assign(fired,idbF);
   const n=Date.now();
   for(const ev of events){
     if(ev.f>n)break;
@@ -131,10 +132,10 @@ async function tick(){
 function arm(){
   clearTimeout(timer);const n=Date.now();
   const next=events.find(e=>e.f>n&&!fired[e.id]);
-  if(next)timer=setTimeout(()=>{refresh()},Math.min(next.f-n+150,2147000000));
+  if(next)timer=setTimeout(()=>{tick().then(()=>setTimeout(refresh,50))},Math.max(0,Math.min(next.f-n+30,2147000000)));
 }
 async function refresh(){
-  if(refreshing)return;refreshing=true;
+  if(refreshing){refreshQueued=true;return}refreshing=true;
   try{
     const dl=load();events=build(dl,new Date());
     const idbF=await dbGet('nfired');if(idbF)Object.assign(fired,idbF);
@@ -160,7 +161,7 @@ async function refresh(){
       }
     }catch(e){}
     await tick();
-  }catch(e){}finally{refreshing=false}
+  }catch(e){}finally{refreshing=false;if(refreshQueued){refreshQueued=false;setTimeout(refresh,30)}}
 }
 let deb=0;const soon=()=>{clearTimeout(deb);deb=setTimeout(refresh,350)};
 /* ডেটা বদলালেই নতুন করে শিডিউল */

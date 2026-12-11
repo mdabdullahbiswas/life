@@ -2,7 +2,7 @@
 <html lang="bn"><head><meta charset="utf-8">
 <script>/* Hayat — গতি: বাংলা (ডিফল্ট) হলে ১০৭KB lang.js আর ডাউনলোড হয় না; English হলেই শুধু লোড হয় */try{window.LANG=JSON.parse(localStorage.getItem('dl')||'{}').lang==='en'?'en':'bn'}catch(e){window.LANG='bn'}if(!window.L)window.L=function(s){return s};if(window.LANG==='en')document.write('<script src="lang.js"><\/script>')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>রোজা · Hayat</title>
+<title>রোজা · MyHayat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500&family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Noto+Naskh+Arabic:wght@500&family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -229,7 +229,7 @@ const F='"Noto Serif Bengali",serif',W=(t,y,z,col)=>{x.font='700 '+z+'px '+F;x.f
 W('🌙 '+TT('আমার রোজা'),210,76,'#F2D88A');W(bn(h.d)+' '+TT(MN[h.m-1])+' '+bn(h.y)+' '+TT('হিজরি'),290,38,'#B3A68B');
 W(bn(s.mo),620,260,'#E0B84F');W(TT('এ মাসে নফল রোজা'),700,44,'#F6EDD8');
 [[s.yr,TT('এ বছরে')],[s.cur,TT('বর্তমান টানা')],[s.best,TT('সর্বোচ্চ টানা')]].forEach((a,i)=>{const cx=240+i*300;x.font='700 90px '+F;x.fillStyle='#F2D88A';x.fillText(bn(a[0]),cx,940);x.font='400 32px '+F;x.fillStyle='#B3A68B';x.fillText(a[1],cx,1000)});
-W('Hayat',1230,40,'#B8892B');
+W('MyHayat',1230,40,'#B8892B');
 c.toBlob(async b=>{const fl=new File([b],'roza.png',{type:'image/png'});
 if(navigator.canShare&&navigator.canShare({files:[fl]})){try{await navigator.share({files:[fl],title:TT('আমার রোজা')})}catch(e){}return}
 const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='roza.png';a.click()})}

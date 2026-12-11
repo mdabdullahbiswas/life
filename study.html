@@ -2,7 +2,7 @@
 <html lang="bn"><head><meta charset="utf-8">
 <script>/* Hayat — গতি: বাংলা (ডিফল্ট) হলে ১০৭KB lang.js আর ডাউনলোড হয় না; English হলেই শুধু লোড হয় */try{window.LANG=JSON.parse(localStorage.getItem('dl')||'{}').lang==='en'?'en':'bn'}catch(e){window.LANG='bn'}if(!window.L)window.L=function(s){return s};if(window.LANG==='en')document.write('<script src="lang.js"><\/script>')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>পড়াশোনা · Hayat</title>
+<title>পড়াশোনা · MyHayat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;600;700&family=Cormorant+Garamond:wght@700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -568,7 +568,7 @@ ${lt}
 <form data-f="rt"><input name="n" maxlength="40" placeholder="রুটিনের নাম" required style="flex:2 1 200px"><select name="s" aria-label="কোন বিষয়">${opts(selId)}</select><input name="m" type="number" min="0" max="600" placeholder="মিনিট" style="flex:0 1 90px"><input name="t" type="time" aria-label="সময়" style="flex:0 1 120px"><div class="dys">${dyc}</div><button>রুটিনে যোগ করুন</button></form></section>`;
 
 
- document.title=L('পড়াশোনা')+' · Hayat';
+ document.title=L('পড়াশোনা')+' · MyHayat';
  $.innerHTML=`<header><div><h1>পড়াশোনা</h1></div></header>
 <div class="grid">${window.MSG?`<div class="okb wide">${window.MSG}</div>`:''}${hero}${routine}${timer}${today}${subs}${exams}${books}${week}</div>`}
 
@@ -638,6 +638,6 @@ setInterval(()=>{armTimer();
  const e=id=>document.getElementById(id);
  if(e('tm'))e('tm').textContent=bn(mmss(rem));
  const c=e('cdr');if(c)c.setAttribute('stroke-dashoffset',CIR*(1-Math.min(1,rem/r.tot)));
- document.title=mmss(rem)+' · Hayat'},1000);
+ document.title=mmss(rem)+' · MyHayat'},1000);
 render();
 </script><script src="suggest.js"></script><script src="pwa.js"></script></body></html>
