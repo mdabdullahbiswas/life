@@ -59,7 +59,7 @@ form{display:flex;gap:10px;flex-wrap:wrap}
 <div class="bar"><i></i><b>MYHAYAT://NUMBER-TRACE</b><span>· secure channel</span></div>
 <div class="pad">
 <h1>নম্বর <span>ট্রেস</span> করুন</h1>
-<p class="sub">মোবাইল নম্বর দিন — সিস্টেম স্ক্যান করে অপারেটর ও দেশের তথ্য বের করে দেখাবে।</p>
+<p class="sub">মোবাইল নম্বর দিন — সিস্টেম numberlookup.top থেকে স্ক্যান করে অপারেটর, দেশ ও প্রকাশ্য তথ্য বের করে দেখাবে।</p>
 <div class="globe" aria-hidden="true">
 <svg viewBox="0 0 168 168">
 <circle class="ring" cx="84" cy="84" r="62"/>
@@ -77,7 +77,7 @@ form{display:flex;gap:10px;flex-wrap:wrap}
 <label class="inp"><span>&gt;_</span><input id="num" type="tel" inputmode="tel" autocomplete="off" placeholder="01XXXXXXXXX বা +91…" aria-label="মোবাইল নম্বর"></label>
 <button class="go" id="go" type="submit">▶ স্ক্যান শুরু করুন</button>
 </form>
-<p class="hint">বাংলাদেশি নম্বরে অপারেটর দেখাবে। আন্তর্জাতিক নম্বরে দেশ শনাক্ত করে প্রকাশ্য caller name দেখার লিংক দেবে। মালিকের ব্যক্তিগত তথ্য দেখানো হয় না।</p>
+<p class="hint">তথ্যের উৎস: <a href="https://www.numberlookup.top/?lang=bn" target="_blank" rel="noopener" style="color:var(--g2)">numberlookup.top</a> (প্রকাশ্য API)। সার্ভার সাড়া না দিলে লোকাল অপারেটর তথ্য দেখাবে। মালিকের ব্যক্তিগত তথ্য দেখানো হয় না।</p>
 <div id="log" aria-live="polite"></div>
 <div class="prog" id="prog"><i></i></div><div class="pct" id="pct">0%</div>
 <div class="err" id="err"></div>
@@ -116,6 +116,38 @@ function analyze(raw){
  if(d.length<7||d.length>15)return{err:'আন্তর্জাতিক নম্বরটি ঠিক মনে হচ্ছে না — দেশের কোডসহ দিন, যেমন +91…'};
  return{bd:0,num:'+'+d,code:code,country:code?CC[code]:'অজানা দেশ',digits:d.length};
 }
+
+/* own serverless proxy -> numberlookup.top documented API */
+var cache={};
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fetchT(url,opt,ms){return Promise.race([fetch(url,opt),new Promise(function(_,rej){setTimeout(function(){rej(new Error('timeout'))},ms||9000)})])}
+async function apiLookup(a){
+ var key=a.num;
+ if(cache[key])return cache[key];
+ var p=(async function(){
+  var r=await fetchT('/api/number-lookup?number='+encodeURIComponent(a.num),{},12000);
+  if(!r.ok)throw new Error('proxy '+r.status);
+  var j=await r.json();
+  if(!j||!j.ok)throw new Error('proxy empty');
+  return j.data;
+ })();
+ cache[key]=p;
+ try{return await p}catch(e){delete cache[key];throw e}
+}
+function apiRows(d){
+ var fields=[['প্রকাশ্য নাম',d.name||d.caller_name||d.callerName],
+  ['অপারেটর / ক্যারিয়ার',d.carrier||d.operator],
+  ['ক্যারিয়ার কোড',d.carrier_code],
+  ['দেশ',d.country||d.country_name],
+  ['অঞ্চল',d.location||d.region||d.city],
+  ['ধরন',d.type||d.number_type||d.line_type],
+  ['আন্তর্জাতিক ফরম্যাট',d.international_format||d.e164||d.formatted],
+  ['জাতীয় ফরম্যাট',d.national_format]];
+ var h='';
+ fields.forEach(function(f){if(f[1])h+='<div class="kv"><span class="k">'+f[0]+'</span><span class="v">'+esc(f[1])+'</span></div>'});
+ return h;
+}
+
 var timers=[];
 function wait(ms){return new Promise(function(r){timers.push(setTimeout(r,reduced?10:ms))})}
 function line(txt,cls){var el=document.createElement('div');if(cls)el.className=cls;el.textContent=txt;$('log').appendChild(el);return el}
@@ -136,6 +168,7 @@ $('f').addEventListener('submit',async function(e){
  $('go').disabled=true;$('go').textContent='স্ক্যান চলছে…';
  $('log').style.display='block';$('log').innerHTML='';
  $('prog').style.display='block';$('pct').style.display='block';setPct(0);
+ var apiP=apiLookup(a).then(function(d){return{ok:1,d:d}},function(){return{ok:0}});
  var mask=a.bd?a.num.slice(0,5)+'•••••'+a.num.slice(-2):a.num.slice(0,4)+'••••'+a.num.slice(-2);
  var steps=[
   ['> secure channel established ............ OK','ok',8],
@@ -144,11 +177,14 @@ $('f').addEventListener('submit',async function(e){
   ['> querying prefix registry ..............',null,44],
   a.bd?['> prefix '+a.prefix+' matched → '+a.op.toUpperCase(),'ok',62]
       :['> country code +'+(a.code||'?')+' detected → '+a.country,'ok',62],
-  ['> cross-checking public records .........',null,78],
+  ['> querying numberlookup.top API .........',null,78],
   ['> decrypting result packet ..............',null,90],
   ['> TRACE COMPLETE ✓','ok',100]
  ];
  for(var i=0;i<steps.length;i++){await typeLine(steps[i][0],steps[i][1]);setPct(steps[i][2]);await wait(340)}
+ var api=await Promise.race([apiP,wait(6000).then(function(){return{ok:0,slow:1}})]);
+ if(api.ok)await typeLine('> numberlookup.top record received ✓','ok');
+ else await typeLine('> external record unavailable — local data','warn');
  await wait(420);
  var h='';
  if(a.bd){
@@ -157,13 +193,15 @@ $('f').addEventListener('submit',async function(e){
    +'<div class="kv"><span class="k">প্রিফিক্স</span><span class="v">'+bn(a.prefix)+'</span></div>'
    +'<div class="kv"><span class="k">দেশ</span><span class="v">বাংলাদেশ (+880)</span></div>'
    +'<div class="kv"><span class="k">ধরন</span><span class="v">মোবাইল</span></div>'
+   +(api.ok?apiRows(api.d)+'<p class="note">উৎস: <a href="https://www.numberlookup.top/?lang=bn" target="_blank" rel="noopener" style="color:var(--g2)">numberlookup.top</a></p>'
+            :'<p class="note">numberlookup.top থেকে সরাসরি তথ্য আনা যায়নি — উপরের তথ্য লোকাল প্রিফিক্স থেকে।</p><a class="ext" href="https://www.numberlookup.top/?lang=bn" target="_blank" rel="noopener">🌐 numberlookup.top-এ দেখুন ↗</a>')
    +'<p class="note">⚠ নম্বরটি MNP করে অন্য অপারেটরে নেওয়া হয়ে থাকলে বর্তমান অপারেটর আলাদা হতে পারে — এটি মূল প্রিফিক্সের অপারেটর। মালিকের নাম/ব্যক্তিগত তথ্য দেখানো হয় না।</p>';
  }else{
   h='<h2>✅ স্ক্যান সম্পন্ন</h2><div class="big">'+a.num+'</div>'
    +'<div class="kv"><span class="k">দেশ</span><span class="v">'+a.country+(a.code?' (+'+bn(a.code)+')':'')+'</span></div>'
    +'<div class="kv"><span class="k">মোট ডিজিট</span><span class="v">'+bn(a.digits)+'</span></div>'
-   +'<p class="note">প্রকাশ্য caller name থাকলে নিচের বাটনে দেখা যাবে।</p>'
-   +'<a class="ext" href="https://www.numberlookup.top/international" target="_blank" rel="noopener">🌐 প্রকাশ্য caller name দেখুন ↗</a>';
+   +(api.ok?apiRows(api.d)+'<p class="note">উৎস: <a href="https://www.numberlookup.top/international" target="_blank" rel="noopener" style="color:var(--g2)">numberlookup.top/international</a></p>'
+            :'<p class="note">প্রকাশ্য caller name থাকলে নিচের বাটনে দেখা যাবে।</p><a class="ext" href="https://www.numberlookup.top/international" target="_blank" rel="noopener">🌐 প্রকাশ্য caller name দেখুন ↗</a>');
  }
  $('res').innerHTML=h;$('res').style.display='block';
  $('res').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
