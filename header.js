@@ -15,6 +15,7 @@ const NAME='MyHayat',LOGO='H',MAXFAV=4,KEY='hdr_fav';
 const P={
 index:['index.html','হোম','<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'],
 tasks:['tasks.html','কাজ','<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>'],
+lookup:['lookup.html','নম্বর খুঁজুন','<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11h5M11 8.5v5"/>'],
 contacts:['contacts.html','ব্যক্তিগত তথ্যভান্ডার','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><path d="M16 11h5M18.5 8.5v5"/>'],
 people:['tasks.html#meet','সাক্ষাৎ','<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.7.2 4.5 2.2 4.5 5"/>'],
 namaz:['namaz.html','ইবাদত','<path d="M5 21v-7a7 7 0 0 1 14 0v7"/><path d="M12 3v4"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/>'],
@@ -29,17 +30,17 @@ pc:['tasks.html#pc','কম্পিউটারের কাজ','<rect x="3" y
 settings:['settings.html','সেটিং','<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>']};
 /* প্রধান মেনুতে তথ্যভান্ডার/সেটিং নেই — দুটোই "আরো"-র ভেতরে */
 const GROUPS=[['আজ',['index','tasks']],['ইবাদত',['namaz']],['অর্থ ও জিনিস',['fin','items']],['শেখা',['study']]];
-const MOREG=['আরো',['contacts','settings']];
+const MOREG=['আরো',['lookup','contacts','settings']];
 const DEF=['index','tasks','namaz','fin'];
 /* people (সাক্ষাৎ) ও pc এখন কাজ পেজের ট্যাব — মেনুতে নয়, শুধু সার্চে */
 /* hisab ও invoice (খাতা) এখন 'অর্থ' পেজের ট্যাব, bags (ব্যাগ) 'জিনিস' পেজের ট্যাব, roza (রোজা) 'ইবাদত' পেজের ট্যাব — মেনুতে একটি করে, সার্চে সবগুলোই */
 const AL={hisab:'fin',invoice:'fin',bags:'items',roza:'namaz'};
-const ORDER=Object.keys(P).filter(k=>k!=='people'&&k!=='pc'&&k!=='contacts'&&k!=='settings'&&!AL[k]);
-const SRCH=ORDER.concat(['contacts','settings','people','pc','hisab','invoice','bags','roza']);
+const ORDER=Object.keys(P).filter(k=>k!=='people'&&k!=='pc'&&k!=='contacts'&&k!=='settings'&&k!=='lookup'&&!AL[k]);
+const SRCH=ORDER.concat(['lookup','contacts','settings','people','pc','hisab','invoice','bags','roza']);
 /* ট্যাব-সেট: যে পেজগুলো একসাথে একটি মেনু-আইটেমের ভেতরে ট্যাব হয়ে থাকে। নতুন একত্রীকরণ হলে এখানে যোগ করুন */
 const TABSETS={fin:[['hisab.html','হিসাব'],['invoice.html','খাতা']],items:[['items.html','মেয়াদ ও ব্যবহার'],['bags.html','ব্যাগ']],namaz:[['namaz.html','নামাজ'],['roza.html','রোজা']]};
 /* সার্চে English শব্দেও খোঁজা যাবে */
-const KW={index:'home',tasks:'tasks todo',contacts:'people contacts data info vault মানুষ তথ্য তথ্যভান্ডার পরিচিতি',people:'meet meeting people persons',pc:'computer pc tasks',namaz:'namaz salah prayer নামাজ',roza:'roza fasting ramadan',study:'study learn read',fin:'money finance accounts ledger',hisab:'accounts money finance',invoice:'ledger transactions khata',bags:'bags',items:'items things জিনিস মেয়াদ',settings:'settings'};
+const KW={index:'home',tasks:'tasks todo',contacts:'people contacts data info vault মানুষ তথ্য তথ্যভান্ডার পরিচিতি',people:'meet meeting people persons',pc:'computer pc tasks',namaz:'namaz salah prayer নামাজ',roza:'roza fasting ramadan',study:'study learn read',fin:'money finance accounts ledger',hisab:'accounts money finance',invoice:'ledger transactions khata',bags:'bags',items:'items things জিনিস মেয়াদ',settings:'settings',lookup:'number lookup trace phone operator mobile নম্বর মোবাইল অপারেটর খুঁজুন'};
 const GKW={'আজ':'today','ইবাদত':'worship','অর্থ ও জিনিস':'money things','শেখা':'learning','আরো':'more','সেটিং':'settings'};
 const SEARCH='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 const GEAR=P.settings[2];
@@ -238,7 +239,7 @@ function build(){
  const head='<div class="nvw"><div class="nvin"><nav class="nv" aria-label="প্রধান মেনু"><a class="nvb" href="index.html" aria-label="'+NAME+'"><span class="nvlg">'+MARK+'</span><span class="nvtx"><span class="nvt">'+NAME+'</span><span class="nvdt">'+dateTxt()+'</span></span></a>'
   +'<div class="nvls">'+flatHtml+'</div>'
   +'<div class="nva">'
-  +'<button type="button" class="nvgr'+((cur==='contacts'||cur==='settings')?' on':'')+'" aria-haspopup="menu" aria-expanded="false">'+ico(MORE)+'<span>আরো</span>'+ico(CHEV)+'</button>'
+  +'<button type="button" class="nvgr'+((cur==='contacts'||cur==='settings'||cur==='lookup')?' on':'')+'" aria-haspopup="menu" aria-expanded="false">'+ico(MORE)+'<span>আরো</span>'+ico(CHEV)+'</button>'
   +'<div class="nvmn" role="menu" aria-label="আরো">'+MOREG[1].map(id=>'<a role="menuitem" class="'+(id===cur?'on':'')+'" href="'+P[id][0]+'"'+aOn(id)+'>'+ico(P[id][2])+'<span>'+P[id][1]+'</span></a>').join('')+'</div></div></nav></div></div>';
  document.body.insertAdjacentHTML('afterbegin',head);
  const TS=TABSETS[cur];
